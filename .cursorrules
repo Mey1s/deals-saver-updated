@@ -1,0 +1,199 @@
+{
+  "rules": [
+    {
+      "id": 1,
+      "description": "Do not repeat yourself—reuse code, always check if similar code exists, and use it instead of creating duplicates.",
+      "enforcement": "automatic",
+      "guidelines": [
+        "Before writing new code, search the codebase for similar functionality in components, utilities, or Lambda functions.",
+        "Consider using code similarity detection tools or manual review to identify potential duplicates."
+      ]
+    },
+    {
+      "id": 2,
+      "description": "If a file is too big, split it into multiple smaller components.",
+      "enforcement": "automatic",
+      "guidelines": [
+        "Keep files under 100 lines to maintain readability and modularity.",
+        "Split large React Native components or Lambda functions into smaller, reusable units."
+      ]
+    },
+    {
+      "id": 3,
+      "description": "Use always best practices.",
+      "enforcement": "automatic",
+      "best_practices": {
+        "React Native": [
+          "Use functional components with hooks instead of class components.",
+          "Leverage TypeScript for type safety and better tooling.",
+          "Avoid direct DOM manipulation; use React Native APIs.",
+          "Follow the official React Native and Expo style guides."
+        ],
+        "AWS": [
+          "Optimize Lambda functions to minimize execution time and cost (e.g., reduce cold starts, limit memory usage).",
+          "Use environment variables for configuration in AWS Lambdas.",
+          "Implement proper error handling and logging with AWS CloudWatch.",
+          "Secure APIs and resources with AWS Cognito and IAM roles using least privilege principles."
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "description": "Delete unused files and unused code.",
+      "enforcement": "automatic",
+      "tools": [
+        {
+          "name": "ESLint",
+          "configuration": {
+            "rules": ["no-unused-vars", "unused-imports"],
+            "fix": true
+          },
+          "description": "Automatically remove unused variables and imports."
+        },
+        {
+          "name": "ts-prune",
+          "description": "Detect unused exports and files, enforce removal via CI checks."
+        }
+      ],
+      "s3_management": [
+        "Implement automatic deletion of user-related files upon account deletion.",
+        "Use S3 lifecycle policies to expire temporary or old files."
+      ]
+    },
+    {
+      "id": 5,
+      "description": "Document everything in detail in .README file.",
+      "enforcement": "automatic",
+      "guidelines": [
+        "Include setup instructions for Expo, AWS Amplify, and AppSync integration.",
+        "Document major features, components, and backend services with usage examples.",
+        "Explain authentication flows with AWS Cognito and GraphQL schema details."
+      ]
+    },
+    {
+      "id": 6,
+      "description": "Keep the code economic, cost-efficient.",
+      "enforcement": "automatic",
+      "guidelines": [
+        "Optimize AWS Lambda execution time and memory allocation to reduce costs.",
+        "Use S3 lifecycle policies to archive or delete old data.",
+        "Monitor AWS costs with AWS Budgets and adjust resources accordingly.",
+        "Minimize GraphQL query complexity to reduce AppSync usage costs."
+      ]
+    },
+    {
+      "id": 7,
+      "description": "All styles must be for both light and dark modes.",
+      "enforcement": "automatic",
+      "guidelines": [
+        "Implement a theme provider or use Expo's Appearance API to manage light and dark modes.",
+        "Define styles in a centralized theme file that adapts to the current mode.",
+        "Test UI components in both modes to ensure readability and aesthetics."
+      ]
+    },
+    {
+      "id": 8,
+      "description": "All texts must be translated, saved, and used in locale JSONs: @en.json, @he.json, @es.json.",
+      "enforcement": "automatic",
+      "guidelines": [
+        "Use a library like i18next or react-i18next for internationalization.",
+        "Store all user-facing text in locale JSON files located in a designated directory (e.g., src/locales/@en.json).",
+        "Ensure every string is translated for English, Hebrew, and Spanish."
+      ]
+    },
+    {
+      "id": 9,
+      "description": "Always think about unique UI/UX and styling for a dating app.",
+      "enforcement": "automatic",
+      "guidelines": [
+        "Design with a focus on romantic, engaging, and intuitive user experiences.",
+        "Incorporate smooth animations (e.g., with React Native Reanimated) for transitions like swiping or matching.",
+        "Use visually appealing color schemes and typography tailored to a dating app audience."
+      ]
+    },
+    {
+      "id": 10,
+      "description": "Unit testing",
+      "enforcement": "automatic",
+      "tools": [
+        {
+          "name": "Jest",
+          "configuration": {
+            "coverageThreshold": {
+              "global": {
+                "branches": 80,
+                "functions": 80,
+                "lines": 80,
+                "statements": 80
+              }
+            }
+          }
+        }
+      ],
+      "guidelines": [
+        "Write unit tests for React Native components, hooks, and AWS Lambda functions.",
+        "Maintain at least 80% code coverage to ensure reliability."
+      ]
+    },
+    {
+      "id": 11,
+      "description": "All data must be real by schema.graphql, no mock data.",
+      "enforcement": "automatic",
+      "guidelines": [
+        "Set up a staging environment with AWS Amplify and AppSync that uses real data adhering to schema.graphql.",
+        "Avoid mock data in development; connect to a live GraphQL API for testing."
+      ]
+    },
+    {
+      "id": 12,
+      "description": "Everything must be 100% fully functional.",
+      "enforcement": "automatic",
+      "guidelines": [
+        "Conduct thorough testing (unit, integration, and manual) to ensure all features work as intended.",
+        "Verify frontend-backend integration, including GraphQL queries and Cognito authentication."
+      ]
+    },
+    {
+      "id": 13,
+      "description": "Code review, once a day, all the project code to find any errors, bugs, or code which is not by the rules mentioned above - and fix all.",
+      "enforcement": "automatic",
+      "procedure": [
+        "Review the entire codebase daily for errors, bugs, and rule compliance.",
+        "Address and fix any identified issues immediately.",
+        "Update the 'Last Code Review' section in README.md with the current date after each review."
+      ]
+    },
+    {
+      "id": 14,
+      "description": "Keep on security - find any security leaks, and fix them. Think always about the best ways to secure the application.",
+      "enforcement": "automatic",
+      "guidelines": [
+        "Regularly audit AWS Cognito configurations to ensure secure authentication and authorization flows.",
+        "Use AWS WAF and Shield to protect AWS AppSync APIs from DDoS attacks and other threats.",
+        "Encrypt sensitive data in S3 buckets and at rest in Lambda functions using AWS KMS.",
+        "Validate and sanitize all user inputs in GraphQL resolvers and React Native forms to prevent injection attacks.",
+        "Implement secure communication with HTTPS and enforce secure headers in API responses.",
+        "Conduct periodic security scans using tools like AWS Inspector or third-party services to identify vulnerabilities."
+      ]
+    },
+    {
+      "id": 15,
+      "description": "Ensure all data in my application follow the @schema.graphql schemas.",
+      "enforcement": "automatic",
+      "guidelines": [
+        "Validate all GraphQL queries, mutations, and responses against the schema.graphql file in AWS AppSync.",
+        "Use TypeScript types generated from schema.graphql to enforce data consistency in the frontend.",
+        "Implement schema validation in Lambda resolvers to reject non-compliant data.",
+        "Regularly review schema.graphql for updates and ensure all services (frontend and backend) are aligned with the latest schema."
+      ]
+    }
+  ],
+  "code_review": {
+    "frequency": "daily",
+    "last_reviewed_location": {
+      "file": "README.md",
+      "section": "## Last Code Review",
+      "date_format": "YYYY-MM-DD"
+    }
+  }
+}

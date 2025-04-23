@@ -1,0 +1,18 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### Rule 13: Code review, once a day, all the project code to find any errors, bugs, or code which is not by the rules mentioned above - and fix all.
+
+- **Enforcement**: automatic
+- **Procedure**:
+Review the entire codebase daily for errors, bugs, and rule compliance.
+Address and fix any identified issues immediately.
+Update the 'Last Code Review' section in README.md with the current date after each review.
+Code Review
+- **Frequency**: daily
+- **Last Reviewed Location**:
+File: README.md
+Section: ## Last Code Review
+Date Format: YYYY-MM-DD

@@ -1,0 +1,19 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### Rule 3: Use always best practices.
+
+- **Enforcement**: automatic
+- **Best Practices**:
+  - **React Native**:
+    - Use functional components with hooks instead of class components.
+    - Leverage TypeScript for type safety and better tooling.
+    - Avoid direct DOM manipulation; use React Native APIs.
+    - Follow the official React Native and Expo style guides.
+  - **AWS**:
+    - Optimize Lambda functions to minimize execution time and cost (e.g., reduce cold starts, limit memory usage).
+    - Use environment variables for configuration in AWS Lambdas.
+    - Implement proper error handling and logging with AWS CloudWatch.
+    - Secure APIs and resources with AWS Cognito and IAM roles using least privilege principles.

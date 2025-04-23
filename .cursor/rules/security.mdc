@@ -1,0 +1,14 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### Rule 14: Keep on security - find any security leaks, and fix them. Think always about the best ways to secure the application.
+- **Enforcement**: automatic
+- **Guidelines**:
+Regularly audit AWS Cognito configurations to ensure secure authentication and authorization flows.
+Use AWS WAF and Shield to protect AWS AppSync APIs from DDoS attacks and other threats.
+Encrypt sensitive data in S3 buckets and at rest in Lambda functions using AWS KMS.
+Validate and sanitize all user inputs in GraphQL resolvers and React Native forms to prevent injection attacks.
+Implement secure communication with HTTPS and enforce secure headers in API responses.
+Conduct periodic security scans using tools like AWS Inspector or third-party services to identify vulnerabilities.

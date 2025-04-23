@@ -1,0 +1,52 @@
+import mongoose, { Schema, Document, Types } from 'mongoose';
+
+// Define an interface for a serialized Product (not extended from Document)
+export interface IProduct {
+  _id?: string; // String representation of MongoDB ObjectId
+  asin: string;
+  title: string;
+  description: string;
+  price: number;
+  originalPrice?: number;
+  discount: number;
+  category: string;
+  images: string[];
+  affiliateLink: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+// Define the MongoDB document type (not exported)
+interface ProductDocument extends Document {
+  asin: string;
+  title: string;
+  description: string;
+  price: number;
+  originalPrice?: number;
+  discount: number;
+  category: string;
+  images: string[];
+  affiliateLink: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const ProductSchema: Schema = new Schema(
+  {
+    asin: { type: String, required: true, unique: true },
+    title: { type: String, required: true },
+    description: { type: String, required: true },
+    price: { type: Number, required: true },
+    originalPrice: { type: Number },
+    discount: { type: Number, required: true },
+    category: { type: String, required: true },
+    images: { type: [String], required: true },
+    affiliateLink: { type: String, required: true },
+  },
+  { timestamps: true }
+);
+
+// Create a text index for search functionality
+ProductSchema.index({ title: 'text', description: 'text' });
+
+export default mongoose.models.Product || mongoose.model<ProductDocument>('Product', ProductSchema, 'products'); 

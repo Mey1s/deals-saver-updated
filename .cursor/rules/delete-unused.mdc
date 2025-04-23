@@ -1,0 +1,23 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### Rule 4: Delete unused files and unused code.
+
+- **Enforcement**: automatic
+- **Tools**:
+  - ESLint:
+    - Configuration:
+      {
+      "rules": ["no-unused-vars", "unused-imports"],
+      "fix": true
+      }
+    - Description: Automatically remove unused variables and imports.
+
+  - ts-prune:
+    - Description: Detect unused exports and files, enforce removal via CI checks.
+- **Tools**:
+  - S3 Management:
+    - Implement automatic deletion of user-related files upon account deletion.
+    - Use S3 lifecycle policies to expire temporary or old files.

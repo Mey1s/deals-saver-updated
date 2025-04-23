@@ -1,0 +1,13 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### Rule 6: Keep the code economic, cost-efficient.
+
+- **Enforcement**: automatic
+- **Guidelines**:
+  - Optimize AWS Lambda execution time and memory allocation to reduce costs.
+  - Use S3 lifecycle policies to archive or delete old data.
+  - Monitor AWS costs with AWS Budgets and adjust resources accordingly.
+  - Minimize GraphQL query complexity to reduce AppSync usage costs.

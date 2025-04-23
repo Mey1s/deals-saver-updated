@@ -1,0 +1,11 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### Rule 12: Everything must be 100% fully functional.
+
+- **Enforcement**: automatic
+- **Guidelines**:
+Conduct thorough testing (unit, integration, and manual) to ensure all features work as intended.
+Verify frontend-backend integration, including GraphQL queries and Cognito authentication.

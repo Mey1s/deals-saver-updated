@@ -1,0 +1,13 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### Rule 15: Ensure all data in my application follow the @schema.graphql schemas.
+
+- **Enforcement**: automatic
+- **Guidelines**:
+Validate all GraphQL queries, mutations, and responses against the schema.graphql file in AWS AppSync.
+Use TypeScript types generated from schema.graphql to enforce data consistency in the frontend.
+Implement schema validation in Lambda resolvers to reject non-compliant data.
+Regularly review schema.graphql for updates and ensure all services (frontend and backend) are aligned with the latest schema.

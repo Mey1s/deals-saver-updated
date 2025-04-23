@@ -1,0 +1,12 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### Rule 5: Document everything in detail in .README file.
+
+- **Enforcement**: automatic
+- **Guidelines**:
+  - Include setup instructions for Expo, AWS Amplify, and AppSync integration.
+  - Document major features, components, and backend services with usage examples.
+  - Explain authentication flows with AWS Cognito and GraphQL schema details.

@@ -1,0 +1,72 @@
+/* Theme Colors - Default & Dark mode styles */
+
+/* Base text colors */
+.text-base {
+  @apply text-gray-900 dark:text-white;
+}
+
+.text-secondary {
+  @apply text-gray-700 dark:text-gray-300;
+}
+
+.text-tertiary {
+  @apply text-gray-500 dark:text-gray-400;
+}
+
+/* Heading styles */
+h1, h2, h3, h4, h5, h6 {
+  @apply text-gray-900 dark:text-white;
+}
+
+/* Paragraph styles */
+p {
+  @apply text-gray-700 dark:text-gray-300;
+}
+
+/* Link styles */
+a:not([class]) {
+  color: var(--primary);
+}
+
+a:not([class]):hover {
+  color: var(--primary-dark);
+}
+
+/* Button styles */
+.btn {
+  @apply inline-flex items-center justify-center rounded-md font-medium transition-colors;
+}
+
+.btn-primary {
+  @apply bg-[var(--primary)] text-white;
+}
+
+.btn-primary:hover {
+  @apply bg-[var(--primary-dark)];
+}
+
+.btn-secondary {
+  @apply bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700;
+}
+
+/* Card styles */
+.card {
+  @apply bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg shadow-sm;
+}
+
+.card-header {
+  @apply border-b border-gray-200 dark:border-gray-800 p-4;
+}
+
+.card-body {
+  @apply p-4;
+}
+
+.card-footer {
+  @apply border-t border-gray-200 dark:border-gray-800 p-4;
+}
+
+/* Input styles */
+.input {
+  @apply bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md text-gray-900 dark:text-white focus:ring-2 focus:border-gray-300;
+} 

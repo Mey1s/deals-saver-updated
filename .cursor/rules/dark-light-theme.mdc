@@ -1,0 +1,12 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### Rule 7: All styles must be for both light and dark modes.
+
+- **Enforcement**: automatic
+- **Guidelines**:
+  - Implement a theme provider or use Expo's Appearance API to manage light and dark modes.
+  - Define styles in a centralized theme file that adapts to the current mode.
+  - Test UI components in both modes to ensure readability and aesthetics.

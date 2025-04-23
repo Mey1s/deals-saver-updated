@@ -1,0 +1,11 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### Rule 1: Do not repeat yourself—reuse code, always check if similar code exists, and use it instead of creating duplicates.
+
+- **Enforcement**: automatic
+- **Guidelines**:
+  - Before writing new code, search the codebase for similar functionality in components, utilities, or Lambda functions.
+  - Consider using code similarity detection tools or manual review to identify potential duplicates.

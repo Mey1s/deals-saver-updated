@@ -1,0 +1,11 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### Rule 2: If a file is too big, split it into multiple smaller components.
+
+- **Enforcement**: automatic
+- **Guidelines**:
+  - Keep files under 100 lines to maintain readability and modularity.
+  - Split large React Native components or Lambda functions into smaller, reusable units.

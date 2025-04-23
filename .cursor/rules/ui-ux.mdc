@@ -1,0 +1,12 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### Rule 9: Always think about unique UI/UX and styling for a dating app.
+
+- **Enforcement**: automatic
+- **Guidelines**:
+  - Design with a focus on romantic, engaging, and intuitive user experiences.
+  - Incorporate smooth animations (e.g., with React Native Reanimated) for transitions like swiping or matching.
+  - Use visually appealing color schemes and typography tailored to a dating app audience.

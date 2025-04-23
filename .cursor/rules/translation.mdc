@@ -1,0 +1,12 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### Rule 8: All texts must be translated, saved, and used in locale JSONs: @en.json, @he.json, @es.json.
+
+- **Enforcement**: automatic
+- **Guidelines**:
+  - Use a library like i18next or react-i18next for internationalization.
+  - Store all user-facing text in locale JSON files located in a designated directory (e.g., /src/locales/@en.json).
+  - Ensure every string is translated for English, Hebrew, and Spanish.

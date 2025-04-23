@@ -1,0 +1,11 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+### Rule 11: All data must be real by schema.graphql, no mock data.
+
+- **Enforcement**: automatic
+- **Guidelines**:
+Set up a staging environment with AWS Amplify and AppSync that uses real data adhering to schema.graphql.
+Avoid mock data in development; connect to a live GraphQL API for testing.
