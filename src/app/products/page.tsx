@@ -1,20 +1,15 @@
 import { Metadata } from 'next';
-import Link from 'next/link';
 import { cache } from 'react';
 import ProductCard from '@/components/ProductCard';
 import connectDB from '@/lib/db/connect';
 import ProductModel, { IProduct } from '@/lib/db/models/product';
 import { serializeDocuments } from '@/lib/utils/mongodb';
-
-// Import translations directly for metadata
 import enCommon from '@/locales/en/common.json';
 
 export const metadata: Metadata = {
   title: `${enCommon.common.title} - ${enCommon.common.products}`,
   description: enCommon.common.discoverDiscounts,
 };
-
-export const revalidate = 3600; // Revalidate page every hour
 
 interface ProductsPageProps {
   searchParams: {
@@ -54,7 +49,7 @@ const getCachedProducts = cache(async (searchParams: ProductsPageProps['searchPa
   const skip = (page - 1) * limit;
   
   // Determine sort order
-  let sort: Record<string, number> = { createdAt: -1 }; // Default sort: newest first
+  let sort: { [key: string]: 1 | -1 } = { createdAt: -1 }; // Default sort: newest first
   
   if (resolvedSearchParams?.sortBy === 'price-asc') {
     sort = { price: 1 };
@@ -184,7 +179,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
           </div>
         ) : (
           <div className="bg-white dark:bg-gray-800 rounded-lg p-10 text-center">
-            <p className="text-gray-500 dark:text-gray-400">
+            <p className="text-gray-500 dark:text-gray-300">
               {enCommon.common.notFound}
             </p>
           </div>

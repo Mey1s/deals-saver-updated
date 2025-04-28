@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "./theme-colors.css";
 
 :root {
   --background: #ffffff;
@@ -13,24 +12,21 @@
   --input-border: #d1d5db;
   --input-focus-ring: rgba(255, 87, 34, 0.5);
   --button-hover: #e64a19;
+  --text-secondary: #424242;
+  --text-tertiary: #616161;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #121212;
+  --foreground: #f5f5f5;
   --card-bg: #1f2937;
   --card-border: #374151;
   --input-bg: #1f2937;
   --input-border: #4b5563;
   --input-focus-ring: rgba(255, 87, 34, 0.5);
   --button-hover: #ff8a65;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --text-secondary: #e0e0e0;
+  --text-tertiary: #bdbdbd;
 }
 
 body {
@@ -46,7 +42,7 @@ html {
 }
 
 html.dark {
-  background-color: #0a0a0a;
+  background-color: #121212;
 }
 
 html:not(.dark) {
@@ -55,118 +51,49 @@ html:not(.dark) {
 
 /* Default text styles for light and dark mode */
 h1, h2, h3, h4, h5, h6 {
-  color: #171717;
+  color: #333333;
 }
 
 .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
-  color: #ededed;
+  color: #f5f5f5;
 }
 
 p, span, div:not([class*="bg-"]):not([class*="text-"]) {
-  color: #171717;
+  color: #333333;
 }
 
 .dark p, .dark span, .dark div:not([class*="bg-"]):not([class*="text-"]) {
-  color: #ededed;
+  color: #f5f5f5;
+}
+
+/* Base text colors */
+.text-base {
+  @apply text-gray-800 dark:text-white;
+}
+
+.text-secondary {
+  @apply text-gray-600 dark:text-white;
+}
+
+.text-tertiary {
+  @apply text-gray-500 dark:text-white;
 }
 
 /* Ensure text on colored backgrounds is visible */
 .bg-primary {
   background-color: var(--primary);
-  color: white !important;
-}
-
-.text-white {
-  color: white !important;
-}
-
-/* Force dark mode styles */
-.dark .dark\:bg-gray-900 {
-  background-color: #111827 !important;
-}
-
-.dark .dark\:bg-gray-800 {
-  background-color: #1f2937 !important;
-}
-
-.dark .dark\:bg-gray-700 {
-  background-color: #374151 !important;
-}
-
-.dark .dark\:text-white {
-  color: white !important;
-}
-
-.dark .dark\:text-gray-300 {
-  color: #d1d5db !important;
-}
-
-.dark .dark\:text-gray-400 {
-  color: #9ca3af !important;
-}
-
-.dark .dark\:border-gray-700 {
-  border-color: #374151 !important;
-}
-
-.dark .dark\:border-gray-800 {
-  border-color: #1f2937 !important;
-}
-
-/* Custom primary color handling */
-a.text-primary,
-.text-primary {
-  color: var(--primary) !important;
-}
-
-.dark a.text-primary,
-.dark .text-primary {
-  color: var(--primary) !important;
-}
-
-/* Button styles for dark mode */
-.dark .bg-primary {
-  background-color: var(--primary) !important;
-}
-
-.dark .bg-primary:hover {
-  background-color: var(--button-hover) !important;
-}
-
-/* Input styles for dark mode */
-.dark input, .dark select, .dark textarea {
-  background-color: var(--input-bg);
-  border-color: var(--input-border);
-  color: var(--foreground);
-}
-
-.dark input:focus, .dark select:focus, .dark textarea:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 2px var(--input-focus-ring);
-}
-
-/* Card styles for dark mode */
-.dark .bg-white {
-  background-color: var(--card-bg) !important;
-}
-
-.dark .border-gray-200 {
-  border-color: var(--card-border) !important;
-}
-
-/* Ensure dark mode text colors are properly applied */
-.dark .dark\:text-white {
   color: white;
 }
 
-.dark .dark\:text-gray-300 {
-  color: #d1d5db;
+.text-primary {
+  color: var(--primary);
 }
 
-.dark .dark\:text-gray-400 {
-  color: #9ca3af;
+.dark .text-primary {
+  color: var(--primary-light);
 }
 
+/* Force dark mode styles with better contrast */
 .dark .dark\:bg-gray-900 {
   background-color: #111827;
 }
@@ -179,41 +106,45 @@ a.text-primary,
   background-color: #374151;
 }
 
-/* General accessibility improvements for text contrast */
-/* White text elements should be on dark backgrounds, so they're already visible */
-.text-white {
-  color: white !important;
+/* Button styles */
+.btn {
+  @apply inline-flex items-center justify-center rounded-md font-medium transition-colors;
 }
 
-/* Elements with primary background should have white text for contrast */
-.bg-primary {
-  background-color: var(--primary);
-  color: white !important;
+.btn-primary {
+  @apply bg-[var(--primary)] text-white;
 }
 
-/* For colored backgrounds, ensure text is visible */
-.bg-red-500 {
-  color: white !important;
+.btn-primary:hover {
+  @apply bg-[var(--primary-dark)];
 }
 
-.bg-blue-500 {
-  color: white !important;
+.dark .btn-primary:hover {
+  @apply bg-[var(--button-hover)];
 }
 
-.bg-green-500 {
-  color: white !important;
+.btn-secondary {
+  @apply bg-white dark:bg-gray-800 text-gray-800 dark:text-white border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700;
 }
 
-.bg-yellow-500 {
-  color: black !important;
+/* Card styles */
+.card {
+  @apply bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-lg shadow-sm;
 }
 
-/* Ensure proper text contrast in all button variants */
-button, .btn, a[role="button"] {
-  color: inherit;
+.card-header {
+  @apply border-b border-gray-200 dark:border-gray-800 p-4;
 }
 
-/* Ensure buttons with primary background use white text */
-button.bg-primary, .btn.bg-primary, a.bg-primary {
-  color: white !important;
+.card-body {
+  @apply p-4;
 }
+
+.card-footer {
+  @apply border-t border-gray-200 dark:border-gray-800 p-4;
+}
+
+/* Input styles */
+.input {
+  @apply bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-md text-gray-800 dark:text-white focus:ring-2 focus:border-gray-300;
+} 

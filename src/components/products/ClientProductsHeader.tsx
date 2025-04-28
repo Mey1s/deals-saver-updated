@@ -30,10 +30,10 @@ export function ClientProductsHeader({ total, sortBy, search, category }: Client
         {search 
           ? t('common.searchResults', { query: search }) 
           : t('common.allProducts')}
-        {category && ` ${t('common.inCategory', { category })}`}
+        {category && ` ${t('common.inCategory', { category: category })}`}
         {sortBy && sortBy === 'discount-desc' && ` ${t('common.withHighestDiscount')}`}
       </h1>
-      <p className="text-gray-500 dark:text-gray-400">
+      <p className="text-gray-500 dark:text-white">
         {t('common.showingProducts', { count: total })}
       </p>
     </div>

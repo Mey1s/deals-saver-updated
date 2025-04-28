@@ -131,7 +131,7 @@ export default function AmazonProductForm() {
               value={formData.title}
               onChange={handleChange}
               required
-              className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-300"
+              className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white"
             />
           </div>
           
@@ -145,7 +145,7 @@ export default function AmazonProductForm() {
               onChange={handleChange}
               required
               rows={3}
-              className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-300"
+              className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white"
             />
           </div>
           
@@ -162,7 +162,7 @@ export default function AmazonProductForm() {
                 required
                 min="0"
                 step="0.01"
-                className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-300"
+                className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white"
               />
             </div>
             
@@ -177,7 +177,7 @@ export default function AmazonProductForm() {
                 onChange={handleChange}
                 min="0"
                 step="0.01"
-                className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-300"
+                className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white"
               />
             </div>
           </div>
@@ -192,13 +192,13 @@ export default function AmazonProductForm() {
               onChange={handleChange}
               className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white"
             >
-              <option value="Electronics" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">Electronics</option>
-              <option value="Clothing" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">Clothing</option>
-              <option value="Home" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">Home</option>
-              <option value="Books" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">Books</option>
-              <option value="Toys" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">Toys</option>
-              <option value="Beauty" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">Beauty</option>
-              <option value="Other" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">Other</option>
+              <option value="Electronics" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">{t('common.electronics')}</option>
+              <option value="Clothing" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">{t('common.clothing')}</option>
+              <option value="Home" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">{t('common.home')}</option>
+              <option value="Books" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">{t('common.books')}</option>
+              <option value="Toys" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">{t('common.toys')}</option>
+              <option value="Beauty" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">{t('common.beauty')}</option>
+              <option value="Other" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">{t('common.other')}</option>
             </select>
           </div>
           
@@ -212,8 +212,8 @@ export default function AmazonProductForm() {
               value={formData.imageUrl}
               onChange={handleChange}
               required
-              placeholder="https://example.com/image.jpg"
-              className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-300"
+              placeholder={t('common.placeholderImageUrl')}
+              className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white"
             />
           </div>
           
@@ -227,8 +227,8 @@ export default function AmazonProductForm() {
               value={formData.affiliateLink}
               onChange={handleChange}
               required
-              placeholder="https://www.amazon.com/dp/XXXXXXXXXX?tag=yourtag-20"
-              className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-300"
+              placeholder={t('common.placeholderAffiliateLink')}
+              className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white"
             />
             <p className="mt-1 text-xs text-gray-700 dark:text-white">
               {t('form.affiliateLinkHelp')}

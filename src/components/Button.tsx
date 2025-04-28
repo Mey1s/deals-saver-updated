@@ -2,7 +2,7 @@
 
 import { ButtonHTMLAttributes, ReactNode, forwardRef } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from '@/lib/utils';
+import { cn } from '@/styles';
 
 // Define button variants using class-variance-authority
 const buttonVariants = cva(
@@ -10,11 +10,11 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-white dark:text-white shadow hover:bg-primary-dark dark:hover:brightness-125',
-        outline: 'border border-gray-300 dark:border-gray-700 bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-gray-100',
-        ghost: 'bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-gray-100',
-        link: 'bg-transparent underline-offset-4 hover:underline text-primary dark:text-primary',
-        secondary: 'bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-gray-100 hover:bg-gray-300 dark:hover:bg-gray-600',
+        default: 'bg-primary text-white shadow hover:bg-primary-dark dark:hover:brightness-125',
+        outline: 'border border-gray-300 dark:border-gray-700 bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-white',
+        ghost: 'bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-white',
+        link: 'bg-transparent underline-offset-4 hover:underline text-primary dark:text-primary-light',
+        secondary: 'bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600',
       },
       size: {
         default: 'h-9 px-4 py-2',

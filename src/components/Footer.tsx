@@ -46,7 +46,7 @@ export default function Footer() {
               href="https://twitter.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors duration-200"
+              className="text-gray-600 dark:text-white hover:text-primary dark:hover:text-primary transition-colors duration-200"
               aria-label="Twitter"
             >
               <TwitterIcon className="h-6 w-6" />
@@ -55,7 +55,7 @@ export default function Footer() {
               href="https://facebook.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors duration-200"
+              className="text-gray-600 dark:text-white hover:text-primary dark:hover:text-primary transition-colors duration-200"
               aria-label="Facebook"
             >
               <FacebookIcon className="h-6 w-6" />
@@ -64,14 +64,14 @@ export default function Footer() {
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors duration-200"
+              className="text-gray-600 dark:text-white hover:text-primary dark:hover:text-primary transition-colors duration-200"
               aria-label="Instagram"
             >
               <InstagramIcon className="h-6 w-6" />
             </a>
           </div>
           
-          <div className="text-sm text-gray-600 dark:text-gray-300">
+          <div className="text-sm text-gray-600 dark:text-white">
             {t('common.allRightsReserved')}
           </div>
         </div>

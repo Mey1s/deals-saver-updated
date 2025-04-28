@@ -29,27 +29,27 @@ export default function AddProductPage() {
           <ol className="list-decimal list-inside space-y-4 ml-4">
             <li className="text-gray-800 dark:text-white">
               <strong className="text-gray-900 dark:text-white font-medium">{t('form.step1Title')}</strong>{' '}
-              <span className="text-gray-700 dark:text-gray-300">{t('form.step1Description')}</span>
+              <span className="text-gray-700 dark:text-white">{t('form.step1Description')}</span>
             </li>
             <li className="text-gray-800 dark:text-white">
               <strong className="text-gray-900 dark:text-white font-medium">{t('form.step2Title')}</strong>{' '}
-              <span className="text-gray-700 dark:text-gray-300">{t('form.step2Description')}</span>
+              <span className="text-gray-700 dark:text-white">{t('form.step2Description')}</span>
             </li>
             <li className="text-gray-800 dark:text-white">
               <strong className="text-gray-900 dark:text-white font-medium">{t('form.step3Title')}</strong>{' '}
-              <span className="text-gray-700 dark:text-gray-300">{t('form.step3Description')}</span>
+              <span className="text-gray-700 dark:text-white">{t('form.step3Description')}</span>
             </li>
             <li className="text-gray-800 dark:text-white">
               <strong className="text-gray-900 dark:text-white font-medium">{t('form.step4Title')}</strong>{' '}
-              <span className="text-gray-700 dark:text-gray-300">{t('form.step4Description')}</span>
+              <span className="text-gray-700 dark:text-white">{t('form.step4Description')}</span>
             </li>
             <li className="text-gray-800 dark:text-white">
               <strong className="text-gray-900 dark:text-white font-medium">{t('form.step5Title')}</strong>{' '}
-              <span className="text-gray-700 dark:text-gray-300">{t('form.step5Description')}</span>
+              <span className="text-gray-700 dark:text-white">{t('form.step5Description')}</span>
             </li>
             <li className="text-gray-800 dark:text-white">
               <strong className="text-gray-900 dark:text-white font-medium">{t('form.step6Title')}</strong>{' '}
-              <span className="text-gray-700 dark:text-gray-300">{t('form.step6Description')}</span>
+              <span className="text-gray-700 dark:text-white">{t('form.step6Description')}</span>
             </li>
           </ol>
           

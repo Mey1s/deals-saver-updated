@@ -74,7 +74,7 @@ export default async function Home() {
             <h1 className="text-4xl font-bold mb-4 text-primary dark:text-primary">
               {t.findAmazingDeals}
             </h1>
-            <p className="text-lg mb-8 text-gray-700 dark:text-gray-300">
+            <p className="text-lg mb-8 text-gray-700 dark:text-white">
               {t.discoverDiscounts}
             </p>
             <Link
@@ -104,7 +104,7 @@ export default async function Home() {
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{t.featured}</h2>
           <Link 
             href="/products?sortBy=discount-desc" 
-            className="text-primary hover:text-primary-dark"
+            className="text-primary hover:text-primary-dark dark:hover:text-primary-light"
           >
             {t.viewAll}
           </Link>
@@ -117,7 +117,7 @@ export default async function Home() {
             ))}
           </div>
         ) : (
-          <p className="text-gray-500 dark:text-gray-400 py-10 text-center">
+          <p className="text-gray-500 dark:text-white py-10 text-center">
             {t.noFeaturedProducts}
           </p>
         )}
@@ -129,7 +129,7 @@ export default async function Home() {
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{t.newItems}</h2>
           <Link 
             href="/products?sortBy=newest" 
-            className="text-primary hover:text-primary-dark"
+            className="text-primary hover:text-primary-dark dark:hover:text-primary-light"
           >
             {t.viewAll}
           </Link>
@@ -142,7 +142,7 @@ export default async function Home() {
             ))}
           </div>
         ) : (
-          <p className="text-gray-500 dark:text-gray-400 py-10 text-center">
+          <p className="text-gray-500 dark:text-white py-10 text-center">
             {t.noNewProducts}
           </p>
         )}
@@ -153,7 +153,7 @@ export default async function Home() {
         <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
           {t.neverMissDeal}
         </h2>
-        <p className="mb-6 max-w-2xl mx-auto text-gray-700 dark:text-gray-300">
+        <p className="mb-6 max-w-2xl mx-auto text-gray-700 dark:text-white">
           {t.joinCommunity}
         </p>
         <Link

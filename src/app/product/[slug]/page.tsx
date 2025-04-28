@@ -6,6 +6,7 @@ import { cache } from 'react';
 import connectDB from '@/lib/db/connect';
 import ProductModel, { IProduct } from '@/lib/db/models/product';
 import { serializeDocument, serializeDocuments } from '@/lib/utils/mongodb';
+import { enCommon } from '@/lib/translations/en';
 
 interface ProductPageProps {
   params: {
@@ -21,12 +22,12 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   
   if (!product) {
     return {
-      title: 'Product Not Found',
+      title: enCommon.common.notFound,
     };
   }
   
   return {
-    title: `${product.title} | Deal Whisperer`,
+    title: `${product.title} | ${enCommon.common.title}`,
     description: product.description.substring(0, 160),
     openGraph: {
       images: [product.images[0]],
@@ -114,43 +115,45 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
         
         {/* Product details */}
-        <div>
-          <div className="mb-2">
-            <Link href={`/products?category=${encodeURIComponent(product.category)}`} className="text-primary text-sm hover:underline">
-              {product.category}
-            </Link>
-          </div>
+        <div className="w-full overflow-hidden">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">
+            {product.title}
+          </h1>
           
-          <h1 className="text-2xl md:text-3xl font-bold mb-4 text-gray-900 dark:text-white">{product.title}</h1>
-          
-          <div className="flex items-end gap-3 mb-6">
-            <div className="text-3xl font-bold text-gray-900 dark:text-white">${product.price.toFixed(2)}</div>
-            
+          <div className="mt-3">
+            <h2 className="sr-only">Product information</h2>
+            <p className="text-3xl tracking-tight text-gray-900 dark:text-white">
+              ${product.price.toFixed(2)}
+            </p>
             {product.originalPrice && product.originalPrice > product.price && (
-              <div className="text-xl text-gray-500 dark:text-gray-400 line-through">
-                ${product.originalPrice.toFixed(2)}
-              </div>
-            )}
-            
-            {product.discount > 0 && (
-              <div className="bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 px-2 py-1 rounded text-sm font-semibold">
-                Save {product.discount}%
-              </div>
+              <>
+                <p className="ml-3 text-lg text-gray-500 dark:text-gray-200 line-through">
+                  ${product.originalPrice.toFixed(2)}
+                </p>
+                <p className="ml-3 text-lg font-medium text-red-600 dark:text-red-400">
+                  -{product.discount}%
+                </p>
+              </>
             )}
           </div>
           
-          <div className="prose dark:prose-invert mb-8 max-w-none">
-            <p className="text-gray-700 dark:text-gray-300 break-words whitespace-normal overflow-hidden">{product.description}</p>
+          <div>
+            <h2 className="text-sm font-medium text-gray-900 dark:text-white">Description</h2>
+
+            <div
+              className="mt-4 space-y-6 text-base text-gray-700 dark:text-gray-200"
+              dangerouslySetInnerHTML={{ __html: product.description }}
+            />
           </div>
           
-          <div className="flex gap-4 mb-8">
+          <div className="flex gap-4 mb-8 mt-6">
             <a
               href={product.affiliateLink}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex justify-center items-center bg-primary hover:bg-primary-dark text-white dark:text-white font-semibold py-3 px-6 rounded-md transition-colors"
             >
-              Buy on Amazon
+              {enCommon.common.buyOnAmazon}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="h-5 w-5 ml-2"
@@ -169,9 +172,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
           
           {/* <div className="border-t border-gray-200 dark:border-gray-800 pt-6">
-            <div className="text-sm text-gray-600 dark:text-gray-400">
-              <p className="mb-2">• Amazon product ID: {product.asin}</p>
-              <p>• Deal added on {new Date(product.createdAt).toLocaleDateString()}</p>
+            <div className="text-sm text-gray-600 dark:text-white">
+              <p className="mb-2">• {enCommon.common.productIdLabel} {product.asin}</p>
+              <p>• {enCommon.common.dealAddedOn} {new Date(product.createdAt).toLocaleDateString()}</p>
             </div>
           </div> */}
         </div>
@@ -179,8 +182,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
       
       {/* Related products */}
       {relatedProducts.length > 0 && (
-        <div className="mt-16">
-          <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Related Products</h2>
+        <div className="mt-16 sm:mt-24">
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+              Related Products
+            </h2>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {relatedProducts.map((relProduct: IProduct) => {
               const relProductSlug = `${relProduct.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${relProduct.asin}`;
@@ -199,7 +206,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     </div>
                     
                     {relProduct.discount > 0 && (
-                      <div className="absolute top-2 right-2 bg-red-500 text-white dark:text-white text-xs font-bold px-2 py-1 rounded">
+                      <div className="absolute top-2 right-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
                         -{relProduct.discount}%
                       </div>
                     )}
@@ -207,18 +214,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   
                   <div className="p-4">
                     <Link href={`/product/${relProductSlug}`}>
-                      <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100 line-clamp-2 min-h-[40px]">
+                      <h3 className="text-sm font-medium text-gray-900 dark:text-white line-clamp-2 min-h-[40px]">
                         {relProduct.title}
                       </h3>
+                      <p className="mt-1 text-sm text-gray-500 dark:text-gray-300">
+                        {relProduct.category}
+                      </p>
                     </Link>
                     
                     <div className="mt-2 flex items-center justify-between">
                       <div>
-                        <p className="text-lg font-bold text-gray-900 dark:text-white">
+                        <p className="text-sm font-medium text-gray-900 dark:text-white">
                           ${relProduct.price.toFixed(2)}
                         </p>
                         {relProduct.originalPrice && relProduct.originalPrice > relProduct.price && (
-                          <p className="text-sm text-gray-500 dark:text-gray-400 line-through">
+                          <p className="text-sm text-gray-500 dark:text-gray-200 line-through">
                             ${relProduct.originalPrice.toFixed(2)}
                           </p>
                         )}
@@ -228,9 +238,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
                         href={relProduct.affiliateLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-white dark:text-white shadow-sm hover:bg-primary-dark transition-colors duration-200"
+                        className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-primary-dark transition-colors duration-200"
                       >
-                        Buy Now
+                        {enCommon.common.buyNow}
                       </a>
                     </div>
                   </div>

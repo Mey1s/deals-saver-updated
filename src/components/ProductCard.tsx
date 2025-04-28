@@ -32,7 +32,7 @@ const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
         </div>
         
         {product.discount > 0 && (
-          <div className="absolute top-2 right-2 bg-red-500 text-white dark:text-white text-xs font-bold px-2 py-1 rounded">
+          <div className="absolute top-2 right-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
             -{product.discount}%
           </div>
         )}
@@ -40,18 +40,18 @@ const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
       
       <div className="p-4">
         <Link href={`/product/${slug}`}>
-          <h3 className="text-sm font-medium text-gray-900 dark:text-gray-100 line-clamp-2 min-h-[40px]">
+          <h3 className="text-sm font-medium text-gray-800 dark:text-white line-clamp-2 min-h-[40px]">
             {product.title}
           </h3>
         </Link>
         
         <div className="mt-2 flex items-center justify-between">
           <div>
-            <p className="text-lg font-bold text-gray-900 dark:text-white">
+            <p className="text-lg font-bold text-gray-800 dark:text-white">
               ${product.price.toFixed(2)}
             </p>
             {product.originalPrice && product.originalPrice > product.price && (
-              <p className="text-sm text-gray-500 dark:text-gray-400 line-through">
+              <p className="text-sm text-gray-500 dark:text-white line-through">
                 ${product.originalPrice.toFixed(2)}
               </p>
             )}
@@ -61,7 +61,7 @@ const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
             href={product.affiliateLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-white dark:text-white shadow-sm hover:bg-primary-dark transition-colors duration-200"
+            className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-primary-dark transition-colors duration-200"
           >
             {t('common.buyNow')}
           </a>

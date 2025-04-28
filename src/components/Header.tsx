@@ -7,7 +7,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { memo, useCallback, useEffect, useState, useMemo } from 'react';
 import ThemeSwitcher from './ThemeSwitcher';
 import LanguageSwitcher from './LanguageSwitcher';
-import { useTheme } from 'next-themes';
+import { useTheme } from './ThemeProvider';
 
 // Memoize child components to prevent unnecessary re-renders
 const MemoizedThemeSwitcher = memo(ThemeSwitcher);
@@ -42,7 +42,7 @@ function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [currentLang, setCurrentLang] = useState('');
-  const { resolvedTheme } = useTheme();
+  const { theme } = useTheme();
 
   // Only run client-side code after mount
   useEffect(() => {
@@ -136,11 +136,13 @@ function Header() {
     { href: '/admin/add-product', label: 'common.admin' }
   ], []);
 
-  const headerClassName = useMemo(() => (
-    `sticky top-0 z-50 w-full transition-shadow duration-200 ${
-      isScrolled ? 'shadow-md bg-white dark:bg-gray-900' : 'bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm'
-    }`
-  ), [isScrolled]);
+  const headerClassName = useMemo(() => {
+    console.log('Recalculating headerClassName with theme:', theme);
+    // Use direct CSS classes based on the theme state
+    return `sticky top-0 z-50 w-full transition-shadow duration-200 ${
+      isScrolled ? 'shadow-md' : ''
+    } ${theme === 'dark' ? 'bg-gray-900' : 'bg-gray-50'} backdrop-blur-sm`;
+  }, [isScrolled, theme]);
 
   // Get RTL status directly from the document direction instead of inferring from language
   const isRtl = useMemo(() => {
@@ -150,15 +152,17 @@ function Header() {
   
   // Determine which logo to use based on the theme
   const logoSrc = useMemo(() => {
-    return resolvedTheme === 'dark' ? '/logos/logo-dark.png' : '/logos/logo-light.png';
-  }, [resolvedTheme]);
+    return theme === 'dark' ? '/logos/logo-dark.png' : '/logos/logo-light.png';
+  }, [theme]);
 
   if (!mounted) {
     return null; // Prevent layout shift during hydration
   }
 
   return (
-    <header className={headerClassName}>
+    <header 
+      className={headerClassName}
+    >
       <div className={`container mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center ${isRtl ? 'rtl' : 'ltr'}`}>
         <div className="flex items-center mb-4 sm:mb-0">
           <Link href="/" className="flex items-center">
@@ -180,7 +184,9 @@ function Header() {
                 key={link.href}
                 href={link.href}
                 className={`text-sm font-medium ${
-                  pathname === link.href ? 'text-primary' : 'text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary'
+                  pathname === link.href 
+                    ? 'text-primary dark:text-primary-light font-semibold' 
+                    : 'text-gray-900 dark:text-gray-100 hover:text-primary dark:hover:text-primary-light'
                 }`}
               >
                 {t(link.label)}
@@ -199,15 +205,15 @@ function Header() {
               />
               <button
                 type="submit"
-                className="absolute inset-y-0 right-0 rtl:right-auto rtl:left-0 flex items-center pr-3 rtl:pr-0 rtl:pl-3"
-                aria-label="Search"
+                className="absolute inset-y-0 right-0 rtl:left-0 rtl:right-auto flex items-center pr-3 rtl:pl-3 rtl:pr-0"
+                aria-label={t('common.search')}
               >
-                <SearchIcon className="h-5 w-5 text-gray-400" />
+                <SearchIcon className="h-5 w-5 text-gray-600 dark:text-gray-300" />
               </button>
             </div>
           </form>
 
-          <div className="flex items-center space-x-4 rtl:space-x-reverse">
+          <div className="flex items-center space-x-3 rtl:space-x-reverse">
             <MemoizedThemeSwitcher />
             <MemoizedLanguageSwitcher />
           </div>
@@ -217,5 +223,5 @@ function Header() {
   );
 }
 
-// Export a memoized version to prevent unnecessary re-renders
+// Export memoized component to prevent unnecessary re-renders
 export default memo(Header); 

@@ -143,6 +143,17 @@ The app features a reusable component system for consistent styling:
 - Dark mode optimized product cards
 - Form elements with proper focus states and dark mode support
 
+## Styling System
+
+The app uses a centralized styling system that combines Tailwind CSS with CSS variables for theming:
+
+- **Global styles**: `/src/styles/global.css` contains base styles and CSS variables
+- **Theme configuration**: `/src/styles/theme.ts` defines theme colors and reusable class collections
+- **Component styling**: Components use consistent Tailwind classes through the theme system
+- **Dark mode support**: All styles automatically support both light and dark modes
+
+This approach ensures consistency across the app while maintaining flexibility and type safety.
+
 ## Project Structure
 
 ```

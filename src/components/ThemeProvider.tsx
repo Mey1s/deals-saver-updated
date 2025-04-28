@@ -1,6 +1,7 @@
 'use client';
 
 import { ReactNode, useEffect, createContext, useContext, useState, useMemo } from 'react';
+import { getCurrentTheme } from '@/styles'; // Import from centralized styles
 
 // Create theme context
 interface ThemeContextType {
@@ -28,21 +29,10 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     
-    // Check for saved theme
-    const savedTheme = localStorage.getItem('theme');
-    
-    // Apply theme based on saved preference or system preference
-    if (savedTheme) {
-      setTheme(savedTheme);
-      applyTheme(savedTheme);
-    } else {
-      // Check system preference
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const systemTheme = prefersDark ? 'dark' : 'light';
-      setTheme(systemTheme);
-      applyTheme(systemTheme);
-      localStorage.setItem('theme', systemTheme);
-    }
+    // Get theme using the centralized utility
+    const initialTheme = getCurrentTheme();
+    setTheme(initialTheme);
+    applyTheme(initialTheme);
     
     // Listen for system theme changes
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -62,11 +52,14 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
 
   // Helper function to apply theme
   const applyTheme = (newTheme: string) => {
+    console.log('Applying theme:', newTheme);
+    
     // Apply to document
     if (newTheme === 'dark') {
       document.documentElement.classList.add('dark');
       document.documentElement.style.colorScheme = 'dark';
       document.body.classList.add('dark-theme');
+      console.log('Dark mode classes applied');
     } else {
       document.documentElement.classList.remove('dark');
       document.documentElement.style.colorScheme = 'light';
@@ -78,6 +71,8 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   const changeTheme = (newTheme: string) => {
     // Don't update if it's the same theme
     if (newTheme === theme) return;
+    
+    console.log('Theme changing from', theme, 'to', newTheme);
     
     // Update state
     setTheme(newTheme);

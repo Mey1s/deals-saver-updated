@@ -37,7 +37,7 @@ export function ClientPagination({ pagination, createPageUrl }: ClientPagination
         {pagination.hasPrevPage && (
           <Link
             href={createPageUrl(pagination.page - 1)}
-            className="px-3 py-1 rounded border border-gray-300 dark:border-gray-700 text-sm hover:bg-gray-100 dark:hover:bg-gray-800"
+            className="px-3 py-1 rounded border border-gray-300 dark:border-gray-700 text-sm hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-white"
           >
             {t('common.previous')}
           </Link>
@@ -71,8 +71,8 @@ export function ClientPagination({ pagination, createPageUrl }: ClientPagination
                 href={createPageUrl(pageNum)}
                 className={`px-3 py-1 rounded text-sm ${
                   pagination.page === pageNum
-                    ? 'bg-primary text-white dark:text-white'
-                    : 'border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300'
+                    ? 'bg-primary text-white'
+                    : 'border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-white'
                 }`}
               >
                 {pageNum}
@@ -85,7 +85,7 @@ export function ClientPagination({ pagination, createPageUrl }: ClientPagination
         {pagination.hasNextPage && (
           <Link
             href={createPageUrl(pagination.page + 1)}
-            className="px-3 py-1 border border-gray-300 dark:border-gray-700 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-sm text-gray-700 dark:text-gray-300"
+            className="px-3 py-1 border border-gray-300 dark:border-gray-700 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-sm text-gray-700 dark:text-white"
           >
             {t('common.next')}
           </Link>

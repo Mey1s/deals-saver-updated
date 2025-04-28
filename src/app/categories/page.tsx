@@ -61,7 +61,7 @@ export default async function CategoriesPage() {
         </h1>
       </div>
       
-      <p className="text-gray-600 dark:text-gray-400 mb-10 max-w-2xl">
+      <p className="text-gray-600 dark:text-white mb-10 max-w-2xl">
         Explore our curated selection of deals across various categories and find exactly what you're looking for.
       </p>
       
@@ -101,10 +101,10 @@ export default async function CategoriesPage() {
       {categories.length === 0 && (
         <div className="text-center py-16 border border-dashed border-gray-300 dark:border-gray-700 rounded-xl">
           <div className="text-5xl mb-4">🔍</div>
-          <p className="text-lg text-gray-600 dark:text-gray-400 mb-2">
+          <p className="text-lg text-gray-600 dark:text-white mb-2">
             No categories found at the moment.
           </p>
-          <p className="text-sm text-gray-500 dark:text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-white">
             Our team is working on adding exciting new deals. Check back soon!
           </p>
         </div>
