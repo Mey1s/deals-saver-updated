@@ -1,19 +1,31 @@
 'use client';
 
+import React, { memo, useCallback, useEffect, useState, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { memo, useCallback, useEffect, useState, useMemo } from 'react';
 import ThemeSwitcher from './ThemeSwitcher';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useTheme } from './ThemeProvider';
+import styles from './Header.module.css';
+
+// Product suggestion type
+interface ProductSuggestion {
+  _id: string;
+  name: string;
+  description?: string;
+  asin: string;
+  image?: string | null;
+  price: number;
+  discount?: number;
+}
 
 // Memoize child components to prevent unnecessary re-renders
 const MemoizedThemeSwitcher = memo(ThemeSwitcher);
 const MemoizedLanguageSwitcher = memo(LanguageSwitcher);
 
-function SearchIcon({ className = 'w-6 h-6' }) {
+function SearchIcon({ className = styles.svgIcon }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -43,6 +55,10 @@ function Header() {
   const [mounted, setMounted] = useState(false);
   const [currentLang, setCurrentLang] = useState('');
   const { theme } = useTheme();
+  const [suggestions, setSuggestions] = useState<ProductSuggestion[]>([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
 
   // Only run client-side code after mount
   useEffect(() => {
@@ -82,12 +98,24 @@ function Header() {
       }
     };
     
+    // Close suggestions when clicking outside
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        searchContainerRef.current && 
+        !searchContainerRef.current.contains(event.target as Node)
+      ) {
+        setShowSuggestions(false);
+      }
+    };
+    
     window.addEventListener('languageChange', handleCustomLanguageChange);
     window.addEventListener('scroll', handleScroll);
+    document.addEventListener('mousedown', handleClickOutside);
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('languageChange', handleCustomLanguageChange);
+      document.removeEventListener('mousedown', handleClickOutside);
       i18n.off('languageChanged', handleLanguageChanged);
     };
   }, [searchParams, i18n]);
@@ -102,14 +130,41 @@ function Header() {
     [searchParams]
   );
 
+  // Fetch autocomplete suggestions
+  const fetchSuggestions = useCallback(async (query: string) => {
+    if (!query || query.length < 2) {
+      setSuggestions([]);
+      return;
+    }
+    
+    setIsLoading(true);
+    try {
+      const response = await fetch(`/api/products/autocomplete?q=${encodeURIComponent(query)}`);
+      if (!response.ok) throw new Error('Failed to fetch suggestions');
+      
+      const data = await response.json();
+      setSuggestions(data.suggestions || []);
+    } catch (error) {
+      console.error('Error fetching suggestions:', error);
+      setSuggestions([]);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
   // Handle search input
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(e.target.value);
+    const value = e.target.value;
+    setSearchQuery(value);
+    
+    // Show suggestions when user types
+    setShowSuggestions(value.length > 0);
   };
 
   // Handle search submission
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setShowSuggestions(false);
     if (searchQuery.trim()) {
       router.push(`/products?${createQueryString('search', searchQuery)}`);
     } else {
@@ -117,7 +172,27 @@ function Header() {
     }
   };
 
-  // Debounce search input - using a dedicated useEffect 
+  // Handle suggestion click
+  const handleSuggestionClick = (suggestion: ProductSuggestion) => {
+    setShowSuggestions(false);
+    router.push(`/products/${suggestion.asin}`);
+  };
+
+  // Debounce search input for autocomplete suggestions
+  useEffect(() => {
+    if (!mounted || !searchQuery.trim()) {
+      setSuggestions([]);
+      return;
+    }
+    
+    const timeoutId = setTimeout(() => {
+      fetchSuggestions(searchQuery);
+    }, 300);
+
+    return () => clearTimeout(timeoutId);
+  }, [searchQuery, fetchSuggestions, mounted]);
+
+  // Debounce search input for URL update
   useEffect(() => {
     if (!mounted || pathname !== '/products' || !searchQuery.trim()) return;
     
@@ -136,12 +211,20 @@ function Header() {
     { href: '/admin/add-product', label: 'common.admin' }
   ], []);
 
-  const headerClassName = useMemo(() => {
-    console.log('Recalculating headerClassName with theme:', theme);
-    // Use direct CSS classes based on the theme state
-    return `sticky top-0 z-50 w-full transition-shadow duration-200 ${
-      isScrolled ? 'shadow-md' : ''
-    } ${theme === 'dark' ? 'bg-gray-900' : 'bg-gray-50'} backdrop-blur-sm`;
+  const headerClasses = useMemo(() => {
+    const classes = [styles.header];
+    
+    if (isScrolled) {
+      classes.push(styles.scrolled);
+    }
+    
+    if (theme === 'dark') {
+      classes.push(styles.dark);
+    } else {
+      classes.push(styles.light);
+    }
+    
+    return classes.join(' ');
   }, [isScrolled, theme]);
 
   // Get RTL status directly from the document direction instead of inferring from language
@@ -159,62 +242,141 @@ function Header() {
     return null; // Prevent layout shift during hydration
   }
 
+  // Create container class based on direction
+  const containerClass = `${styles.container} ${isRtl ? styles.rtl : styles.ltr}`;
+  
+  // Prepare search input and button classes based on direction
+  const searchInputClass = `${styles.searchInput} ${theme === 'dark' ? styles.dark : ''} ${isRtl ? styles.searchInputRtl : ''}`;
+  const searchButtonClass = `${styles.searchButton} ${theme === 'dark' ? styles.dark : ''} ${isRtl ? styles.searchButtonRtl : ''}`;
+  
+  // Prepare icon container and spacer classes based on direction
+  const iconSpacerClass = isRtl ? styles.iconSpacerRtl : styles.iconSpacer;
+  
+  // Prepare navigation content classes based on direction
+  const navContentClass = `${styles.navContent} ${isRtl ? styles.navContentRtl : ''}`;
+
+  // Suggestions container class
+  const suggestionsContainerClass = `${styles.suggestionsContainer} ${theme === 'dark' ? styles.dark : ''}`;
+
   return (
-    <header 
-      className={headerClassName}
-    >
-      <div className={`container mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center ${isRtl ? 'rtl' : 'ltr'}`}>
-        <div className="flex items-center mb-4 sm:mb-0">
-          <Link href="/" className="flex items-center">
+    <header className={headerClasses}>
+      <div className={containerClass}>
+        <div className={styles.logoContainer}>
+          <Link href="/" className={styles.logoLink}>
             <Image 
               src={logoSrc}
               alt={t('common.title')} 
-              width={150} 
-              height={50} 
-              className="h-10 w-auto" 
+              width={180} 
+              height={60} 
+              className={styles.logo}
               priority
             />
           </Link>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6 rtl:sm:space-x-reverse w-full sm:w-auto">
-          <nav className="flex space-x-6 rtl:space-x-reverse">
-            {navLinks.map(link => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`text-sm font-medium ${
-                  pathname === link.href 
-                    ? 'text-primary dark:text-primary-light font-semibold' 
-                    : 'text-gray-900 dark:text-gray-100 hover:text-primary dark:hover:text-primary-light'
-                }`}
-              >
-                {t(link.label)}
-              </Link>
+        <div className={styles.navContainer}>
+          <nav className={styles.navigation}>
+            {navLinks.map((link, index) => (
+              <React.Fragment key={link.href}>
+                {index > 0 && <span className={isRtl ? styles.spacerRtl : styles.spacer} />}
+                <Link
+                  href={link.href}
+                  className={`${styles.navLink} ${
+                    pathname === link.href 
+                      ? `${styles.navLinkActive} ${theme === 'dark' ? styles.dark : ''}` 
+                      : `${styles.navLinkNormal} ${theme === 'dark' ? styles.dark : ''}`
+                  }`}
+                >
+                  {t(link.label)}
+                </Link>
+              </React.Fragment>
             ))}
           </nav>
 
-          <form onSubmit={handleSearchSubmit} className="w-full sm:w-auto">
-            <div className="relative">
+          <form onSubmit={handleSearchSubmit} className={styles.searchForm}>
+            <div className={styles.searchContainer} ref={searchContainerRef}>
               <input
                 type="text"
                 placeholder={t('common.search')}
                 value={searchQuery}
                 onChange={handleSearchChange}
-                className="w-full min-w-[200px] rounded-full border border-gray-300 dark:border-gray-700 py-2 pl-4 pr-10 rtl:pl-10 rtl:pr-4 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:bg-gray-800 dark:text-white"
+                className={searchInputClass}
+                onFocus={() => setShowSuggestions(searchQuery.length > 0)}
               />
               <button
                 type="submit"
-                className="absolute inset-y-0 right-0 rtl:left-0 rtl:right-auto flex items-center pr-3 rtl:pl-3 rtl:pr-0"
+                className={searchButtonClass}
                 aria-label={t('common.search')}
               >
-                <SearchIcon className="h-5 w-5 text-gray-600 dark:text-gray-300" />
+                <SearchIcon className={`${styles.searchIcon} ${theme === 'dark' ? styles.dark : ''}`} />
               </button>
+              
+              {/* Autocomplete suggestions */}
+              {showSuggestions && (
+                <div className={suggestionsContainerClass}>
+                  {isLoading ? (
+                    <div className={`${styles.noSuggestions} ${theme === 'dark' ? styles.dark : ''}`}>
+                      {t('common.loading')}...
+                    </div>
+                  ) : suggestions.length > 0 ? (
+                    suggestions.map((suggestion) => (
+                      <div
+                        key={suggestion._id}
+                        className={`${styles.suggestionItem} ${theme === 'dark' ? styles.dark : ''}`}
+                        onClick={() => handleSuggestionClick(suggestion)}
+                      >
+                        {suggestion.image ? (
+                          <img 
+                            src={suggestion.image} 
+                            alt={suggestion.name}
+                            className={`${styles.suggestionImage} ${theme === 'dark' ? styles.dark : ''}`}
+                            onError={(e) => {
+                              // Replace with placeholder on error
+                              const imgElement = e.target as HTMLImageElement;
+                              imgElement.style.display = 'none';
+                              
+                              // Find the placeholder element and show it
+                              const placeholderElement = imgElement.nextElementSibling as HTMLDivElement;
+                              if (placeholderElement) {
+                                placeholderElement.style.display = 'flex';
+                              }
+                            }}
+                          />
+                        ) : null}
+                        <div 
+                          className={`${styles.suggestionImagePlaceholder} ${theme === 'dark' ? styles.dark : ''}`}
+                          style={{ display: suggestion.image ? 'none' : 'flex' }}
+                        >
+                          {suggestion.name.charAt(0)}
+                        </div>
+                        <div className={styles.suggestionContent}>
+                          <div className={`${styles.suggestionTitle} ${theme === 'dark' ? styles.dark : ''}`}>
+                            {suggestion.name}
+                          </div>
+                          {suggestion.description && (
+                            <div className={`${styles.suggestionDesc} ${theme === 'dark' ? styles.dark : ''}`}>
+                              {suggestion.description}
+                            </div>
+                          )}
+                          <div className={`${styles.suggestionId} ${theme === 'dark' ? styles.dark : ''}`}>
+                            {suggestion.asin}
+                          </div>
+                        </div>
+                      </div>
+                    ))
+                  ) : searchQuery.length > 1 ? (
+                    <div className={`${styles.noSuggestions} ${theme === 'dark' ? styles.dark : ''}`}>
+                      {t('common.noResults')}
+                    </div>
+                  ) : null}
+                </div>
+              )}
             </div>
           </form>
 
-          <div className="flex items-center space-x-3 rtl:space-x-reverse">
+          <div className={styles.iconContainer}>
             <MemoizedThemeSwitcher />
+            <span className={iconSpacerClass} />
             <MemoizedLanguageSwitcher />
           </div>
         </div>
@@ -224,4 +386,4 @@ function Header() {
 }
 
 // Export memoized component to prevent unnecessary re-renders
-export default memo(Header); 
+export default memo(Header);

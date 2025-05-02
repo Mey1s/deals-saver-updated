@@ -1,0 +1,39 @@
+/* ThemeSwitcher CSS Module */
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.placeholder {
+  width: 2rem;
+  height: 2rem;
+  background-color: #e5e7eb;
+  border-radius: 0.375rem;
+}
+
+:global(.dark) .placeholder {
+  background-color: #374151;
+}
+
+.themeButton {
+  padding: 0.5rem;
+  border-width: 1px;
+  border-radius: 0.375rem;
+  background-color: #e5e7eb;
+  color: #1f2937;
+  transition: background-color 0.3s ease;
+}
+
+.themeButton:hover {
+  background-color: #d1d5db;
+}
+
+:global(.dark) .themeButton {
+  background-color: #374151;
+  color: #ffffff;
+}
+
+:global(.dark) .themeButton:hover {
+  background-color: #4b5563;
+} 

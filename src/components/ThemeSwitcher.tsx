@@ -2,9 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { useTheme } from './ThemeProvider';
-import { cn } from '@/styles';
+import styles from './ThemeSwitcher.module.css';
 
-// Import icons with better type safety
 interface IconProps {
   className?: string;
 }
@@ -65,22 +64,20 @@ function ThemeSwitcher() {
 
   // If not mounted, render placeholder to avoid hydration issues
   if (!mounted) {
-    return <div className="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded-md"></div>;
+    return <div className={styles.placeholder}></div>;
   }
 
   return (
     <button
       onClick={toggleTheme}
-      className={cn(
-        "p-2 rounded-md bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors",
-      )}
+      className={styles.themeButton}
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       type="button"
     >
       {theme === 'dark' ? (
-        <SunIcon className="w-5 h-5" />
+        <SunIcon className={styles.icon} />
       ) : (
-        <MoonIcon className="w-5 h-5" />
+        <MoonIcon className={styles.icon} />
       )}
     </button>
   );

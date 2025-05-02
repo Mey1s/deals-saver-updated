@@ -5,6 +5,7 @@ import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { IProduct } from '@/lib/db/models/product';
+import styles from './ProductCard.module.css';
 
 interface ProductCardProps {
   product: IProduct;
@@ -17,41 +18,41 @@ const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
   const slug = `${product.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${product.asin}`;
   
   return (
-    <div className="group relative overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm hover:shadow-md transition-shadow duration-200">
+    <div className={styles.card}>
       <Link href={`/product/${slug}`}>
-        <div className="aspect-h-1 aspect-w-1 w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+        <div className={styles.imageContainer}>
           <Image
             src={product.images[0] || '/placeholder-product.jpg'}
             alt={product.title}
             width={300}
             height={300}
-            className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+            className={styles.productImage}
             loading="lazy"
             sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
           />
         </div>
         
         {product.discount > 0 && (
-          <div className="absolute top-2 right-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
+          <div className={styles.discountBadge}>
             -{product.discount}%
           </div>
         )}
       </Link>
       
-      <div className="p-4">
+      <div className={styles.contentContainer}>
         <Link href={`/product/${slug}`}>
-          <h3 className="text-sm font-medium text-gray-800 dark:text-white line-clamp-2 min-h-[40px]">
+          <h3 className={styles.title}>
             {product.title}
           </h3>
         </Link>
         
-        <div className="mt-2 flex items-center justify-between">
+        <div className={styles.priceContainer}>
           <div>
-            <p className="text-lg font-bold text-gray-800 dark:text-white">
+            <p className={styles.price}>
               ${product.price.toFixed(2)}
             </p>
             {product.originalPrice && product.originalPrice > product.price && (
-              <p className="text-sm text-gray-500 dark:text-white line-through">
+              <p className={styles.originalPrice}>
                 ${product.originalPrice.toFixed(2)}
               </p>
             )}
@@ -61,7 +62,7 @@ const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
             href={product.affiliateLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-primary-dark transition-colors duration-200"
+            className={styles.buyButton}
           >
             {t('common.buyNow')}
           </a>

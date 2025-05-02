@@ -5,6 +5,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import i18n from '@/i18n';
 import { LANGUAGES, SUPPORTED_LANGUAGE_CODES } from '@/constants/languages';
+import styles from './LanguageSwitcher.module.css';
 
 export default function LanguageSwitcher() {
   const router = useRouter();
@@ -90,15 +91,15 @@ export default function LanguageSwitcher() {
   // Avoid hydration issues
   if (!mounted) {
     return (
-      <div className="relative min-w-[100px]">
+      <div className={styles.switcherContainer}>
         <select 
-          className="w-full appearance-none bg-gray-200 dark:bg-gray-700 rounded-md px-3 py-2 pr-8 cursor-not-allowed"
+          className={styles.select}
           disabled
         >
           <option>{currentLanguage.toUpperCase()}</option>
         </select>
-        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700 dark:text-white">
-          <svg className="h-4 w-4 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+        <div className={styles.icon}>
+          <svg className={styles.iconSvg} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
             <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
           </svg>
         </div>
@@ -107,12 +108,12 @@ export default function LanguageSwitcher() {
   }
 
   return (
-    <div className="relative min-w-[100px]">
+    <div className={styles.switcherContainer}>
       <select 
         value={currentLanguage}
         onChange={handleSelectChange}
         disabled={changing}
-        className="w-full appearance-none bg-gray-200 dark:bg-gray-700 dark:text-white rounded-md px-3 py-2 pr-8 focus:outline-none focus:ring-2 focus:ring-primary transition-colors"
+        className={styles.select}
         aria-label="Select language"
       >
         {LANGUAGES.map(lang => (
@@ -121,8 +122,8 @@ export default function LanguageSwitcher() {
           </option>
         ))}
       </select>
-      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700 dark:text-white">
-        <svg className="h-4 w-4 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+      <div className={styles.icon}>
+        <svg className={styles.iconSvg} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
           <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
         </svg>
       </div>

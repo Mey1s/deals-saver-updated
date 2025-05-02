@@ -2,6 +2,7 @@
 
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
+import styles from './ClientProductsHeader.module.css';
 
 interface ClientProductsHeaderProps {
   total: number;
@@ -21,19 +22,19 @@ export function ClientProductsHeader({ total, sortBy, search, category }: Client
 
   if (!mounted) {
     // Return a placeholder during SSR to prevent hydration errors
-    return <div className="mb-6" />;
+    return <div className={styles.header} />;
   }
 
   return (
-    <div className="mb-6">
-      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+    <div className={styles.header}>
+      <h1>
         {search 
           ? t('common.searchResults', { query: search }) 
           : t('common.allProducts')}
         {category && ` ${t('common.inCategory', { category: category })}`}
         {sortBy && sortBy === 'discount-desc' && ` ${t('common.withHighestDiscount')}`}
       </h1>
-      <p className="text-gray-500 dark:text-white">
+      <p className={styles.resultsCount}>
         {t('common.showingProducts', { count: total })}
       </p>
     </div>

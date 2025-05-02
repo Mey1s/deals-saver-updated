@@ -1,0 +1,38 @@
+.container {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+}
+
+.title {
+  color: #ff5722;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.paragraph {
+  color: #333;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cardTitle {
+  color: #2563eb;
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.cardText {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.4;
+} 

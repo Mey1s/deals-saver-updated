@@ -61,6 +61,14 @@
     "priceLowToHigh": "Price: Low to High",
     "priceHighToLow": "Price: High to Low",
     "biggestDiscount": "Biggest Discount",
+    "loading": "Loading",
+    "noResults": "No results found",
+    "notFoundPage": {
+      "title": "404",
+      "subtitle": "Page Not Found",
+      "message": "The page you are looking for doesn't exist or has been moved.",
+      "backToHome": "Back to Home"
+    },
     "checkout": {
       "title": "Checkout",
       "loading": "Loading your cart...",

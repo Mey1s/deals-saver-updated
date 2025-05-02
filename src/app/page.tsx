@@ -5,6 +5,8 @@ import ProductCard from '@/components/ProductCard';
 import connectDB from '@/lib/db/connect';
 import ProductModel, { IProduct } from '@/lib/db/models/product';
 import { cache } from 'react';
+import styles from './page.module.css';
+import TestComponent from '@/components/TestComponent';
 
 // Import translations directly
 import enCommon from '@/locales/en/common.json';
@@ -66,32 +68,32 @@ export default async function Home() {
   ]);
 
   return (
-    <div className="space-y-12">
+    <div className={styles.container}>
       {/* Hero Section */}
-      <section className="relative bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg">
-        <div className="container mx-auto px-6 py-16 relative z-10">
-          <div className="max-w-2xl">
-            <h1 className="text-4xl font-bold mb-4 text-primary dark:text-primary">
+      <section className={styles.heroSection}>
+        <div className={styles.heroContainer}>
+          <div className={styles.heroContent}>
+            <h1 className={styles.heroTitle}>
               {t.findAmazingDeals}
             </h1>
-            <p className="text-lg mb-8 text-gray-700 dark:text-white">
+            <p className={styles.heroDescription}>
               {t.discoverDiscounts}
             </p>
             <Link
               href="/products"
-              className="bg-primary dark:bg-primary text-white dark:text-white font-semibold px-6 py-3 rounded-full inline-block hover:bg-primary-dark dark:hover:bg-primary-dark transition-colors"
+              className={styles.heroButton}
             >
               {t.browseAllDeals}
             </Link>
           </div>
         </div>
-        <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-primary/20 to-transparent dark:from-primary/10 dark:to-transparent">
-          <div className="absolute inset-0 opacity-20">
+        <div className={styles.heroBackground}>
+          <div className={styles.heroPattern}>
             <Image
               src="/shopping-pattern.png"
               alt="Shopping pattern"
               fill
-              className="object-cover"
+              className={styles.heroImage}
               priority={false}
             />
           </div>
@@ -100,24 +102,24 @@ export default async function Home() {
 
       {/* Featured Products */}
       <section>
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{t.featured}</h2>
+        <div className={styles.sectionHeader}>
+          <h2 className={styles.sectionTitle}>{t.featured}</h2>
           <Link 
             href="/products?sortBy=discount-desc" 
-            className="text-primary hover:text-primary-dark dark:hover:text-primary-light"
+            className={styles.viewAllLink}
           >
             {t.viewAll}
           </Link>
         </div>
         
         {featuredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className={styles.productsGrid}>
             {featuredProducts.map((product) => (
               <ProductCard key={product._id} product={product} />
             ))}
           </div>
         ) : (
-          <p className="text-gray-500 dark:text-white py-10 text-center">
+          <p className={styles.noProductsMessage}>
             {t.noFeaturedProducts}
           </p>
         )}
@@ -125,44 +127,46 @@ export default async function Home() {
 
       {/* New Arrivals */}
       <section>
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{t.newItems}</h2>
+        <div className={styles.sectionHeader}>
+          <h2 className={styles.sectionTitle}>{t.newItems}</h2>
           <Link 
             href="/products?sortBy=newest" 
-            className="text-primary hover:text-primary-dark dark:hover:text-primary-light"
+            className={styles.viewAllLink}
           >
             {t.viewAll}
           </Link>
         </div>
         
         {newProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className={styles.productsGrid}>
             {newProducts.map((product) => (
               <ProductCard key={product._id} product={product} />
             ))}
           </div>
         ) : (
-          <p className="text-gray-500 dark:text-white py-10 text-center">
+          <p className={styles.noProductsMessage}>
             {t.noNewProducts}
           </p>
         )}
       </section>
 
       {/* Call to Action */}
-      <section className="bg-gray-100 dark:bg-gray-800 rounded-lg p-8 text-center">
-        <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
+      <section className={styles.ctaSection}>
+        <h2 className={styles.ctaTitle}>
           {t.neverMissDeal}
         </h2>
-        <p className="mb-6 max-w-2xl mx-auto text-gray-700 dark:text-white">
+        <p className={styles.ctaDescription}>
           {t.joinCommunity}
         </p>
         <Link
           href="/products"
-          className="bg-primary dark:bg-primary text-white dark:text-white font-semibold px-6 py-3 rounded-full inline-block hover:bg-primary-dark dark:hover:bg-primary-dark transition-colors"
+          className={styles.ctaButton}
         >
           {t.exploreAllDeals}
         </Link>
       </section>
+
+      <TestComponent />
     </div>
   );
 }

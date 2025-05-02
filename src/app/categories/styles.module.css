@@ -1,0 +1,188 @@
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  background: linear-gradient(to bottom, var(--gray-50) 0%, white 100%);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.headerIcon {
+  height: 1.5rem;
+  width: 1.5rem;
+  color: #f59e0b; /* amber-500 */
+}
+
+.title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  background: linear-gradient(to right, #9333ea, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.description {
+  color: #4b5563; /* gray-600 */
+  margin-bottom: 2.5rem;
+  max-width: 42rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  transition: all 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, rgba(147, 51, 234, 0.8), rgba(59, 130, 246, 0.8));
+  opacity: 0.9;
+  z-index: 10;
+  transition: opacity 0.3s;
+}
+
+.card:hover .cardOverlay {
+  opacity: 1;
+}
+
+.cardBackground {
+  position: absolute;
+  inset: 0;
+  background-color: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  z-index: 0;
+}
+
+.cardPattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  background-image: radial-gradient(#444 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.cardContent {
+  position: relative;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  z-index: 20;
+  color: white;
+}
+
+.cardIcon {
+  font-size: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.card:hover .cardTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.cardBadge {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 4rem 0;
+  border: 1px dashed #d1d5db; /* gray-300 */
+  border-radius: 0.75rem;
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.emptyTitle {
+  font-size: 1.125rem;
+  color: #4b5563; /* gray-600 */
+  margin-bottom: 0.5rem;
+}
+
+.emptyDescription {
+  font-size: 0.875rem;
+  color: #6b7280; /* gray-500 */
+}
+
+/* Dark mode styles */
+@media (prefers-color-scheme: dark) {
+  .container {
+    background: linear-gradient(to bottom, var(--gray-900) 0%, var(--gray-950) 100%);
+  }
+  
+  .description {
+    color: white;
+  }
+  
+  .cardBackground {
+    background-color: #1f2937; /* gray-800 */
+  }
+  
+  .cardPattern {
+    background-image: radial-gradient(#ccc 1px, transparent 1px);
+  }
+  
+  .emptyState {
+    border-color: #374151; /* gray-700 */
+  }
+  
+  .emptyTitle, .emptyDescription {
+    color: white;
+  }
+}
+
+/* Responsive styles */
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+} 

@@ -1,0 +1,52 @@
+.switcherContainer {
+  position: relative;
+  min-width: 100px;
+}
+
+.select {
+  width: 100%;
+  appearance: none;
+  background-color: #e5e7eb; /* gray-200 */
+  border-radius: 0.375rem; /* rounded-md */
+  padding: 0.5rem 0.75rem; /* px-3 py-2 */
+  padding-right: 2rem; /* pr-8 */
+  transition: all 0.2s ease-in-out; /* transition-colors */
+}
+
+.select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary-color, #3b82f6);
+}
+
+.select:disabled {
+  cursor: not-allowed;
+}
+
+.icon {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  color: #374151; /* text-gray-700 */
+}
+
+/* Dark mode styles */
+:global(.dark) .select {
+  background-color: #374151; /* dark:bg-gray-700 */
+  color: white; /* dark:text-white */
+}
+
+:global(.dark) .icon {
+  color: white; /* dark:text-white */
+}
+
+.iconSvg {
+  height: 1rem;
+  width: 1rem;
+  fill: currentColor;
+} 

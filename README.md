@@ -16,7 +16,7 @@ Deal Whisperer is a responsive e-commerce platform designed to display affiliate
 
 - **Frontend**: NextJS with TypeScript
 - **Database**: MongoDB
-- **Styling**: Tailwind CSS
+- **Styling**: Pure CSS with CSS Modules
 - **Internationalization**: next-i18next
 - **Additional Libraries**:
   - nanoid for generating unique short codes
@@ -24,7 +24,6 @@ Deal Whisperer is a responsive e-commerce platform designed to display affiliate
   - Axios for API requests
   - next-themes for light/dark mode management
   - class-variance-authority and clsx for type-safe UI components
-  - tailwind-merge for className merging
 
 ## Getting Started
 
@@ -145,14 +144,14 @@ The app features a reusable component system for consistent styling:
 
 ## Styling System
 
-The app uses a centralized styling system that combines Tailwind CSS with CSS variables for theming:
+The app uses a centralized styling system that leverages CSS variables for theming:
 
 - **Global styles**: `/src/styles/global.css` contains base styles and CSS variables
-- **Theme configuration**: `/src/styles/theme.ts` defines theme colors and reusable class collections
-- **Component styling**: Components use consistent Tailwind classes through the theme system
+- **CSS Modules**: Each component has its own modular CSS file (e.g., `ComponentName.module.css`)
+- **Theme configuration**: CSS variables define colors and styles for light and dark modes
 - **Dark mode support**: All styles automatically support both light and dark modes
 
-This approach ensures consistency across the app while maintaining flexibility and type safety.
+This approach ensures consistency across the app while maintaining flexibility and clean separation of concerns.
 
 ## Project Structure
 
@@ -172,7 +171,6 @@ deal-whisperer/
 ├── .env.local        # Environment variables (not in repo)
 ├── next.config.mjs   # Next.js configuration
 ├── package.json      # Project dependencies
-├── tailwind.config.js # Tailwind CSS configuration
 └── tsconfig.json     # TypeScript configuration
 ```
 
@@ -183,10 +181,9 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ## Acknowledgements
 
 - [Next.js](https://nextjs.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
 - [MongoDB](https://www.mongodb.com/)
 - [Mongoose](https://mongoosejs.com/)
 - [nanoid](https://github.com/ai/nanoid)
 
 ## Last Code Review
-Date: 2023-10-24
+Date: 2024-11-05

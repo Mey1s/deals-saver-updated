@@ -1,0 +1,149 @@
+/* Container styles */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  color: #1a202c;
+}
+
+:global(.dark) .container {
+  color: white;
+}
+
+/* Page title */
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #1a202c;
+}
+
+:global(.dark) .title {
+  color: white;
+}
+
+/* Form container */
+.formContainer {
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Instructions container */
+.instructionsContainer {
+  margin-top: 2rem;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+:global(.dark) .instructionsContainer {
+  background-color: #2d3748;
+}
+
+/* Instructions title */
+.instructionsTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1a202c;
+}
+
+:global(.dark) .instructionsTitle {
+  color: white;
+}
+
+/* Instructions content */
+.instructionsContent {
+  color: #2d3748;
+}
+
+:global(.dark) .instructionsContent {
+  color: white;
+}
+
+/* Paragraph */
+.paragraph {
+  margin-bottom: 1rem;
+}
+
+/* Ordered list */
+.stepsList {
+  list-style-type: decimal;
+  list-style-position: inside;
+  margin-left: 1rem;
+}
+
+.stepsList li {
+  margin-top: 1rem;
+  color: #2d3748;
+}
+
+:global(.dark) .stepsList li {
+  color: white;
+}
+
+/* Step spacing */
+.stepsList li + li {
+  margin-top: 1rem;
+}
+
+/* Step title */
+.stepTitle {
+  font-weight: 500;
+  color: #1a202c;
+}
+
+:global(.dark) .stepTitle {
+  color: white;
+}
+
+/* Step description */
+.stepDescription {
+  color: #4a5568;
+}
+
+:global(.dark) .stepDescription {
+  color: white;
+}
+
+/* Note box */
+.noteBox {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #ebf8ff;
+  border-radius: 0.375rem;
+}
+
+:global(.dark) .noteBox {
+  background-color: #2c5282;
+}
+
+/* Note text */
+.noteText {
+  font-size: 0.875rem;
+  color: #2c5282;
+}
+
+:global(.dark) .noteText {
+  color: #ebf8ff;
+}
+
+/* Note label */
+.noteLabel {
+  font-weight: 500;
+  color: #2a4365;
+}
+
+:global(.dark) .noteLabel {
+  color: white;
+} 

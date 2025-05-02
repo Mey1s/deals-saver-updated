@@ -61,6 +61,14 @@
     "priceLowToHigh": "מחיר: מהנמוך לגבוה",
     "priceHighToLow": "מחיר: מהגבוה לנמוך",
     "biggestDiscount": "ההנחה הגדולה ביותר",
+    "loading": "טוען",
+    "noResults": "לא נמצאו תוצאות",
+    "notFoundPage": {
+      "title": "404",
+      "subtitle": "דף לא נמצא",
+      "message": "הדף שאתה מחפש אינו קיים או הועבר.",
+      "backToHome": "חזרה לדף הבית"
+    },
     "checkout": {
       "title": "תשלום",
       "loading": "טוען את העגלה שלך...",

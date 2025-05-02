@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
+import styles from './page.module.css';
 
 interface CartItem {
   id: string;
@@ -67,14 +68,14 @@ export default function CartPage() {
 
   if (isLoading) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        <h1 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
+      <div className={styles.container}>
+        <h1 className={styles.title}>
           {t('cart.loading')}
         </h1>
-        <div className="animate-pulse">
-          <div className="h-24 bg-gray-200 dark:bg-gray-700 rounded mb-4"></div>
-          <div className="h-24 bg-gray-200 dark:bg-gray-700 rounded mb-4"></div>
-          <div className="h-24 bg-gray-200 dark:bg-gray-700 rounded mb-4"></div>
+        <div className={styles.pulsing}>
+          <div className={styles.loadingPlaceholder}></div>
+          <div className={styles.loadingPlaceholder}></div>
+          <div className={styles.loadingPlaceholder}></div>
         </div>
       </div>
     );
@@ -82,15 +83,15 @@ export default function CartPage() {
 
   if (cartItems.length === 0) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        <h1 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
+      <div className={styles.container}>
+        <h1 className={styles.title}>
           {t('cart.title')}
         </h1>
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 text-center">
-          <p className="text-gray-700 dark:text-white mb-6">
+        <div className={styles.emptyCart}>
+          <p className={styles.emptyCartMessage}>
             {t('cart.empty')}
           </p>
-          <Link href="/products" className="bg-primary text-white px-4 py-2 rounded hover:bg-primary-dark transition-colors">
+          <Link href="/products" className={styles.checkoutButton}>
             {t('cart.continueShopping')}
           </Link>
         </div>
@@ -99,59 +100,59 @@ export default function CartPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
+    <div className={styles.container}>
+      <h1 className={styles.title}>
         {t('cart.title')}
       </h1>
       
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className={styles.grid}>
         {/* Cart Items */}
-        <div className="lg:col-span-2">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md">
-            <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 className="text-lg font-semibold text-gray-800 dark:text-white">
+        <div>
+          <div className={styles.itemsContainer}>
+            <div className={styles.itemsHeader}>
+              <h2 className={styles.itemsTitle}>
                 {t('cart.items', { count: cartItems.length })}
               </h2>
             </div>
             
-            <div className="divide-y divide-gray-200 dark:divide-gray-700">
+            <div className={styles.itemsList}>
               {cartItems.map((item) => (
-                <div key={item.id} className="p-4 flex flex-col sm:flex-row items-center">
-                  <div className="w-24 h-24 relative mb-4 sm:mb-0 sm:mr-4 flex-shrink-0">
+                <div key={item.id} className={styles.item}>
+                  <div className={styles.imageContainer}>
                     <Image 
                       src={item.image} 
                       alt={item.title}
                       fill
-                      className="object-cover rounded"
+                      className={styles.image}
                     />
                   </div>
                   
-                  <div className="flex-grow sm:ml-4">
-                    <Link href={`/product/${item.slug}`} className="text-lg font-medium text-gray-800 dark:text-white hover:text-primary dark:hover:text-primary-light transition-colors">
+                  <div className={styles.itemContent}>
+                    <Link href={`/product/${item.slug}`} className={styles.itemTitle}>
                       {item.title}
                     </Link>
                     
-                    <div className="flex items-center mt-2">
-                      <span className="text-primary dark:text-primary-light font-semibold">${item.price.toFixed(2)}</span>
+                    <div className={styles.priceContainer}>
+                      <span className={styles.price}>${item.price.toFixed(2)}</span>
                       {item.discountPercentage > 0 && (
-                        <span className="text-gray-500 dark:text-gray-400 line-through ml-2">${item.originalPrice.toFixed(2)}</span>
+                        <span className={styles.originalPrice}>${item.originalPrice.toFixed(2)}</span>
                       )}
                     </div>
                     
-                    <div className="flex items-center justify-between mt-4">
-                      <div className="flex items-center border border-gray-300 dark:border-gray-600 rounded">
+                    <div className={styles.itemControls}>
+                      <div className={styles.quantityControl}>
                         <button 
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                          className="px-3 py-1 text-gray-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                          className={styles.quantityButton}
                         >
                           -
                         </button>
-                        <span className="px-3 py-1 text-gray-800 dark:text-white">
+                        <span className={styles.quantityNumber}>
                           {item.quantity}
                         </span>
                         <button 
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                          className="px-3 py-1 text-gray-600 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                          className={styles.quantityButton}
                         >
                           +
                         </button>
@@ -159,7 +160,7 @@ export default function CartPage() {
                       
                       <button 
                         onClick={() => removeItem(item.id)}
-                        className="text-gray-500 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-colors"
+                        className={styles.removeButton}
                       >
                         {t('cart.remove')}
                       </button>
@@ -172,30 +173,30 @@ export default function CartPage() {
         </div>
         
         {/* Order Summary */}
-        <div className="lg:col-span-1">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 sticky top-4">
-            <h2 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+        <div>
+          <div className={styles.summary}>
+            <h2 className={styles.summaryTitle}>
               {t('cart.orderSummary')}
             </h2>
             
-            <div className="space-y-4">
-              <div className="flex justify-between text-gray-600 dark:text-white">
+            <div className={styles.summaryItems}>
+              <div className={styles.summaryItem}>
                 <span>{t('cart.subtotal')}</span>
                 <span>${calculateSubtotal().toFixed(2)}</span>
               </div>
               
-              <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
-                <div className="flex justify-between font-semibold text-gray-800 dark:text-white">
+              <div className={styles.summaryDivider}>
+                <div className={styles.total}>
                   <span>{t('cart.total')}</span>
                   <span>${calculateSubtotal().toFixed(2)}</span>
                 </div>
               </div>
               
-              <button className="w-full bg-primary text-white py-3 rounded-md hover:bg-primary-dark transition-colors mt-4">
+              <button className={styles.checkoutButton}>
                 {t('cart.checkout')}
               </button>
               
-              <Link href="/products" className="block text-center text-primary dark:text-primary-light hover:underline mt-4">
+              <Link href="/products" className={styles.continueShopping}>
                 {t('cart.continueShopping')}
               </Link>
             </div>

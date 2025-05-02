@@ -21,7 +21,6 @@ const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   experimental: {
-    optimizeCss: true,
     scrollRestoration: true,
   },
   compiler: {
@@ -29,4 +28,4 @@ const nextConfig = {
   },
 };
 
-export default nextConfig; 
+export default nextConfig;

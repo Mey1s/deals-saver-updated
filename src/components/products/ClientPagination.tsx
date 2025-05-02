@@ -3,6 +3,7 @@
 import { useTranslation } from 'react-i18next';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import styles from './ClientPagination.module.css';
 
 interface PaginationInfo {
   page: number;
@@ -27,24 +28,24 @@ export function ClientPagination({ pagination, createPageUrl }: ClientPagination
 
   if (!mounted) {
     // Return a placeholder during SSR to prevent hydration errors
-    return <div className="mt-8" />;
+    return <div className={styles.paginationContainer} />;
   }
 
   return (
-    <div className="mt-8 flex justify-center">
-      <nav className="flex items-center space-x-2">
+    <div className={styles.paginationContainer}>
+      <nav className={styles.pagination}>
         {/* Previous page */}
         {pagination.hasPrevPage && (
           <Link
             href={createPageUrl(pagination.page - 1)}
-            className="px-3 py-1 rounded border border-gray-300 dark:border-gray-700 text-sm hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-white"
+            className={styles.pageItem}
           >
             {t('common.previous')}
           </Link>
         )}
         
         {/* Page numbers */}
-        <div className="flex space-x-1">
+        <div className={styles.pagination}>
           {Array.from({ length: Math.min(5, pagination.totalPages) }, (_, i) => {
             // Show 5 pages max, with current page in the middle if possible
             let pageNum;
@@ -69,11 +70,7 @@ export function ClientPagination({ pagination, createPageUrl }: ClientPagination
               <Link
                 key={pageNum}
                 href={createPageUrl(pageNum)}
-                className={`px-3 py-1 rounded text-sm ${
-                  pagination.page === pageNum
-                    ? 'bg-primary text-white'
-                    : 'border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-white'
-                }`}
+                className={`${styles.pageItem} ${pagination.page === pageNum ? styles.active : ''}`}
               >
                 {pageNum}
               </Link>
@@ -85,7 +82,7 @@ export function ClientPagination({ pagination, createPageUrl }: ClientPagination
         {pagination.hasNextPage && (
           <Link
             href={createPageUrl(pagination.page + 1)}
-            className="px-3 py-1 border border-gray-300 dark:border-gray-700 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-sm text-gray-700 dark:text-white"
+            className={styles.pageItem}
           >
             {t('common.next')}
           </Link>

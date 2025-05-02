@@ -1,0 +1,33 @@
+.container {
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width: 800px;
+  background-color: #f5f5f5;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  color: #333;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.text {
+  color: #666;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+/* Dark mode styles */
+:global(.dark) .container {
+  background-color: #333;
+}
+
+:global(.dark) .title {
+  color: #fff;
+}
+
+:global(.dark) .text {
+  color: #ccc;
+} 

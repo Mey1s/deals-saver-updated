@@ -58,9 +58,17 @@
     "other": "Otro",
     "allCategories": "Todas las Categorías",
     "newest": "Más Reciente",
-    "priceLowToHigh": "Precio: De Menor a Mayor",
-    "priceHighToLow": "Precio: De Mayor a Menor",
-    "biggestDiscount": "Mayor Descuento",
+    "priceLowToHigh": "Precio: De menor a mayor",
+    "priceHighToLow": "Precio: De mayor a menor",
+    "biggestDiscount": "Mayor descuento",
+    "loading": "Cargando",
+    "noResults": "No se encontraron resultados",
+    "notFoundPage": {
+      "title": "404",
+      "subtitle": "Página no encontrada",
+      "message": "La página que estás buscando no existe o ha sido movida.",
+      "backToHome": "Volver al inicio"
+    },
     "checkout": {
       "title": "Pago",
       "loading": "Cargando tu carrito...",

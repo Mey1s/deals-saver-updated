@@ -1,60 +1,48 @@
 'use client';
 
 import { ButtonHTMLAttributes, ReactNode, forwardRef } from 'react';
-import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from '@/styles';
+import { mergeClasses } from '@/lib/css-utils';
+import styles from './Button.module.css';
 
-// Define button variants using class-variance-authority
-const buttonVariants = cva(
-  'inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus:ring-primary disabled:pointer-events-none disabled:opacity-50',
-  {
-    variants: {
-      variant: {
-        default: 'bg-primary text-white shadow hover:bg-primary-dark dark:hover:brightness-125',
-        outline: 'border border-gray-300 dark:border-gray-700 bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-white',
-        ghost: 'bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-white',
-        link: 'bg-transparent underline-offset-4 hover:underline text-primary dark:text-primary-light',
-        secondary: 'bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600',
-      },
-      size: {
-        default: 'h-9 px-4 py-2',
-        sm: 'h-8 px-3 text-xs',
-        lg: 'h-10 px-6',
-        icon: 'h-9 w-9',
-      },
-      rounded: {
-        default: 'rounded-md',
-        full: 'rounded-full',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-      size: 'default',
-      rounded: 'default',
-    },
-  }
-);
-
-export interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
   className?: string;
   isLoading?: boolean;
+  variant?: 'default' | 'outline' | 'ghost' | 'link' | 'secondary';
+  size?: 'default' | 'sm' | 'lg' | 'icon';
+  rounded?: 'default' | 'full';
 }
 
 // Create Button component with forwardRef for proper typing and refs
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, rounded, children, isLoading = false, disabled, ...props }, ref) => {
+  ({ 
+    className, 
+    variant = 'default', 
+    size = 'default', 
+    rounded = 'default', 
+    children, 
+    isLoading = false, 
+    disabled, 
+    ...props 
+  }, ref) => {
+    // Dynamically generate class names based on props
+    const buttonClasses = mergeClasses(
+      styles.button,
+      styles[variant],
+      styles[`size${size.charAt(0).toUpperCase() + size.slice(1)}`],
+      styles[`rounded${rounded.charAt(0).toUpperCase() + rounded.slice(1)}`],
+      className
+    );
+
     return (
       <button
-        className={cn(buttonVariants({ variant, size, rounded }), className)}
+        className={buttonClasses}
         ref={ref}
         disabled={disabled || isLoading}
         {...props}
       >
         {isLoading ? (
-          <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+          <div className={styles.spinner} />
         ) : null}
         {children}
       </button>
@@ -64,4 +52,4 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
 Button.displayName = 'Button';
 
-export { Button, buttonVariants }; 
+export { Button }; 

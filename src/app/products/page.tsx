@@ -5,6 +5,7 @@ import connectDB from '@/lib/db/connect';
 import ProductModel, { IProduct } from '@/lib/db/models/product';
 import { serializeDocuments } from '@/lib/utils/mongodb';
 import enCommon from '@/locales/en/common.json';
+import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: `${enCommon.common.title} - ${enCommon.common.products}`,
@@ -150,7 +151,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   };
   
   return (
-    <div className="flex flex-col md:flex-row gap-8">
+    <div className={styles.container}>
       {/* Sidebar with filters */}
       <ClientFilters 
         category={category}
@@ -161,7 +162,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
       />
       
       {/* Products grid */}
-      <div className="flex-1">
+      <div className={styles.productsContent}>
         {/* Products header */}
         <ClientProductsHeader 
           total={pagination.total}
@@ -172,14 +173,14 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         
         {/* Products grid */}
         {products.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className={styles.productsGrid}>
             {products.map((product) => (
               <ProductCard key={product._id} product={product} />
             ))}
           </div>
         ) : (
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-10 text-center">
-            <p className="text-gray-500 dark:text-gray-300">
+          <div className={styles.emptyResults}>
+            <p className={styles.emptyResultsText}>
               {enCommon.common.notFound}
             </p>
           </div>

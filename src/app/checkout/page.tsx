@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
+import styles from './checkout.module.css';
 
 interface CartItem {
   id: string;
@@ -104,14 +105,14 @@ export default function CheckoutPage() {
 
   if (isLoading) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        <h1 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
+      <div className={`${styles.container} ${styles.pageContainer}`}>
+        <h1 className={styles.pageTitle}>
           {t('checkout.loading')}
         </h1>
-        <div className="animate-pulse">
-          <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded mb-4 w-2/3"></div>
-          <div className="h-32 bg-gray-200 dark:bg-gray-700 rounded mb-4"></div>
-          <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded mb-4 w-1/2"></div>
+        <div className={styles.pulseSkeleton}>
+          <div className={`${styles.skeletonLine} ${styles.skeletonLineSmall}`}></div>
+          <div className={`${styles.skeletonLine} ${styles.skeletonLineBlock}`}></div>
+          <div className={`${styles.skeletonLine} ${styles.skeletonLineMedium}`}></div>
         </div>
       </div>
     );
@@ -119,15 +120,15 @@ export default function CheckoutPage() {
 
   if (cartItems.length === 0 && step === 1) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        <h1 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
+      <div className={`${styles.container} ${styles.pageContainer}`}>
+        <h1 className={styles.pageTitle}>
           {t('checkout.title')}
         </h1>
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 text-center">
-          <p className="text-gray-700 dark:text-white mb-6">
+        <div className={styles.emptyCartContainer}>
+          <p className={styles.emptyCartText}>
             {t('checkout.emptyCart')}
           </p>
-          <Link href="/products" className="bg-primary text-white px-4 py-2 rounded hover:bg-primary-dark transition-colors">
+          <Link href="/products" className={styles.linkButton}>
             {t('checkout.browseProducts')}
           </Link>
         </div>
@@ -136,153 +137,151 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
+    <div className={`${styles.container} ${styles.pageContainer}`}>
+      <h1 className={styles.pageTitle}>
         {t('checkout.title')}
       </h1>
       
       {/* Checkout Progress */}
-      <div className="flex mb-8">
-        <div className={`flex-1 text-center pb-2 ${step >= 1 ? 'border-b-2 border-primary' : 'border-b-2 border-gray-200 dark:border-gray-700'}`}>
-          <span className={`text-sm ${step >= 1 ? 'text-primary dark:text-primary-light' : 'text-gray-500 dark:text-gray-400'}`}>
+      <div className={styles.progressContainer}>
+        <div className={`${styles.progressStep} ${step >= 1 ? styles.progressStepActive : ''}`}>
+          <span className={`${styles.progressStepText} ${step >= 1 ? styles.progressStepTextActive : ''}`}>
             {t('checkout.step1')}
           </span>
         </div>
-        <div className={`flex-1 text-center pb-2 ${step >= 2 ? 'border-b-2 border-primary' : 'border-b-2 border-gray-200 dark:border-gray-700'}`}>
-          <span className={`text-sm ${step >= 2 ? 'text-primary dark:text-primary-light' : 'text-gray-500 dark:text-gray-400'}`}>
+        <div className={`${styles.progressStep} ${step >= 2 ? styles.progressStepActive : ''}`}>
+          <span className={`${styles.progressStepText} ${step >= 2 ? styles.progressStepTextActive : ''}`}>
             {t('checkout.step2')}
           </span>
         </div>
-        <div className={`flex-1 text-center pb-2 ${step >= 3 ? 'border-b-2 border-primary' : 'border-b-2 border-gray-200 dark:border-gray-700'}`}>
-          <span className={`text-sm ${step >= 3 ? 'text-primary dark:text-primary-light' : 'text-gray-500 dark:text-gray-400'}`}>
+        <div className={`${styles.progressStep} ${step >= 3 ? styles.progressStepActive : ''}`}>
+          <span className={`${styles.progressStepText} ${step >= 3 ? styles.progressStepTextActive : ''}`}>
             {t('checkout.step3')}
           </span>
         </div>
       </div>
       
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className={styles.gridContainer}>
         {/* Main Checkout Form */}
-        <div className="lg:col-span-2">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
+        <div className={styles.mainColumn}>
+          <div className={styles.card}>
             {step === 1 && (
               <form onSubmit={handleSubmitShipping}>
-                <h2 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                <h2 className={styles.cardTitle}>
                   {t('checkout.shippingInfo')}
                 </h2>
                 
-                <div className="space-y-4">
-                  <div>
-                    <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      {t('checkout.fullName')}
+                <div className={styles.formGroup}>
+                  <label htmlFor="fullName" className={styles.formLabel}>
+                    {t('checkout.fullName')}
+                  </label>
+                  <input 
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    value={shippingInfo.fullName}
+                    onChange={handleShippingChange}
+                    required
+                    className={styles.formInput}
+                  />
+                </div>
+                
+                <div className={styles.formGroup}>
+                  <label htmlFor="address" className={styles.formLabel}>
+                    {t('checkout.address')}
+                  </label>
+                  <input 
+                    type="text"
+                    id="address"
+                    name="address"
+                    value={shippingInfo.address}
+                    onChange={handleShippingChange}
+                    required
+                    className={styles.formInput}
+                  />
+                </div>
+                
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label htmlFor="city" className={styles.formLabel}>
+                      {t('checkout.city')}
                     </label>
                     <input 
                       type="text"
-                      id="fullName"
-                      name="fullName"
-                      value={shippingInfo.fullName}
+                      id="city"
+                      name="city"
+                      value={shippingInfo.city}
                       onChange={handleShippingChange}
                       required
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      className={styles.formInput}
                     />
                   </div>
                   
-                  <div>
-                    <label htmlFor="address" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      {t('checkout.address')}
+                  <div className={styles.formGroup}>
+                    <label htmlFor="state" className={styles.formLabel}>
+                      {t('checkout.state')}
                     </label>
                     <input 
                       type="text"
-                      id="address"
-                      name="address"
-                      value={shippingInfo.address}
+                      id="state"
+                      name="state"
+                      value={shippingInfo.state}
                       onChange={handleShippingChange}
                       required
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                    />
-                  </div>
-                  
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="city" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        {t('checkout.city')}
-                      </label>
-                      <input 
-                        type="text"
-                        id="city"
-                        name="city"
-                        value={shippingInfo.city}
-                        onChange={handleShippingChange}
-                        required
-                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                      />
-                    </div>
-                    
-                    <div>
-                      <label htmlFor="state" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        {t('checkout.state')}
-                      </label>
-                      <input 
-                        type="text"
-                        id="state"
-                        name="state"
-                        value={shippingInfo.state}
-                        onChange={handleShippingChange}
-                        required
-                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                      />
-                    </div>
-                  </div>
-                  
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="zipCode" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        {t('checkout.zipCode')}
-                      </label>
-                      <input 
-                        type="text"
-                        id="zipCode"
-                        name="zipCode"
-                        value={shippingInfo.zipCode}
-                        onChange={handleShippingChange}
-                        required
-                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                      />
-                    </div>
-                    
-                    <div>
-                      <label htmlFor="country" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        {t('checkout.country')}
-                      </label>
-                      <input 
-                        type="text"
-                        id="country"
-                        name="country"
-                        value={shippingInfo.country}
-                        onChange={handleShippingChange}
-                        required
-                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                      />
-                    </div>
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      {t('checkout.phone')}
-                    </label>
-                    <input 
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      value={shippingInfo.phone}
-                      onChange={handleShippingChange}
-                      required
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      className={styles.formInput}
                     />
                   </div>
                 </div>
                 
-                <div className="mt-6 flex justify-end">
-                  <button type="submit" className="bg-primary text-white px-6 py-2 rounded-md hover:bg-primary-dark transition-colors">
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label htmlFor="zipCode" className={styles.formLabel}>
+                      {t('checkout.zipCode')}
+                    </label>
+                    <input 
+                      type="text"
+                      id="zipCode"
+                      name="zipCode"
+                      value={shippingInfo.zipCode}
+                      onChange={handleShippingChange}
+                      required
+                      className={styles.formInput}
+                    />
+                  </div>
+                  
+                  <div className={styles.formGroup}>
+                    <label htmlFor="country" className={styles.formLabel}>
+                      {t('checkout.country')}
+                    </label>
+                    <input 
+                      type="text"
+                      id="country"
+                      name="country"
+                      value={shippingInfo.country}
+                      onChange={handleShippingChange}
+                      required
+                      className={styles.formInput}
+                    />
+                  </div>
+                </div>
+                
+                <div className={styles.formGroup}>
+                  <label htmlFor="phone" className={styles.formLabel}>
+                    {t('checkout.phone')}
+                  </label>
+                  <input 
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    value={shippingInfo.phone}
+                    onChange={handleShippingChange}
+                    required
+                    className={styles.formInput}
+                  />
+                </div>
+                
+                <div className={styles.buttonsContainer}>
+                  <button type="submit" className={`${styles.button} ${styles.buttonPrimary}`}>
                     {t('checkout.continue')}
                   </button>
                 </div>
@@ -291,89 +290,87 @@ export default function CheckoutPage() {
             
             {step === 2 && (
               <form onSubmit={handleSubmitPayment}>
-                <h2 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                <h2 className={styles.cardTitle}>
                   {t('checkout.paymentInfo')}
                 </h2>
                 
-                <div className="space-y-4">
-                  <div>
-                    <label htmlFor="cardNumber" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      {t('checkout.cardNumber')}
+                <div className={styles.formGroup}>
+                  <label htmlFor="cardNumber" className={styles.formLabel}>
+                    {t('checkout.cardNumber')}
+                  </label>
+                  <input 
+                    type="text"
+                    id="cardNumber"
+                    name="cardNumber"
+                    value={paymentInfo.cardNumber}
+                    onChange={handlePaymentChange}
+                    required
+                    placeholder="1234 5678 9012 3456"
+                    className={styles.formInput}
+                  />
+                </div>
+                
+                <div className={styles.formGroup}>
+                  <label htmlFor="cardHolder" className={styles.formLabel}>
+                    {t('checkout.cardHolder')}
+                  </label>
+                  <input 
+                    type="text"
+                    id="cardHolder"
+                    name="cardHolder"
+                    value={paymentInfo.cardHolder}
+                    onChange={handlePaymentChange}
+                    required
+                    className={styles.formInput}
+                  />
+                </div>
+                
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label htmlFor="expiryDate" className={styles.formLabel}>
+                      {t('checkout.expiryDate')}
                     </label>
                     <input 
                       type="text"
-                      id="cardNumber"
-                      name="cardNumber"
-                      value={paymentInfo.cardNumber}
+                      id="expiryDate"
+                      name="expiryDate"
+                      value={paymentInfo.expiryDate}
                       onChange={handlePaymentChange}
                       required
-                      placeholder="1234 5678 9012 3456"
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      placeholder="MM/YY"
+                      className={styles.formInput}
                     />
                   </div>
                   
-                  <div>
-                    <label htmlFor="cardHolder" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      {t('checkout.cardHolder')}
+                  <div className={styles.formGroup}>
+                    <label htmlFor="cvv" className={styles.formLabel}>
+                      {t('checkout.cvv')}
                     </label>
                     <input 
                       type="text"
-                      id="cardHolder"
-                      name="cardHolder"
-                      value={paymentInfo.cardHolder}
+                      id="cvv"
+                      name="cvv"
+                      value={paymentInfo.cvv}
                       onChange={handlePaymentChange}
                       required
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      placeholder="123"
+                      className={styles.formInput}
                     />
-                  </div>
-                  
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="expiryDate" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        {t('checkout.expiryDate')}
-                      </label>
-                      <input 
-                        type="text"
-                        id="expiryDate"
-                        name="expiryDate"
-                        value={paymentInfo.expiryDate}
-                        onChange={handlePaymentChange}
-                        required
-                        placeholder="MM/YY"
-                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                      />
-                    </div>
-                    
-                    <div>
-                      <label htmlFor="cvv" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        {t('checkout.cvv')}
-                      </label>
-                      <input 
-                        type="text"
-                        id="cvv"
-                        name="cvv"
-                        value={paymentInfo.cvv}
-                        onChange={handlePaymentChange}
-                        required
-                        placeholder="123"
-                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                      />
-                    </div>
                   </div>
                 </div>
                 
-                <div className="mt-6 flex justify-between">
+                <div className={`${styles.buttonsContainer} ${styles.buttonsBetween}`}>
                   <button 
                     type="button" 
                     onClick={() => setStep(1)}
-                    className="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary-light transition-colors"
+                    className={styles.buttonLink}
                   >
                     {t('checkout.back')}
                   </button>
                   
                   <button 
                     type="submit" 
-                    className="bg-primary text-white px-6 py-2 rounded-md hover:bg-primary-dark transition-colors"
+                    className={`${styles.button} ${styles.buttonPrimary}`}
                   >
                     {t('checkout.reviewOrder')}
                   </button>
@@ -383,67 +380,65 @@ export default function CheckoutPage() {
             
             {step === 3 && (
               <div>
-                <h2 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+                <h2 className={styles.cardTitle}>
                   {t('checkout.reviewOrder')}
                 </h2>
                 
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-md font-medium text-gray-800 dark:text-white mb-2">
-                      {t('checkout.shippingInfo')}
-                    </h3>
-                    <div className="bg-gray-50 dark:bg-gray-700 p-3 rounded">
-                      <p className="text-gray-700 dark:text-white">{shippingInfo.fullName}</p>
-                      <p className="text-gray-700 dark:text-white">{shippingInfo.address}</p>
-                      <p className="text-gray-700 dark:text-white">
-                        {shippingInfo.city}, {shippingInfo.state} {shippingInfo.zipCode}
-                      </p>
-                      <p className="text-gray-700 dark:text-white">{shippingInfo.country}</p>
-                      <p className="text-gray-700 dark:text-white">{shippingInfo.phone}</p>
-                    </div>
-                  </div>
-                  
-                  <div>
-                    <h3 className="text-md font-medium text-gray-800 dark:text-white mb-2">
-                      {t('checkout.paymentInfo')}
-                    </h3>
-                    <div className="bg-gray-50 dark:bg-gray-700 p-3 rounded">
-                      <p className="text-gray-700 dark:text-white">
-                        {t('checkout.cardEnding')} {paymentInfo.cardNumber.slice(-4)}
-                      </p>
-                      <p className="text-gray-700 dark:text-white">{paymentInfo.cardHolder}</p>
-                      <p className="text-gray-700 dark:text-white">{t('checkout.expires')} {paymentInfo.expiryDate}</p>
-                    </div>
-                  </div>
-                  
-                  <div>
-                    <h3 className="text-md font-medium text-gray-800 dark:text-white mb-2">
-                      {t('checkout.orderItems')}
-                    </h3>
-                    <div className="bg-gray-50 dark:bg-gray-700 p-3 rounded">
-                      <ul className="divide-y divide-gray-200 dark:divide-gray-600">
-                        {cartItems.map((item) => (
-                          <li key={item.id} className="py-2 flex justify-between">
-                            <div className="flex-1">
-                              <p className="text-gray-800 dark:text-white">
-                                {item.title} x {item.quantity}
-                              </p>
-                            </div>
-                            <p className="text-gray-600 dark:text-gray-300">
-                              ${(item.price * item.quantity).toFixed(2)}
-                            </p>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                <div className={styles.cardSection}>
+                  <h3 className={styles.cardSectionTitle}>
+                    {t('checkout.shippingInfo')}
+                  </h3>
+                  <div className={styles.sectionBackground}>
+                    <p>{shippingInfo.fullName}</p>
+                    <p>{shippingInfo.address}</p>
+                    <p>
+                      {shippingInfo.city}, {shippingInfo.state} {shippingInfo.zipCode}
+                    </p>
+                    <p>{shippingInfo.country}</p>
+                    <p>{shippingInfo.phone}</p>
                   </div>
                 </div>
                 
-                <div className="mt-6 flex justify-between">
+                <div className={styles.cardSection}>
+                  <h3 className={styles.cardSectionTitle}>
+                    {t('checkout.paymentInfo')}
+                  </h3>
+                  <div className={styles.sectionBackground}>
+                    <p>
+                      {t('checkout.cardEnding')} {paymentInfo.cardNumber.slice(-4)}
+                    </p>
+                    <p>{paymentInfo.cardHolder}</p>
+                    <p>{t('checkout.expires')} {paymentInfo.expiryDate}</p>
+                  </div>
+                </div>
+                
+                <div className={styles.cardSection}>
+                  <h3 className={styles.cardSectionTitle}>
+                    {t('checkout.orderItems')}
+                  </h3>
+                  <div className={styles.sectionBackground}>
+                    <ul className={styles.orderList}>
+                      {cartItems.map((item) => (
+                        <li key={item.id} className={styles.orderItem}>
+                          <div>
+                            <p>
+                              {item.title} x {item.quantity}
+                            </p>
+                          </div>
+                          <p>
+                            ${(item.price * item.quantity).toFixed(2)}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                
+                <div className={`${styles.buttonsContainer} ${styles.buttonsBetween}`}>
                   <button 
                     type="button" 
                     onClick={() => setStep(2)}
-                    className="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary-light transition-colors"
+                    className={styles.buttonLink}
                   >
                     {t('checkout.back')}
                   </button>
@@ -451,7 +446,7 @@ export default function CheckoutPage() {
                   <button 
                     type="button" 
                     onClick={placeOrder}
-                    className="bg-primary text-white px-6 py-2 rounded-md hover:bg-primary-dark transition-colors"
+                    className={`${styles.button} ${styles.buttonPrimary}`}
                   >
                     {t('checkout.placeOrder')}
                   </button>
@@ -462,68 +457,66 @@ export default function CheckoutPage() {
         </div>
         
         {/* Order Summary */}
-        <div className="lg:col-span-1">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 sticky top-4">
-            <h2 className="text-lg font-semibold text-gray-800 dark:text-white mb-4">
+        <div>
+          <div className={`${styles.card} ${styles.orderSummary}`}>
+            <h2 className={styles.cardTitle}>
               {t('checkout.orderSummary')}
             </h2>
             
-            <div className="space-y-4">
-              <div>
-                <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  {t('checkout.items', { count: cartItems.length })}
-                </h3>
-                <ul className="text-sm divide-y divide-gray-200 dark:divide-gray-700">
-                  {cartItems.map((item) => (
-                    <li key={item.id} className="py-2 flex justify-between">
-                      <div>
-                        <p className="text-gray-800 dark:text-white">
-                          {item.title} <span className="text-gray-500 dark:text-gray-400">x{item.quantity}</span>
-                        </p>
-                      </div>
-                      <p className="text-gray-600 dark:text-gray-300">
-                        ${(item.price * item.quantity).toFixed(2)}
+            <div>
+              <h3 className={styles.cardSectionTitle}>
+                {t('checkout.items', { count: cartItems.length })}
+              </h3>
+              <ul className={styles.orderList}>
+                {cartItems.map((item) => (
+                  <li key={item.id} className={styles.orderItem}>
+                    <div>
+                      <p>
+                        {item.title} <span className={styles.orderItemQuantity}>x{item.quantity}</span>
                       </p>
-                    </li>
-                  ))}
-                </ul>
+                    </div>
+                    <p>
+                      ${(item.price * item.quantity).toFixed(2)}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            
+            <div className={styles.orderList}>
+              <div className={styles.summaryRow}>
+                <span>{t('checkout.subtotal')}</span>
+                <span>${calculateSubtotal().toFixed(2)}</span>
               </div>
               
-              <div className="border-t border-gray-200 dark:border-gray-700 pt-4 space-y-2">
-                <div className="flex justify-between text-gray-600 dark:text-gray-300">
-                  <span>{t('checkout.subtotal')}</span>
-                  <span>${calculateSubtotal().toFixed(2)}</span>
-                </div>
-                
-                <div className="flex justify-between text-gray-600 dark:text-gray-300">
-                  <span>{t('checkout.shipping')}</span>
-                  <span>{t('checkout.free')}</span>
-                </div>
-                
-                <div className="flex justify-between text-gray-600 dark:text-gray-300">
-                  <span>{t('checkout.tax')}</span>
-                  <span>${(calculateSubtotal() * 0.1).toFixed(2)}</span>
-                </div>
+              <div className={styles.summaryRow}>
+                <span>{t('checkout.shipping')}</span>
+                <span>{t('checkout.free')}</span>
               </div>
               
-              <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
-                <div className="flex justify-between font-semibold text-gray-800 dark:text-white">
-                  <span>{t('checkout.total')}</span>
-                  <span>${(calculateSubtotal() * 1.1).toFixed(2)}</span>
-                </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  {t('checkout.includingTax')}
+              <div className={styles.summaryRow}>
+                <span>{t('checkout.tax')}</span>
+                <span>${(calculateSubtotal() * 0.1).toFixed(2)}</span>
+              </div>
+            </div>
+            
+            <div className={styles.summaryTotal}>
+              <div className={styles.summaryRow}>
+                <span>{t('checkout.total')}</span>
+                <span>${(calculateSubtotal() * 1.1).toFixed(2)}</span>
+              </div>
+              <p className={styles.legalText}>
+                {t('checkout.includingTax')}
+              </p>
+            </div>
+            
+            {step === 3 && (
+              <div>
+                <p className={styles.legalText}>
+                  {t('checkout.termsAgree')}
                 </p>
               </div>
-              
-              {step === 3 && (
-                <div className="mt-4">
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
-                    {t('checkout.termsAgree')}
-                  </p>
-                </div>
-              )}
-            </div>
+            )}
           </div>
         </div>
       </div>

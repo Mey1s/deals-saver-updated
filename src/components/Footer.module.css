@@ -1,0 +1,125 @@
+.footer {
+  background-color: #f3f4f6; /* bg-gray-100 */
+  padding-top: 2rem; /* py-8 */
+  padding-bottom: 2rem;
+  margin-top: 4rem; /* mt-16 */
+  border-top: 1px solid #e5e7eb; /* border-t border-gray-200 */
+}
+
+/* Use media queries for dark mode to match other components */
+@media (prefers-color-scheme: dark) {
+  .footer {
+    background-color: #111827; /* dark:bg-gray-900 */
+    border-top-color: #1f2937; /* dark:border-gray-800 */
+  }
+}
+
+/* Also keep :global for compatibility with ThemeProvider */
+:global(.dark) .footer {
+  background-color: #111827; /* dark:bg-gray-900 */
+  border-top-color: #1f2937; /* dark:border-gray-800 */
+}
+
+.container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem; /* px-4 */
+  padding-right: 1rem;
+}
+
+.flexContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .flexContainer {
+    flex-direction: row;
+  }
+}
+
+.logoContainer {
+  margin-bottom: 1rem; /* mb-4 */
+}
+
+@media (min-width: 768px) {
+  .logoContainer {
+    margin-bottom: 0; /* md:mb-0 */
+  }
+}
+
+.logoLink {
+  display: flex;
+  align-items: center;
+}
+
+.logoImage {
+  height: 2rem; /* h-8 */
+  width: auto;
+}
+
+.socialContainer {
+  display: flex;
+  margin-bottom: 1rem; /* mb-4 */
+}
+
+.socialContainer > * + * {
+  margin-left: 1.5rem; /* space-x-6 */
+}
+
+@media (min-width: 768px) {
+  .socialContainer {
+    margin-bottom: 0; /* md:mb-0 */
+  }
+}
+
+.socialLink {
+  color: #4b5563; /* text-gray-600 */
+  transition: color 0.2s; /* transition-colors duration-200 */
+}
+
+.socialLink:hover {
+  color: var(--color-primary, #3b82f6); /* Using CSS variable with fallback */
+}
+
+@media (prefers-color-scheme: dark) {
+  .socialLink {
+    color: #ffffff; /* dark:text-white */
+  }
+  
+  .socialLink:hover {
+    color: var(--color-primary-light, #60a5fa); /* dark:hover:text-primary */
+  }
+}
+
+/* Keep :global for compatibility with ThemeProvider */
+:global(.dark) .socialLink {
+  color: #ffffff; /* dark:text-white */
+}
+
+:global(.dark) .socialLink:hover {
+  color: var(--color-primary-light, #60a5fa); /* dark:hover:text-primary */
+}
+
+.icon {
+  height: 1.5rem; /* h-6 */
+  width: 1.5rem; /* w-6 */
+}
+
+.copyright {
+  font-size: 0.875rem; /* text-sm */
+  color: #4b5563; /* text-gray-600 */
+}
+
+@media (prefers-color-scheme: dark) {
+  .copyright {
+    color: #ffffff; /* dark:text-white */
+  }
+}
+
+:global(.dark) .copyright {
+  color: #ffffff; /* dark:text-white */
+} 

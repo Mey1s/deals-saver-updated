@@ -3,6 +3,7 @@ import Link from 'next/link';
 import connectDB from '@/lib/db/connect';
 import ProductModel from '@/lib/db/models/product';
 import { Sparkles } from 'lucide-react';
+import styles from './styles.module.css';
 
 export const metadata: Metadata = {
   title: 'Deal Whisperer - Categories',
@@ -53,45 +54,43 @@ export default async function CategoriesPage() {
   const defaultIcon = '🏷️';
   
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-950">
-      <div className="flex items-center gap-3 mb-2">
-        <Sparkles className="h-6 w-6 text-amber-500" />
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-blue-500 text-transparent bg-clip-text">
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <Sparkles className={styles.headerIcon} />
+        <h1 className={styles.title}>
           Discover Categories
         </h1>
       </div>
       
-      <p className="text-gray-600 dark:text-white mb-10 max-w-2xl">
+      <p className={styles.description}>
         Explore our curated selection of deals across various categories and find exactly what you're looking for.
       </p>
       
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div className={styles.grid}>
         {categories.map((category) => (
           <Link
             key={category.name}
             href={`/products?category=${encodeURIComponent(category.name)}`}
-            className="group relative overflow-hidden rounded-xl transition-all duration-300 hover:scale-105"
+            className={styles.card}
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-purple-600/80 to-blue-500/80 opacity-90 group-hover:opacity-100 transition-opacity z-10"></div>
+            <div className={styles.cardOverlay}></div>
             
-            <div className="absolute inset-0 bg-white dark:bg-gray-800 shadow-lg z-0">
+            <div className={styles.cardBackground}>
               {/* Background pattern */}
-              <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#444_1px,transparent_1px)] dark:bg-[radial-gradient(#ccc_1px,transparent_1px)] [background-size:20px_20px]"></div>
+              <div className={styles.cardPattern}></div>
             </div>
             
-            <div className="relative p-8 flex flex-col h-full z-20 text-white">
-              <div className="text-4xl mb-3">
+            <div className={styles.cardContent}>
+              <div className={styles.cardIcon}>
                 {categoryIcons[category.name] || defaultIcon}
               </div>
               
-              <h2 className="text-2xl font-bold mb-2 group-hover:underline decoration-2 underline-offset-4">
+              <h2 className={styles.cardTitle}>
                 {category.name}
               </h2>
               
-              <div className="mt-auto">
-                <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-white/20 backdrop-blur-sm">
-                  {category.count} {category.count === 1 ? 'product' : 'products'}
-                </span>
+              <div className={styles.cardBadge}>
+                {category.count} {category.count === 1 ? 'product' : 'products'}
               </div>
             </div>
           </Link>
@@ -99,12 +98,12 @@ export default async function CategoriesPage() {
       </div>
       
       {categories.length === 0 && (
-        <div className="text-center py-16 border border-dashed border-gray-300 dark:border-gray-700 rounded-xl">
-          <div className="text-5xl mb-4">🔍</div>
-          <p className="text-lg text-gray-600 dark:text-white mb-2">
+        <div className={styles.emptyState}>
+          <div className={styles.emptyIcon}>🔍</div>
+          <p className={styles.emptyTitle}>
             No categories found at the moment.
           </p>
-          <p className="text-sm text-gray-500 dark:text-white">
+          <p className={styles.emptyDescription}>
             Our team is working on adding exciting new deals. Check back soon!
           </p>
         </div>

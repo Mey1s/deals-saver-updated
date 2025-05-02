@@ -1,0 +1,204 @@
+/* Form container styles */
+.formContainer {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  color: #1a202c;
+}
+
+/* Dark mode for form container */
+@media (prefers-color-scheme: dark) {
+  .formContainer {
+    background-color: #2d3748;
+    color: #ffffff;
+  }
+}
+
+/* Form title */
+.formTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #1a202c;
+}
+
+@media (prefers-color-scheme: dark) {
+  .formTitle {
+    color: #ffffff;
+  }
+}
+
+/* Message styles */
+.message {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+}
+
+.successMessage {
+  background-color: #f0fff4;
+  color: #22543d;
+}
+
+.errorMessage {
+  background-color: #fff5f5;
+  color: #c53030;
+}
+
+@media (prefers-color-scheme: dark) {
+  .successMessage {
+    background-color: #38a169;
+    color: #ffffff;
+  }
+  
+  .errorMessage {
+    background-color: #e53e3e;
+    color: #ffffff;
+  }
+}
+
+/* Form styles */
+.form {
+  color: #1a202c;
+}
+
+@media (prefers-color-scheme: dark) {
+  .form {
+    color: #ffffff;
+  }
+}
+
+/* Form grid layout */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* Price grid layout */
+.priceGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .priceGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Label styles */
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #2d3748;
+}
+
+@media (prefers-color-scheme: dark) {
+  .label {
+    color: #ffffff;
+  }
+}
+
+/* Input styles */
+.input,
+.textarea,
+.select {
+  margin-top: 0.25rem;
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  color: #1a202c;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--primary-color, #3182ce);
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #a0aec0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .input,
+  .textarea,
+  .select {
+    background-color: #4a5568;
+    border-color: #4a5568;
+    color: #ffffff;
+  }
+  
+  .input::placeholder,
+  .textarea::placeholder {
+    color: #ffffff;
+  }
+}
+
+/* Help text style */
+.helpText {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: #4a5568;
+}
+
+@media (prefers-color-scheme: dark) {
+  .helpText {
+    color: #ffffff;
+  }
+}
+
+/* Option styles */
+.option {
+  color: #1a202c;
+  background-color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .option {
+    color: #ffffff;
+    background-color: #4a5568;
+  }
+}
+
+/* Submit button styles */
+.submitButton {
+  width: 100%;
+  display: inline-flex;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  color: #ffffff;
+  background-color: var(--primary-color, #3182ce);
+}
+
+.submitButton:hover {
+  background-color: var(--primary-dark-color, #2c5282);
+}
+
+.submitButton:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.5);
+}
+
+.submitButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+} 

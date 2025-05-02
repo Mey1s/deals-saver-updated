@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'next-i18next';
 import { nanoid } from 'nanoid';
+import styles from './AmazonProductForm.module.css';
 
 interface ProductFormData {
   title: string;
@@ -105,24 +106,23 @@ export default function AmazonProductForm() {
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md text-gray-900 dark:text-white">
-      <h2 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">
+    <div className={styles.formContainer}>
+      <h2 className={styles.formTitle}>
         {t('form.addAmazonProduct')}
       </h2>
       
       {message.text && (
-        <div className={`p-4 mb-4 rounded font-medium ${
-          message.type === 'success' ? 'bg-green-100 text-green-800 dark:bg-green-600 dark:text-white' : 
-          'bg-red-100 text-red-800 dark:bg-red-600 dark:text-white'
+        <div className={`${styles.message} ${
+          message.type === 'success' ? styles.successMessage : styles.errorMessage
         }`}>
           {message.text}
         </div>
       )}
       
-      <form onSubmit={handleSubmit} className="text-gray-900 dark:text-white">
-        <div className="grid grid-cols-1 gap-6 mt-4">
+      <form onSubmit={handleSubmit} className={styles.form}>
+        <div className={styles.formGrid}>
           <div>
-            <label className="block text-sm font-medium text-gray-800 dark:text-white">
+            <label className={styles.label}>
               {t('form.productTitle')}
             </label>
             <input
@@ -131,12 +131,12 @@ export default function AmazonProductForm() {
               value={formData.title}
               onChange={handleChange}
               required
-              className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white"
+              className={styles.input}
             />
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-800 dark:text-white">
+            <label className={styles.label}>
               {t('form.productDescription')}
             </label>
             <textarea
@@ -145,13 +145,13 @@ export default function AmazonProductForm() {
               onChange={handleChange}
               required
               rows={3}
-              className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white"
+              className={styles.textarea}
             />
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className={styles.priceGrid}>
             <div>
-              <label className="block text-sm font-medium text-gray-800 dark:text-white">
+              <label className={styles.label}>
                 {t('form.currentPrice')}
               </label>
               <input
@@ -162,12 +162,12 @@ export default function AmazonProductForm() {
                 required
                 min="0"
                 step="0.01"
-                className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white"
+                className={styles.input}
               />
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-800 dark:text-white">
+              <label className={styles.label}>
                 {t('form.originalPrice')}
               </label>
               <input
@@ -177,33 +177,33 @@ export default function AmazonProductForm() {
                 onChange={handleChange}
                 min="0"
                 step="0.01"
-                className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white"
+                className={styles.input}
               />
             </div>
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-800 dark:text-white">
+            <label className={styles.label}>
               {t('form.category')}
             </label>
             <select
               name="category"
               value={formData.category}
               onChange={handleChange}
-              className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white"
+              className={styles.select}
             >
-              <option value="Electronics" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">{t('common.electronics')}</option>
-              <option value="Clothing" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">{t('common.clothing')}</option>
-              <option value="Home" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">{t('common.home')}</option>
-              <option value="Books" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">{t('common.books')}</option>
-              <option value="Toys" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">{t('common.toys')}</option>
-              <option value="Beauty" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">{t('common.beauty')}</option>
-              <option value="Other" className="text-gray-900 dark:text-white bg-white dark:bg-gray-700">{t('common.other')}</option>
+              <option value="Electronics" className={styles.option}>{t('common.electronics')}</option>
+              <option value="Clothing" className={styles.option}>{t('common.clothing')}</option>
+              <option value="Home" className={styles.option}>{t('common.home')}</option>
+              <option value="Books" className={styles.option}>{t('common.books')}</option>
+              <option value="Toys" className={styles.option}>{t('common.toys')}</option>
+              <option value="Beauty" className={styles.option}>{t('common.beauty')}</option>
+              <option value="Other" className={styles.option}>{t('common.other')}</option>
             </select>
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-800 dark:text-white">
+            <label className={styles.label}>
               {t('form.imageUrl')}
             </label>
             <input
@@ -213,12 +213,12 @@ export default function AmazonProductForm() {
               onChange={handleChange}
               required
               placeholder={t('common.placeholderImageUrl')}
-              className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white"
+              className={styles.input}
             />
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-800 dark:text-white">
+            <label className={styles.label}>
               {t('form.amazonAffiliateLink')}
             </label>
             <input
@@ -228,9 +228,9 @@ export default function AmazonProductForm() {
               onChange={handleChange}
               required
               placeholder={t('common.placeholderAffiliateLink')}
-              className="mt-1 block w-full px-3 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white"
+              className={styles.input}
             />
-            <p className="mt-1 text-xs text-gray-700 dark:text-white">
+            <p className={styles.helpText}>
               {t('form.affiliateLinkHelp')}
             </p>
           </div>
@@ -239,7 +239,7 @@ export default function AmazonProductForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed"
+              className={styles.submitButton}
             >
               {isLoading ? t('form.adding') : t('form.addProduct')}
             </button>
