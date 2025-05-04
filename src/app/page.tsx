@@ -1,12 +1,11 @@
-import { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
 import connectDB from '@/lib/db/connect';
 import ProductModel, { IProduct } from '@/lib/db/models/product';
 import { cache } from 'react';
 import styles from './page.module.css';
-import TestComponent from '@/components/TestComponent';
+import HeroSection from '@/components/HeroSection';
+import CtaSection from '@/components/CtaSection';
 
 // Import translations directly
 import enCommon from '@/locales/en/common.json';
@@ -16,11 +15,6 @@ import esCommon from '@/locales/es/common.json';
 // Simple server-side translation without relying on cookies
 // Just using default English translations
 const t = enCommon.common;
-
-export const metadata: Metadata = {
-  title: `${t.title} - ${t.home}`,
-  description: t.discoverDiscounts,
-};
 
 // Function to properly serialize MongoDB documents
 const serializeDocument = (doc: any): IProduct => {
@@ -70,35 +64,11 @@ export default async function Home() {
   return (
     <div className={styles.container}>
       {/* Hero Section */}
-      <section className={styles.heroSection}>
-        <div className={styles.heroContainer}>
-          <div className={styles.heroContent}>
-            <h1 className={styles.heroTitle}>
-              {t.findAmazingDeals}
-            </h1>
-            <p className={styles.heroDescription}>
-              {t.discoverDiscounts}
-            </p>
-            <Link
-              href="/products"
-              className={styles.heroButton}
-            >
-              {t.browseAllDeals}
-            </Link>
-          </div>
-        </div>
-        <div className={styles.heroBackground}>
-          <div className={styles.heroPattern}>
-            <Image
-              src="/shopping-pattern.png"
-              alt="Shopping pattern"
-              fill
-              className={styles.heroImage}
-              priority={false}
-            />
-          </div>
-        </div>
-      </section>
+      <HeroSection 
+        title={t.findAmazingDeals}
+        description={t.discoverDiscounts}
+        buttonText={t.browseAllDeals}
+      />
 
       {/* Featured Products */}
       <section>
@@ -151,22 +121,11 @@ export default async function Home() {
       </section>
 
       {/* Call to Action */}
-      <section className={styles.ctaSection}>
-        <h2 className={styles.ctaTitle}>
-          {t.neverMissDeal}
-        </h2>
-        <p className={styles.ctaDescription}>
-          {t.joinCommunity}
-        </p>
-        <Link
-          href="/products"
-          className={styles.ctaButton}
-        >
-          {t.exploreAllDeals}
-        </Link>
-      </section>
-
-      <TestComponent />
+      <CtaSection
+        titleText={t.neverMissDeal}
+        descriptionText={t.joinCommunity}
+        buttonText={t.exploreAllDeals}
+      />
     </div>
   );
 }

@@ -1,9 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'next-i18next';
 import { nanoid } from 'nanoid';
+import { useTheme } from '@/components/ThemeProvider';
 import styles from './AmazonProductForm.module.css';
+import { CATEGORIES, CATEGORY_NAMES } from '@/constants/categories';
+import { formatAffiliateLink } from '@/lib/utils';
 
 interface ProductFormData {
   title: string;
@@ -17,6 +20,8 @@ interface ProductFormData {
 
 export default function AmazonProductForm() {
   const { t } = useTranslation('common');
+  const { theme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
   const [formData, setFormData] = useState<ProductFormData>({
@@ -24,10 +29,15 @@ export default function AmazonProductForm() {
     description: '',
     price: 0,
     originalPrice: 0,
-    category: 'Electronics',
+    category: CATEGORIES[0].name,
     imageUrl: '',
     affiliateLink: '',
   });
+
+  // Set mounted state after component mounts to prevent hydration mismatch
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -54,8 +64,11 @@ export default function AmazonProductForm() {
     setMessage({ type: '', text: '' });
 
     try {
+      // Format the affiliate link to ensure it's valid
+      const formattedLink = formatAffiliateLink(formData.affiliateLink);
+      
       // Extract ASIN and calculate discount
-      const asin = extractAsin(formData.affiliateLink);
+      const asin = extractAsin(formattedLink);
       const discount = calculateDiscount(formData.price, formData.originalPrice);
       
       const productData = {
@@ -67,7 +80,7 @@ export default function AmazonProductForm() {
         discount,
         category: formData.category,
         images: [formData.imageUrl],
-        affiliateLink: formData.affiliateLink
+        affiliateLink: formattedLink
       };
 
       const response = await fetch('/api/products/create', {
@@ -86,7 +99,7 @@ export default function AmazonProductForm() {
           description: '',
           price: 0,
           originalPrice: 0,
-          category: 'Electronics',
+          category: CATEGORIES[0].name,
           imageUrl: '',
           affiliateLink: '',
         });
@@ -105,24 +118,81 @@ export default function AmazonProductForm() {
     }
   };
 
+  // Prevent hydration mismatch
+  if (!mounted) {
+    return null;
+  }
+
+  // Check if dark mode is active
+  const isDark = theme === 'dark';
+
+  // Theme-specific inline styles with !important for higher specificity
+  const formContainerStyle = {
+    backgroundColor: isDark ? '#2d3748' : '#ffffff',
+    color: isDark ? '#ffffff' : '#1a202c'
+  };
+  
+  const formTitleStyle = {
+    color: isDark ? '#ffffff' : '#1a202c'
+  };
+  
+  const labelStyle = {
+    color: isDark ? '#ffffff' : '#2d3748'
+  };
+  
+  const inputStyle = {
+    backgroundColor: isDark ? '#4a5568' : '#ffffff',
+    borderColor: isDark ? '#4a5568' : '#e2e8f0',
+    color: isDark ? '#ffffff' : '#1a202c'
+  };
+  
+  const helpTextStyle = {
+    color: isDark ? '#cbd5e0' : '#4a5568'
+  };
+
   return (
-    <div className={styles.formContainer}>
-      <h2 className={styles.formTitle}>
+    <div 
+      className={`${styles.formContainer} ${isDark ? styles.darkFormContainer : styles.lightFormContainer}`}
+      style={formContainerStyle}
+      data-theme={theme}
+    >
+      <h2 
+        className={`${styles.formTitle} ${isDark ? styles.darkFormTitle : styles.lightFormTitle}`}
+        style={formTitleStyle}
+      >
         {t('form.addAmazonProduct')}
       </h2>
       
       {message.text && (
         <div className={`${styles.message} ${
-          message.type === 'success' ? styles.successMessage : styles.errorMessage
-        }`}>
+          message.type === 'success' 
+            ? `${styles.successMessage} ${isDark ? styles.darkSuccessMessage : styles.lightSuccessMessage}` 
+            : `${styles.errorMessage} ${isDark ? styles.darkErrorMessage : styles.lightErrorMessage}`
+        }`}
+        style={{
+          backgroundColor: message.type === 'success' 
+            ? (isDark ? '#38a169' : '#f0fff4')
+            : (isDark ? '#e53e3e' : '#fff5f5'),
+          color: message.type === 'success'
+            ? (isDark ? '#ffffff' : '#22543d')
+            : (isDark ? '#ffffff' : '#c53030')
+        }}
+        >
           {message.text}
         </div>
       )}
       
-      <form onSubmit={handleSubmit} className={styles.form}>
+      <form 
+        onSubmit={handleSubmit} 
+        className={`${styles.form} ${isDark ? styles.darkForm : styles.lightForm}`}
+        style={{ color: isDark ? '#ffffff' : '#1a202c' }}
+      >
         <div className={styles.formGrid}>
           <div>
-            <label className={styles.label}>
+            <label 
+              className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
+              style={labelStyle}
+            >
               {t('form.productTitle')}
             </label>
             <input
@@ -131,12 +201,16 @@ export default function AmazonProductForm() {
               value={formData.title}
               onChange={handleChange}
               required
-              className={styles.input}
+              className={`${styles.input} ${isDark ? styles.darkInput : styles.lightInput}`}
+              style={inputStyle}
             />
           </div>
           
           <div>
-            <label className={styles.label}>
+            <label 
+              className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
+              style={labelStyle}
+            >
               {t('form.productDescription')}
             </label>
             <textarea
@@ -145,13 +219,17 @@ export default function AmazonProductForm() {
               onChange={handleChange}
               required
               rows={3}
-              className={styles.textarea}
+              className={`${styles.textarea} ${isDark ? styles.darkTextarea : styles.lightTextarea}`}
+              style={inputStyle}
             />
           </div>
           
           <div className={styles.priceGrid}>
             <div>
-              <label className={styles.label}>
+              <label 
+                className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
+                style={labelStyle}
+              >
                 {t('form.currentPrice')}
               </label>
               <input
@@ -162,12 +240,16 @@ export default function AmazonProductForm() {
                 required
                 min="0"
                 step="0.01"
-                className={styles.input}
+                className={`${styles.input} ${isDark ? styles.darkInput : styles.lightInput}`}
+                style={inputStyle}
               />
             </div>
             
             <div>
-              <label className={styles.label}>
+              <label 
+                className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
+                style={labelStyle}
+              >
                 {t('form.originalPrice')}
               </label>
               <input
@@ -177,33 +259,47 @@ export default function AmazonProductForm() {
                 onChange={handleChange}
                 min="0"
                 step="0.01"
-                className={styles.input}
+                className={`${styles.input} ${isDark ? styles.darkInput : styles.lightInput}`}
+                style={inputStyle}
               />
             </div>
           </div>
           
           <div>
-            <label className={styles.label}>
+            <label 
+              className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
+              style={labelStyle}
+            >
               {t('form.category')}
             </label>
             <select
               name="category"
               value={formData.category}
               onChange={handleChange}
-              className={styles.select}
+              className={`${styles.select} ${isDark ? styles.darkSelect : styles.lightSelect}`}
+              style={inputStyle}
             >
-              <option value="Electronics" className={styles.option}>{t('common.electronics')}</option>
-              <option value="Clothing" className={styles.option}>{t('common.clothing')}</option>
-              <option value="Home" className={styles.option}>{t('common.home')}</option>
-              <option value="Books" className={styles.option}>{t('common.books')}</option>
-              <option value="Toys" className={styles.option}>{t('common.toys')}</option>
-              <option value="Beauty" className={styles.option}>{t('common.beauty')}</option>
-              <option value="Other" className={styles.option}>{t('common.other')}</option>
+              {CATEGORY_NAMES.map(categoryName => (
+                <option 
+                  key={categoryName} 
+                  value={categoryName} 
+                  className={`${styles.option} ${isDark ? styles.darkOption : styles.lightOption}`}
+                  style={{
+                    color: isDark ? '#ffffff' : '#1a202c',
+                    backgroundColor: isDark ? '#4a5568' : '#ffffff'
+                  }}
+                >
+                  {t(`common.${categoryName.toLowerCase()}`, categoryName)}
+                </option>
+              ))}
             </select>
           </div>
           
           <div>
-            <label className={styles.label}>
+            <label 
+              className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
+              style={labelStyle}
+            >
               {t('form.imageUrl')}
             </label>
             <input
@@ -213,12 +309,16 @@ export default function AmazonProductForm() {
               onChange={handleChange}
               required
               placeholder={t('common.placeholderImageUrl')}
-              className={styles.input}
+              className={`${styles.input} ${isDark ? styles.darkInput : styles.lightInput}`}
+              style={inputStyle}
             />
           </div>
           
           <div>
-            <label className={styles.label}>
+            <label 
+              className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
+              style={labelStyle}
+            >
               {t('form.amazonAffiliateLink')}
             </label>
             <input
@@ -228,9 +328,13 @@ export default function AmazonProductForm() {
               onChange={handleChange}
               required
               placeholder={t('common.placeholderAffiliateLink')}
-              className={styles.input}
+              className={`${styles.input} ${isDark ? styles.darkInput : styles.lightInput}`}
+              style={inputStyle}
             />
-            <p className={styles.helpText}>
+            <p 
+              className={`${styles.helpText} ${isDark ? styles.darkHelpText : styles.lightHelpText}`}
+              style={helpTextStyle}
+            >
               {t('form.affiliateLinkHelp')}
             </p>
           </div>

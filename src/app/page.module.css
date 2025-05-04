@@ -38,6 +38,7 @@
   color: #4a5568;
 }
 
+/* Deprecated hero button styles - kept for backward compatibility */
 .heroButton {
   background-color: var(--color-primary);
   color: white;
@@ -147,18 +148,95 @@
   color: #4a5568;
 }
 
-.ctaButton {
-  background-color: var(--color-primary);
-  color: white;
+/* Hero Section Link Style */
+.heroSectionLink {
   font-weight: 600;
-  padding: 0.75rem 1.5rem;
-  border-radius: 9999px;
+  padding: 0.25rem;
   display: inline-block;
-  transition: background-color 0.3s;
+  transition: all 0.3s;
+  text-decoration: underline;
+  background: transparent;
+}
+
+.heroSectionLink:hover {
+  opacity: 0.8;
+}
+
+/* Text Link Style */
+.ctaLink {
+  font-weight: 600;
+  padding: 0.25rem;
+  display: inline-block;
+  transition: all 0.3s;
+  text-decoration: underline;
+  background: transparent;
+}
+
+.lightModeLink {
+  color: #000000;
+}
+
+.darkModeLink {
+  color: #ffffff;
+}
+
+.ctaLink:hover {
+  opacity: 0.8;
+}
+
+.lightModeLink:hover {
+  color: #333333;
+}
+
+.darkModeLink:hover {
+  color: #e0e0e0;
+}
+
+/* Keep the existing button styles for backward compatibility */
+.ctaButton {
+  font-weight: 600;
+  padding: 0.25rem;
+  display: inline-block;
+  transition: all 0.3s;
+  text-decoration: underline;
+  background: transparent;
+  box-shadow: none;
+}
+
+.lightModeButton {
+  color: #000000;
+  border: none;
+}
+
+.darkModeButton {
+  color: #ffffff;
+  border: none;
 }
 
 .ctaButton:hover {
+  transform: none;
+  box-shadow: none;
+  opacity: 0.8;
+}
+
+.lightModeButton:hover {
+  color: #333333;
+  background-color: transparent;
+}
+
+.darkModeButton:hover {
+  color: #e0e0e0;
+  background-color: transparent;
+}
+
+.darkButton {
   background-color: var(--color-primary-dark);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.darkButton:hover {
+  background-color: var(--color-primary);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
 }
 
 /* Dark mode styles */

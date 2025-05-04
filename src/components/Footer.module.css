@@ -4,17 +4,16 @@
   padding-bottom: 2rem;
   margin-top: 4rem; /* mt-16 */
   border-top: 1px solid #e5e7eb; /* border-t border-gray-200 */
+  transition: background-color 0.2s, border-top-color 0.2s;
 }
 
-/* Use media queries for dark mode to match other components */
-@media (prefers-color-scheme: dark) {
-  .footer {
-    background-color: #111827; /* dark:bg-gray-900 */
-    border-top-color: #1f2937; /* dark:border-gray-800 */
-  }
+.footer.dark {
+  background-color: #111827; /* dark:bg-gray-900 */
+  border-top-color: #1f2937; /* dark:border-gray-800 */
 }
 
-/* Also keep :global for compatibility with ThemeProvider */
+/* Keep :global for compatibility with ThemeProvider - these will be used when 
+   a component isn't directly using the theme context */
 :global(.dark) .footer {
   background-color: #111827; /* dark:bg-gray-900 */
   border-top-color: #1f2937; /* dark:border-gray-800 */
@@ -57,8 +56,9 @@
 }
 
 .logoImage {
-  height: 2rem; /* h-8 */
+  height: auto;
   width: auto;
+  max-height: 2.75rem; /* Increased from 2rem */
 }
 
 .socialContainer {
@@ -85,14 +85,12 @@
   color: var(--color-primary, #3b82f6); /* Using CSS variable with fallback */
 }
 
-@media (prefers-color-scheme: dark) {
-  .socialLink {
-    color: #ffffff; /* dark:text-white */
-  }
-  
-  .socialLink:hover {
-    color: var(--color-primary-light, #60a5fa); /* dark:hover:text-primary */
-  }
+.socialLink.dark {
+  color: #ffffff; /* dark:text-white */
+}
+
+.socialLink.dark:hover {
+  color: var(--color-primary-light, #60a5fa); /* dark:hover:text-primary */
 }
 
 /* Keep :global for compatibility with ThemeProvider */
@@ -112,14 +110,18 @@
 .copyright {
   font-size: 0.875rem; /* text-sm */
   color: #4b5563; /* text-gray-600 */
+  transition: color 0.2s;
 }
 
-@media (prefers-color-scheme: dark) {
-  .copyright {
-    color: #ffffff; /* dark:text-white */
-  }
+.copyright.dark {
+  color: #ffffff; /* dark:text-white */
 }
 
 :global(.dark) .copyright {
   color: #ffffff; /* dark:text-white */
-} 
+}
+
+/* Remove media queries since we're using class-based theming */
+/* @media (prefers-color-scheme: dark) {
+  ... removed ...
+} */ 

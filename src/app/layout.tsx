@@ -21,8 +21,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Use a more flexible metadata format with template
 export const metadata: Metadata = {
-  title: `${enCommon.common.title} - ${enCommon.common.tagline}`,
+  title: {
+    template: `%s | ${enCommon.common.title}`,
+    default: `${enCommon.common.title} - ${enCommon.common.tagline}`,
+  },
   description: enCommon.common.discoverDiscounts,
   keywords: "amazon deals, discounts, shopping, affiliate products, online shopping",
 };

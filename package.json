@@ -16,7 +16,10 @@
     "critters": "^0.0.23",
     "css-loader": "^7.1.2",
     "dotenv": "^16.5.0",
-    "i18next-browser-languagedetector": "^8.0.5",
+    "framer-motion": "^12.9.4",
+    "i18next": "^25.0.2",
+    "i18next-browser-languagedetector": "^8.1.0",
+    "i18next-fs-backend": "^2.6.0",
     "lucide-react": "^0.503.0",
     "mongodb": "^6.15.0",
     "mongoose": "^8.13.2",
@@ -24,18 +27,20 @@
     "next": "15.3.1",
     "next-i18next": "^15.4.2",
     "next-themes": "^0.4.6",
-    "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-i18next": "^15.5.1",
     "style-loader": "^4.0.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@heroicons/react": "^2.2.0",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "autoprefixer": "^10.4.21",
     "eslint": "^9",
     "eslint-config-next": "15.3.1",
+    "react": "^19.1.0",
     "typescript": "^5"
   }
 }

@@ -2,10 +2,10 @@
 
 import { useTranslation } from 'next-i18next';
 import Link from 'next/link';
-import Image from 'next/image';
+import { useState, useEffect } from 'react';
 import { useTheme } from './ThemeProvider';
-import { useState, useEffect, useMemo } from 'react';
 import styles from './Footer.module.css';
+import ThemeAwareImage from './ThemeAwareImage';
 
 // Separated icon components for better code organization
 const TwitterIcon = ({ className }: { className?: string }) => (
@@ -49,14 +49,15 @@ interface SocialLinkProps {
   href: string;
   ariaLabel: string;
   icon: React.ReactNode;
+  theme: string;
 }
 
-const SocialLink = ({ href, ariaLabel, icon }: SocialLinkProps) => (
+const SocialLink = ({ href, ariaLabel, icon, theme }: SocialLinkProps) => (
   <a
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className={styles.socialLink}
+    className={`${styles.socialLink} ${theme === 'dark' ? styles.dark : ''}`}
     aria-label={ariaLabel}
   >
     {icon}
@@ -65,35 +66,34 @@ const SocialLink = ({ href, ariaLabel, icon }: SocialLinkProps) => (
 
 export default function Footer() {
   const { t } = useTranslation('common');
-  const { theme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const { theme } = useTheme();
   
   useEffect(() => {
     setMounted(true);
   }, []);
   
-  // Determine which logo to use based on the theme
-  const logoSrc = useMemo(() => {
-    return theme === 'dark' ? '/logos/logo-dark.png' : '/logos/logo-light.png';
-  }, [theme]);
-  
   if (!mounted) {
     return null; // Prevent layout shift during hydration
   }
   
+  const footerClassName = `${styles.footer} ${theme === 'dark' ? styles.dark : ''}`;
+  const copyrightClassName = `${styles.copyright} ${theme === 'dark' ? styles.dark : ''}`;
+  
   return (
-    <footer className={styles.footer}>
+    <footer className={footerClassName}>
       <div className={styles.container}>
         <div className={styles.flexContainer}>
           <div className={styles.logoContainer}>
             <Link href="/" className={styles.logoLink}>
-              <Image 
-                src={logoSrc}
-                alt={t('common.title')} 
-                width={120} 
-                height={40} 
-                className={styles.logoImage} 
-                priority
+              <ThemeAwareImage 
+                lightSrc="/logos/logo-light.png"
+                darkSrc="/logos/logo-dark.png"
+                alt={t('common.title')}
+                width={160} 
+                height={53}
+                className={styles.logoImage}
+                priority={true}
               />
             </Link>
           </div>
@@ -103,20 +103,23 @@ export default function Footer() {
               href="https://twitter.com"
               ariaLabel="Twitter"
               icon={<TwitterIcon className={styles.icon} />}
+              theme={theme}
             />
             <SocialLink
               href="https://facebook.com"
               ariaLabel="Facebook"
               icon={<FacebookIcon className={styles.icon} />}
+              theme={theme}
             />
             <SocialLink
               href="https://instagram.com"
               ariaLabel="Instagram"
               icon={<InstagramIcon className={styles.icon} />}
+              theme={theme}
             />
           </div>
           
-          <div className={styles.copyright}>
+          <div className={copyrightClassName}>
             {t('common.allRightsReserved')}
           </div>
         </div>

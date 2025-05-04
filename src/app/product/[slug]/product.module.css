@@ -31,7 +31,7 @@
 }
 
 .imageWrapper {
-  background-color: var(--color-bg-primary);
+  position: relative;
   border-radius: 0.5rem;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
@@ -70,12 +70,18 @@
   overflow: hidden;
 }
 
+/* Text elements - set to black in light mode */
 .productTitle {
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--color-text-primary);
+  color: #000000;
   letter-spacing: -0.025em;
+}
+
+/* Dark mode override */
+.productTitle.dark {
+  color: #ffffff;
 }
 
 @media (min-width: 640px) {
@@ -104,22 +110,34 @@
 
 .priceContainer {
   margin-top: 0.75rem;
+  position: relative;
 }
 
 .currentPrice {
   font-size: 1.875rem;
   line-height: 1.2;
-  color: var(--color-text-primary);
+  color: #000000;
   letter-spacing: -0.025em;
+}
+
+.currentPrice.dark {
+  color: #ffffff;
 }
 
 .originalPrice {
   margin-left: 0.75rem;
   font-size: 1.125rem;
   text-decoration: line-through;
-  color: var(--color-text-tertiary);
+  color: #000000;
+  opacity: 0.7;
 }
 
+.originalPrice.dark {
+  color: #ffffff;
+  opacity: 0.7;
+}
+
+/* Always red in all themes */
 .discountBadge {
   margin-left: 0.75rem;
   font-size: 1.125rem;
@@ -127,7 +145,8 @@
   color: #ef4444;
 }
 
-.dark .discountBadge {
+/* Even when using theme classes, maintain red color */
+.discountBadge.dark {
   color: #f87171;
 }
 
@@ -138,13 +157,21 @@
 .descriptionTitle {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--color-text-primary);
+  color: #000000;
+}
+
+.descriptionTitle.dark {
+  color: #ffffff;
 }
 
 .descriptionContent {
   margin-top: 1rem;
   line-height: 1.6;
-  color: var(--color-text-secondary);
+  color: #000000;
+}
+
+.descriptionContent.dark {
+  color: #ffffff;
 }
 
 /* Buy button */
@@ -192,9 +219,13 @@
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--color-text-primary);
+  color: #000000;
   letter-spacing: -0.025em;
   margin-bottom: 2rem;
+}
+
+.sectionTitle.dark {
+  color: #ffffff;
 }
 
 .productsGrid {
@@ -256,16 +287,29 @@
   transform: scale(1.05);
 }
 
-.discountTag {
+/* Discount tag styling with improved specificity */
+.productImageContainer .discountTag,
+.imageWrapper .discountTag {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
   background-color: #ef4444;
-  color: white;
+  color: #ffffff;
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.25rem 0.5rem;
   border-radius: 0.25rem;
+  z-index: 100;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  display: block;
+  pointer-events: none;
+}
+
+/* Dark mode variant */
+.productImageContainer .discountTag.dark,
+.imageWrapper .discountTag.dark {
+  background-color: #f87171;
+  color: #ffffff;
 }
 
 .cardContent {
@@ -275,7 +319,7 @@
 .productCardTitle {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--color-text-primary);
+  color: #000000;
   line-height: 1.25;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -284,10 +328,18 @@
   min-height: 2.5rem;
 }
 
+.productCardTitle.dark {
+  color: #ffffff;
+}
+
 .productCategory {
   margin-top: 0.25rem;
   font-size: 0.875rem;
-  color: var(--color-text-tertiary);
+  color: #000000;
+}
+
+.productCategory.dark {
+  color: #ffffff;
 }
 
 .cardFooter {
@@ -305,13 +357,24 @@
 .cardPrice {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--color-text-primary);
+  color: #000000;
+}
+
+.cardPrice.dark {
+  color: #ffffff;
 }
 
 .cardOriginalPrice {
-  font-size: 0.875rem;
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
   text-decoration: line-through;
-  color: var(--color-text-tertiary);
+  color: #000000;
+  opacity: 0.7;
+}
+
+.cardOriginalPrice.dark {
+  color: #ffffff;
+  opacity: 0.7;
 }
 
 .buyNowButton {

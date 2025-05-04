@@ -51,6 +51,9 @@ Deal Whisperer is a responsive e-commerce platform designed to display affiliate
    # MongoDB
    MONGODB_URI=mongodb://localhost:27017/deals
    
+   # Amazon Associates
+   NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG=your-associate-tag-20
+   
    # Next.js
    NODE_ENV=development
    ```
@@ -186,4 +189,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - [nanoid](https://github.com/ai/nanoid)
 
 ## Last Code Review
-Date: 2024-11-05
+Date: 2024-11-08

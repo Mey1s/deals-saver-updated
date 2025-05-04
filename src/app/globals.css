@@ -1,3 +1,10 @@
+/* Reset default browser styles */
+html, 
+body {
+  margin: 0;
+  padding: 0;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -64,14 +71,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
-  color: #f5f5f5;
-}
-
-p, span, div:not([class*="bg-"]):not([class*="text-"]) {
-  color: #333333;
-}
-
-.dark p, .dark span, .dark div:not([class*="bg-"]):not([class*="text-"]) {
   color: #f5f5f5;
 }
 

@@ -59,6 +59,23 @@ function ThemeSwitcher() {
   const toggleTheme = () => {
     const newTheme = theme === 'dark' ? 'light' : 'dark';
     console.log('ThemeSwitcher: Toggling theme from', theme, 'to', newTheme);
+    
+    // Apply theme immediately to DOM for faster response
+    if (newTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.body.classList.add('dark-theme');
+      document.body.style.backgroundColor = '#121212';
+      document.body.style.color = '#f5f5f5';
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.setAttribute('data-theme', 'light');
+      document.body.classList.remove('dark-theme');
+      document.body.style.backgroundColor = '#ffffff';
+      document.body.style.color = '#171717';
+    }
+    
+    // Update theme in provider
     setTheme(newTheme);
   };
 

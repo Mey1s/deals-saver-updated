@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
+import { useTheme } from '../ThemeProvider';
+import { CATEGORY_NAMES } from '@/constants/categories';
 import styles from './ClientFilters.module.css';
 
 interface ClientFiltersProps {
@@ -11,7 +13,7 @@ interface ClientFiltersProps {
   minDiscount?: string;
   search?: string;
   sortBy?: string;
-  categories: string[];
+  categories?: string[]; // Made optional since we'll use CATEGORY_NAMES as default
 }
 
 export function ClientFilters({ 
@@ -19,12 +21,13 @@ export function ClientFilters({
   minDiscount: initialDiscount, 
   search, 
   sortBy: initialSortBy,
-  categories 
+  categories = CATEGORY_NAMES // Default to our constant if not provided
 }: ClientFiltersProps) {
   const { t } = useTranslation('common');
   const router = useRouter();
   const searchParams = useSearchParams();
   const [mounted, setMounted] = useState(false);
+  const { theme } = useTheme();
   
   useEffect(() => {
     setMounted(true);
@@ -34,19 +37,24 @@ export function ClientFilters({
     return <div className={styles.sidebar}></div>;
   }
   
+  // Apply theme classes to elements
+  const filterContainerClass = `${styles.filterContainer} ${theme === 'dark' ? styles.dark : ''}`;
+  const filterHeadingClass = `${styles.filterHeading} ${theme === 'dark' ? styles.dark : ''}`;
+  const filterLabelClass = `${styles.filterLabel} ${theme === 'dark' ? styles.dark : ''}`;
+  
   return (
     <div className={styles.sidebar}>
       {/* Categories filter */}
-      <div className={styles.filterContainer}>
-        <h3 className={styles.filterHeading}>{t('common.categories')}</h3>
+      <div className={filterContainerClass}>
+        <h3 className={filterHeadingClass}>{t('common.categories')}</h3>
         <ul className={styles.filterList}>
           <li>
             <Link 
               href="/products" 
-              className={styles.filterLabel}
+              className={filterLabelClass}
               style={{ 
                 fontWeight: !initialCategory ? '600' : 'normal',
-                color: !initialCategory ? '#3b82f6' : ''
+                color: !initialCategory ? (theme === 'dark' ? '#60a5fa' : '#3b82f6') : ''
               }}
             >
               {t('common.allCategories')}
@@ -56,13 +64,13 @@ export function ClientFilters({
             <li key={cat}>
               <Link 
                 href={`/products?category=${encodeURIComponent(cat)}`}
-                className={styles.filterLabel}
+                className={filterLabelClass}
                 style={{ 
                   fontWeight: initialCategory === cat ? '600' : 'normal',
-                  color: initialCategory === cat ? '#3b82f6' : ''
+                  color: initialCategory === cat ? (theme === 'dark' ? '#60a5fa' : '#3b82f6') : ''
                 }}
               >
-                {cat}
+                {t(`common.${cat.toLowerCase()}`, cat)}
               </Link>
             </li>
           ))}
@@ -70,17 +78,17 @@ export function ClientFilters({
       </div>
       
       {/* Discount filter */}
-      <div className={styles.filterContainer}>
-        <h3 className={styles.filterHeading}>{t('common.minDiscount')}</h3>
+      <div className={filterContainerClass}>
+        <h3 className={filterHeadingClass}>{t('common.minDiscount')}</h3>
         <ul className={styles.filterList}>
           {[0, 10, 20, 30, 50].map((discount) => (
             <li key={discount} className={styles.filterItem}>
               <Link 
                 href={`/products?${getDiscountQueryString(discount, initialCategory, initialSortBy)}`}
-                className={styles.filterLabel}
+                className={filterLabelClass}
                 style={{ 
                   fontWeight: initialDiscount === discount.toString() ? '600' : 'normal',
-                  color: initialDiscount === discount.toString() ? '#3b82f6' : ''
+                  color: initialDiscount === discount.toString() ? (theme === 'dark' ? '#60a5fa' : '#3b82f6') : ''
                 }}
               >
                 {discount > 0 ? `${discount}%+` : t('common.any')}
@@ -91,8 +99,8 @@ export function ClientFilters({
       </div>
       
       {/* Sort options */}
-      <div className={styles.filterContainer}>
-        <h3 className={styles.filterHeading}>{t('common.sort')}</h3>
+      <div className={filterContainerClass}>
+        <h3 className={filterHeadingClass}>{t('common.sort')}</h3>
         <ul className={styles.filterList}>
           {[
             { value: 'newest', label: t('common.newest') },
@@ -103,10 +111,10 @@ export function ClientFilters({
             <li key={sort.value} className={styles.filterItem}>
               <Link 
                 href={`/products?${getSortQueryString(sort.value, initialCategory, initialDiscount)}`}
-                className={styles.filterLabel}
+                className={filterLabelClass}
                 style={{ 
                   fontWeight: initialSortBy === sort.value ? '600' : 'normal',
-                  color: initialSortBy === sort.value ? '#3b82f6' : ''
+                  color: initialSortBy === sort.value ? (theme === 'dark' ? '#60a5fa' : '#3b82f6') : ''
                 }}
               >
                 {sort.label}

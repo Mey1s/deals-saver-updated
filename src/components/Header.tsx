@@ -3,12 +3,12 @@
 import React, { memo, useCallback, useEffect, useState, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import ThemeSwitcher from './ThemeSwitcher';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useTheme } from './ThemeProvider';
 import styles from './Header.module.css';
+import ThemeAwareImage from './ThemeAwareImage';
 
 // Product suggestion type
 interface ProductSuggestion {
@@ -233,11 +233,6 @@ function Header() {
     return document.documentElement.dir === 'rtl';
   }, [mounted, currentLang]);
   
-  // Determine which logo to use based on the theme
-  const logoSrc = useMemo(() => {
-    return theme === 'dark' ? '/logos/logo-dark.png' : '/logos/logo-light.png';
-  }, [theme]);
-
   if (!mounted) {
     return null; // Prevent layout shift during hydration
   }
@@ -263,13 +258,14 @@ function Header() {
       <div className={containerClass}>
         <div className={styles.logoContainer}>
           <Link href="/" className={styles.logoLink}>
-            <Image 
-              src={logoSrc}
-              alt={t('common.title')} 
+            <ThemeAwareImage 
+              lightSrc="/logos/logo-light.png"
+              darkSrc="/logos/logo-dark.png"
+              alt={t('common.title')}
               width={180} 
-              height={60} 
+              height={60}
               className={styles.logo}
-              priority
+              priority={true}
             />
           </Link>
         </div>

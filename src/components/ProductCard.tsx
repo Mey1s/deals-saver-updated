@@ -5,22 +5,53 @@ import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { IProduct } from '@/lib/db/models/product';
+import { useTheme } from './ThemeProvider';
+import { formatAffiliateLink } from '@/lib/utils';
 import styles from './ProductCard.module.css';
 
 interface ProductCardProps {
   product: IProduct;
 }
 
+// Client component for the buy button
+function ProductBuyButton({ 
+  href, 
+  className, 
+  children 
+}: { 
+  href: string; 
+  className: string; 
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+      onClick={(e) => {
+        e.stopPropagation(); // Prevent event propagation to parent links
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
 const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
   const { t } = useTranslation('common');
+  const { theme } = useTheme();
   
   // Create a slug for the product URL
   const slug = `${product.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${product.asin}`;
   
+  // Format the affiliate link to ensure it's valid
+  const formattedAffiliateLink = formatAffiliateLink(product.affiliateLink);
+
   return (
-    <div className={styles.card}>
+    <div className={`${styles.card} ${theme === 'dark' ? styles.dark : ''}`}>
       <Link href={`/product/${slug}`}>
-        <div className={styles.imageContainer}>
+        <div className={`${styles.imageContainer} ${theme === 'dark' ? styles.dark : ''}`}>
           <Image
             src={product.images[0] || '/placeholder-product.jpg'}
             alt={product.title}
@@ -41,31 +72,29 @@ const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
       
       <div className={styles.contentContainer}>
         <Link href={`/product/${slug}`}>
-          <h3 className={styles.title}>
+          <h3 className={`${styles.title} ${theme === 'dark' ? styles.dark : ''}`}>
             {product.title}
           </h3>
         </Link>
         
         <div className={styles.priceContainer}>
           <div>
-            <p className={styles.price}>
+            <p className={`${styles.price} ${theme === 'dark' ? styles.dark : ''}`}>
               ${product.price.toFixed(2)}
             </p>
             {product.originalPrice && product.originalPrice > product.price && (
-              <p className={styles.originalPrice}>
+              <p className={`${styles.originalPrice} ${theme === 'dark' ? styles.dark : ''}`}>
                 ${product.originalPrice.toFixed(2)}
               </p>
             )}
           </div>
           
-          <a
-            href={product.affiliateLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.buyButton}
+          <ProductBuyButton
+            href={formattedAffiliateLink}
+            className={`${styles.buyButton} ${theme === 'dark' ? styles.dark : ''}`}
           >
             {t('common.buyNow')}
-          </a>
+          </ProductBuyButton>
         </div>
       </div>
     </div>
