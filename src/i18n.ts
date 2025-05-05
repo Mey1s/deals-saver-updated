@@ -8,6 +8,9 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import enCommon from './locales/en/common.json';
 import heCommon from './locales/he/common.json';
 import esCommon from './locales/es/common.json';
+import enNotFound from './locales/en/not-found.json';
+import heNotFound from './locales/he/not-found.json';
+import esNotFound from './locales/es/not-found.json';
 
 // Helper function to initialize only once
 const initialize = () => {
@@ -50,12 +53,15 @@ const initialize = () => {
       resources: {
         en: {
           common: enCommon,
+          notFound: enNotFound
         },
         he: {
           common: heCommon,
+          notFound: heNotFound
         },
         es: {
           common: esCommon,
+          notFound: esNotFound
         },
       },
       fallbackLng: 'en',

@@ -24,7 +24,10 @@ export default function CategoryDisplay({ categories }: CategoryDisplayProps) {
   // Set mounted state after component mounts to prevent hydration mismatch
   useEffect(() => {
     setMounted(true);
-  }, []);
+    
+    // Set theme attribute on document
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
   
   // Filter categories based on search term
   const filteredCategories = categories.filter(category => 
@@ -42,17 +45,17 @@ export default function CategoryDisplay({ categories }: CategoryDisplayProps) {
   }
 
   return (
-    <div className={`${styles.container} ${theme === 'dark' ? styles.darkContainer : ''}`}>
+    <div className={styles.container} data-theme={theme}>
       <div className={styles.headerSection}>
         <div className={styles.headerContent}>
           <div className={styles.headerIcon}>
             <CategoryIcon iconName="TagIcon" className={styles.headerIconSvg} />
           </div>
           <div>
-            <h1 className={`${styles.title} ${theme === 'dark' ? styles.darkText : ''}`}>
+            <h1 className={styles.title}>
               Browse Categories
             </h1>
-            <p className={`${styles.subtitle} ${theme === 'dark' ? styles.darkSubtitle : ''}`}>
+            <p className={styles.subtitle}>
               Find the best deals by category. We've curated the top deals for you.
             </p>
           </div>
@@ -60,9 +63,9 @@ export default function CategoryDisplay({ categories }: CategoryDisplayProps) {
       </div>
 
       <div className={styles.searchWrapper}>
-        <div className={`${styles.searchContainer} ${theme === 'dark' ? styles.darkSearchContainer : ''}`}>
+        <div className={styles.searchContainer}>
           <svg 
-            className={`${styles.searchIcon} ${theme === 'dark' ? styles.darkIcon : ''}`} 
+            className={styles.searchIcon} 
             xmlns="http://www.w3.org/2000/svg" 
             viewBox="0 0 24 24" 
             fill="none" 
@@ -79,12 +82,12 @@ export default function CategoryDisplay({ categories }: CategoryDisplayProps) {
             placeholder="Search categories..."
             value={searchTerm}
             onChange={handleSearchChange}
-            className={`${styles.searchInput} ${theme === 'dark' ? styles.darkInput : ''}`}
+            className={styles.searchInput}
           />
           {searchTerm && (
             <button 
               onClick={() => setSearchTerm('')}
-              className={`${styles.clearButton} ${theme === 'dark' ? styles.darkClearButton : ''}`}
+              className={styles.clearButton}
               aria-label="Clear search"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -97,14 +100,14 @@ export default function CategoryDisplay({ categories }: CategoryDisplayProps) {
       </div>
       
       {filteredCategories.length === 0 ? (
-        <div className={`${styles.emptyState} ${theme === 'dark' ? styles.darkEmptyState : ''}`}>
+        <div className={styles.emptyState}>
           <div className={styles.emptyStateIcon}>
             <CategoryIcon iconName="TagIcon" className={styles.emptyStateIconSvg} />
           </div>
-          <h2 className={`${styles.emptyStateTitle} ${theme === 'dark' ? styles.darkText : ''}`}>
+          <h2 className={styles.emptyStateTitle}>
             No categories found
           </h2>
-          <p className={`${styles.emptyStateDescription} ${theme === 'dark' ? styles.darkDescription : ''}`}>
+          <p className={styles.emptyStateDescription}>
             No categories matching "{searchTerm}" were found. Try a different search term.
           </p>
         </div>
@@ -114,20 +117,20 @@ export default function CategoryDisplay({ categories }: CategoryDisplayProps) {
             <Link 
               href={`/products?category=${encodeURIComponent(category.name)}`}
               key={category.name}
-              className={`${styles.categoryCard} ${theme === 'dark' ? styles.darkCategoryCard : ''}`}
+              className={styles.categoryCard}
             >
-              <div className={`${styles.categoryIconWrapper} ${theme === 'dark' ? styles.darkIconWrapper : ''}`}>
+              <div className={styles.categoryIconWrapper}>
                 <CategoryIcon iconName={category.icon} className={styles.categoryIconSvg} />
               </div>
-              <h2 className={`${styles.categoryName} ${theme === 'dark' ? styles.darkText : ''}`}>
+              <h2 className={styles.categoryName}>
                 {category.name}
               </h2>
-              <div className={`${styles.categoryMeta} ${theme === 'dark' ? styles.darkMeta : ''}`}>
+              <div className={styles.categoryMeta}>
                 <span className={styles.categoryCount}>
                   {category.count} {category.count === 1 ? 'product' : 'products'}
                 </span>
               </div>
-              <div className={`${styles.viewDealsButton} ${theme === 'dark' ? styles.darkViewDealsButton : ''}`}>
+              <div className={styles.viewDealsButton}>
                 <span>View Deals</span>
                 <svg 
                   xmlns="http://www.w3.org/2000/svg" 

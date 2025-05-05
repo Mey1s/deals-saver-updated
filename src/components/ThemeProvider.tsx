@@ -51,21 +51,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     const initialTheme = getCurrentTheme();
     
     // Apply theme synchronously for faster initial rendering
-    if (initialTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-      document.documentElement.style.colorScheme = 'dark';
-      document.documentElement.setAttribute('data-theme', 'dark');
-      document.body.classList.add('dark-theme');
-      document.body.style.backgroundColor = 'var(--background)';
-      document.body.style.color = 'var(--foreground)';
-    } else {
-      document.documentElement.classList.remove('dark');
-      document.documentElement.style.colorScheme = 'light';
-      document.documentElement.setAttribute('data-theme', 'light');
-      document.body.classList.remove('dark-theme');
-      document.body.style.backgroundColor = 'var(--background)';
-      document.body.style.color = 'var(--foreground)';
-    }
+    applyTheme(initialTheme);
     
     setTheme(initialTheme);
     
@@ -91,16 +77,10 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       document.documentElement.classList.add('dark');
       document.documentElement.style.colorScheme = 'dark';
       document.documentElement.setAttribute('data-theme', 'dark');
-      document.body.classList.add('dark-theme');
-      document.body.style.backgroundColor = 'var(--background)';
-      document.body.style.color = 'var(--foreground)';
     } else {
       document.documentElement.classList.remove('dark');
       document.documentElement.style.colorScheme = 'light';
       document.documentElement.setAttribute('data-theme', 'light');
-      document.body.classList.remove('dark-theme');
-      document.body.style.backgroundColor = 'var(--background)';
-      document.body.style.color = 'var(--foreground)';
     }
   };
 

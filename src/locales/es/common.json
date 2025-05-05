@@ -116,11 +116,12 @@
     "originalPrice": "Precio Original ($)",
     "category": "Categoría",
     "imageUrl": "URL de la Imagen del Producto",
-    "amazonAffiliateLink": "Enlace de Afiliado de Amazon",
-    "affiliateLinkHelp": "Pega aquí tu enlace de afiliado de Amazon SiteStripe",
+    "amazonAffiliateLinks": "Enlaces de Afiliado de Amazon",
+    "affiliateLinkHelp": "Pega aquí tus enlaces de afiliado de Amazon SiteStripe. Puedes agregar múltiples enlaces para diferentes vendedores.",
     "adding": "Agregando...",
     "addProduct": "Agregar Producto",
     "productAddedSuccess": "¡Producto agregado con éxito!",
+    "validAffiliateLink": "Por favor proporciona al menos un enlace de afiliado válido",
     "siteStripeInstructions": "Cómo Obtener Enlaces de Afiliado de Amazon con SiteStripe",
     "siteStripeIntro": "Como no tienes las calificaciones requeridas para la API de Product Advertising, puedes usar SiteStripe para generar enlaces de afiliado:",
     "step1Title": "Inicia sesión en Amazon Associates:",
@@ -134,7 +135,7 @@
     "step5Title": "Copia el enlace:",
     "step5Description": "Haz clic en \"Copy Link\" para copiar el enlace de afiliado a tu portapapeles.",
     "step6Title": "Pega aquí:",
-    "step6Description": "Pega el enlace en el campo \"Enlace de Afiliado de Amazon\" de arriba.",
+    "step6Description": "Pega el enlace en el campo \"Enlaces de Afiliado de Amazon\" de arriba.",
     "siteStripeNote": "Asegúrate de haber iniciado sesión en tu cuenta de Amazon Associates al navegar por Amazon para ver la barra SiteStripe. Si no la ves, ve a la configuración de tu cuenta de Associates para activarla.",
     "noteLabel": "Nota:"
   }

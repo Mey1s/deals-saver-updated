@@ -13,30 +13,31 @@ interface ProductCardProps {
   product: IProduct;
 }
 
-// Client component for the buy button
-function ProductBuyButton({ 
-  href, 
-  className, 
-  children 
-}: { 
-  href: string; 
-  className: string; 
+// A styled anchor component for the Buy button
+const ProductBuyButton = ({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className?: string;
   children: React.ReactNode;
-}) {
+}) => {
   return (
     <a
       href={href}
+      className={className}
       target="_blank"
       rel="noopener noreferrer"
-      className={className}
       onClick={(e) => {
-        e.stopPropagation(); // Prevent event propagation to parent links
+        // Prevent the event from bubbling
+        e.stopPropagation();
       }}
     >
       {children}
     </a>
   );
-}
+};
 
 const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
   const { t } = useTranslation('common');
@@ -46,7 +47,13 @@ const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
   const slug = `${product.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${product.asin}`;
   
   // Format the affiliate link to ensure it's valid
-  const formattedAffiliateLink = formatAffiliateLink(product.affiliateLink);
+  // Use the first affiliate link from the array
+  const formattedAffiliateLink = formatAffiliateLink(
+    Array.isArray(product.affiliateLinks) ? 
+      product.affiliateLinks[0] : 
+      // Fallback for backward compatibility with older product data
+      (product as any).affiliateLink || ''
+  );
 
   return (
     <div className={`${styles.card} ${theme === 'dark' ? styles.dark : ''}`}>

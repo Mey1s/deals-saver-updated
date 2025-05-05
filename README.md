@@ -117,7 +117,7 @@ If you have an established Amazon Associates account with at least 3 qualifying 
 - `discount`: Number - Discount percentage
 - `category`: String - Product category
 - `images`: [String] - Array of image URLs
-- `affiliateLink`: String - Full Amazon affiliate URL
+- `affiliateLinks`: [String] - Array of Amazon affiliate URLs for different sellers
 - `createdAt`: Date - Creation timestamp
 - `updatedAt`: Date - Last update timestamp
 

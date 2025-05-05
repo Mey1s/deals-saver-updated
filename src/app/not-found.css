@@ -19,13 +19,11 @@
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 1rem;
-}
-
-.not-found-subtitle.light {
   color: #1a202c;
+  transition: color 0.3s ease;
 }
 
-.not-found-subtitle.dark {
+[data-theme="dark"] .not-found-subtitle {
   color: white;
 }
 
@@ -33,19 +31,24 @@
   color: #4a5568;
   margin-bottom: 2rem;
   max-width: 28rem;
+  transition: color 0.3s ease;
 }
 
-.not-found-message.dark {
+[data-theme="dark"] .not-found-message {
   color: white;
 }
 
 .home-link {
   background-color: var(--color-primary);
-  color: white;
+  color: #000000;
   font-weight: 600;
   padding: 0.5rem 1.5rem;
   border-radius: 0.375rem;
-  transition: background-color 0.3s;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+[data-theme="dark"] .home-link {
+  color: white;
 }
 
 .home-link:hover {

@@ -11,7 +11,7 @@ export interface IProduct {
   discount: number;
   category: string;
   images: string[];
-  affiliateLink: string;
+  affiliateLinks: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -26,7 +26,7 @@ interface ProductDocument extends Document {
   discount: number;
   category: string;
   images: string[];
-  affiliateLink: string;
+  affiliateLinks: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -41,7 +41,7 @@ const ProductSchema: Schema = new Schema(
     discount: { type: Number, required: true },
     category: { type: String, required: true },
     images: { type: [String], required: true },
-    affiliateLink: { type: String, required: true },
+    affiliateLinks: { type: [String], required: true },
   },
   { timestamps: true }
 );

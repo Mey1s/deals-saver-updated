@@ -9,16 +9,6 @@ body {
   display: flex;
   flex-direction: column;
   transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-body[data-theme="dark"],
-html[data-theme="dark"] body {
-  background-color: var(--background);
-  color: var(--foreground);
-}
-
-body[data-theme="light"],
-html[data-theme="light"] body {
   background-color: var(--background);
   color: var(--foreground);
 }
@@ -26,19 +16,8 @@ html[data-theme="light"] body {
 main {
   flex-grow: 1;
   max-width: 1280px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  padding-top: 2rem;
-  padding-bottom: 2rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  color: var(--foreground);
   transition: color 0.3s ease;
-}
-
-[data-theme="dark"] main {
-  color: var(--foreground);
-}
-
-[data-theme="light"] main {
-  color: var(--foreground);
 } 

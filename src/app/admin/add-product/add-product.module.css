@@ -4,25 +4,15 @@
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  padding-top: 2rem;
-  padding-bottom: 2rem;
+  padding: 2rem 1rem;
   color: #1a202c;
   background-color: #f7fafc;
   transition: color 0.3s ease, background-color 0.3s ease;
 }
 
-html[data-theme="dark"] .darkContainer,
-[data-theme="dark"] .darkContainer {
+[data-theme="dark"] .container {
   color: #f8fafc;
   background-color: #111827;
-}
-
-html[data-theme="light"] .lightContainer,
-[data-theme="light"] .lightContainer {
-  color: #1a202c;
-  background-color: #f7fafc;
 }
 
 /* Page title */
@@ -34,14 +24,8 @@ html[data-theme="light"] .lightContainer,
   transition: color 0.3s ease;
 }
 
-html[data-theme="dark"] .darkTitle,
-[data-theme="dark"] .darkTitle {
+[data-theme="dark"] .title {
   color: #f8fafc;
-}
-
-html[data-theme="light"] .lightTitle,
-[data-theme="light"] .lightTitle {
-  color: #1a202c;
 }
 
 /* Form container */
@@ -57,18 +41,10 @@ html[data-theme="light"] .lightTitle,
   color: #1a202c;
 }
 
-html[data-theme="dark"] .darkFormContainer,
-[data-theme="dark"] .darkFormContainer {
+[data-theme="dark"] .formContainer {
   background-color: #1f2937;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
   color: #f8fafc;
-}
-
-html[data-theme="light"] .lightFormContainer,
-[data-theme="light"] .lightFormContainer {
-  background-color: #ffffff;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  color: #1a202c;
 }
 
 /* Instructions container */
@@ -85,18 +61,10 @@ html[data-theme="light"] .lightFormContainer,
   color: #1a202c;
 }
 
-html[data-theme="dark"] .darkInstructionsContainer,
-[data-theme="dark"] .darkInstructionsContainer {
+[data-theme="dark"] .instructionsContainer {
   background-color: #1f2937;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
   color: #f8fafc;
-}
-
-html[data-theme="light"] .lightInstructionsContainer,
-[data-theme="light"] .lightInstructionsContainer {
-  background-color: #ffffff;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  color: #1a202c;
 }
 
 /* Instructions title */
@@ -108,14 +76,8 @@ html[data-theme="light"] .lightInstructionsContainer,
   transition: color 0.3s ease;
 }
 
-html[data-theme="dark"] .darkInstructionsTitle,
-[data-theme="dark"] .darkInstructionsTitle {
+[data-theme="dark"] .instructionsTitle {
   color: #f8fafc;
-}
-
-html[data-theme="light"] .lightInstructionsTitle,
-[data-theme="light"] .lightInstructionsTitle {
-  color: #1a202c;
 }
 
 /* Instructions content */
@@ -124,14 +86,8 @@ html[data-theme="light"] .lightInstructionsTitle,
   transition: color 0.3s ease;
 }
 
-html[data-theme="dark"] .darkInstructionsContent,
-[data-theme="dark"] .darkInstructionsContent {
+[data-theme="dark"] .instructionsContent {
   color: #e2e8f0;
-}
-
-html[data-theme="light"] .lightInstructionsContent,
-[data-theme="light"] .lightInstructionsContent {
-  color: #2d3748;
 }
 
 /* Paragraph */
@@ -142,14 +98,8 @@ html[data-theme="light"] .lightInstructionsContent,
   transition: color 0.3s ease;
 }
 
-html[data-theme="dark"] .paragraph,
 [data-theme="dark"] .paragraph {
   color: #e2e8f0;
-}
-
-html[data-theme="light"] .paragraph,
-[data-theme="light"] .paragraph {
-  color: #4a5568;
 }
 
 /* Ordered list */
@@ -167,14 +117,8 @@ html[data-theme="light"] .paragraph,
   line-height: 1.6;
 }
 
-html[data-theme="dark"] .darkListItem,
-[data-theme="dark"] .darkListItem {
+[data-theme="dark"] .stepsList li {
   color: #e2e8f0;
-}
-
-html[data-theme="light"] .lightListItem,
-[data-theme="light"] .lightListItem {
-  color: #2d3748;
 }
 
 /* Step spacing */
@@ -189,14 +133,8 @@ html[data-theme="light"] .lightListItem,
   transition: color 0.3s ease;
 }
 
-html[data-theme="dark"] .darkStepTitle,
-[data-theme="dark"] .darkStepTitle {
+[data-theme="dark"] .stepTitle {
   color: #f8fafc;
-}
-
-html[data-theme="light"] .lightStepTitle,
-[data-theme="light"] .lightStepTitle {
-  color: #1a202c;
 }
 
 /* Step description */
@@ -205,14 +143,8 @@ html[data-theme="light"] .lightStepTitle,
   transition: color 0.3s ease;
 }
 
-html[data-theme="dark"] .darkStepDescription,
-[data-theme="dark"] .darkStepDescription {
+[data-theme="dark"] .stepDescription {
   color: #cbd5e0;
-}
-
-html[data-theme="light"] .lightStepDescription,
-[data-theme="light"] .lightStepDescription {
-  color: #4a5568;
 }
 
 /* Note box */
@@ -225,10 +157,8 @@ html[data-theme="light"] .lightStepDescription,
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-html[data-theme="dark"] .darkNoteBox,
-[data-theme="dark"] .darkNoteBox {
+[data-theme="dark"] .noteBox {
   background-color: rgba(var(--color-primary-rgb, 59, 130, 246), 0.2);
-  border-left-color: var(--color-primary, #3b82f6);
 }
 
 /* Note text */
@@ -240,14 +170,8 @@ html[data-theme="dark"] .darkNoteBox,
   line-height: 1.6;
 }
 
-html[data-theme="dark"] .darkNoteText,
-[data-theme="dark"] .darkNoteText {
+[data-theme="dark"] .noteText {
   color: #e2e8f0;
-}
-
-html[data-theme="light"] .lightNoteText,
-[data-theme="light"] .lightNoteText {
-  color: #2c5282;
 }
 
 /* Note label */
@@ -257,83 +181,39 @@ html[data-theme="light"] .lightNoteText,
   transition: color 0.3s ease;
 }
 
-html[data-theme="dark"] .darkNoteLabel,
-[data-theme="dark"] .darkNoteLabel {
+[data-theme="dark"] .noteLabel {
   color: var(--color-primary-light, #60a5fa);
 }
 
-/* Enhanced element styles for theme switching using data-theme attribute and high specificity */
-/* Note: these selectors are intentionally verbose to ensure higher specificity without using !important */
-html[data-theme="dark"] .container h1,
-html[data-theme="dark"] .container h2,
-html[data-theme="dark"] .container h3,
-html[data-theme="dark"] .container h4,
-html[data-theme="dark"] .container h5,
-html[data-theme="dark"] .container h6,
+/* Container typography */
+.container h1,
+.container h2,
+.container h3,
+.container h4,
+.container h5,
+.container h6 {
+  color: #1a202c;
+  transition: color 0.3s ease;
+}
+
 [data-theme="dark"] .container h1,
 [data-theme="dark"] .container h2,
-[data-theme="dark"] .container h3, 
+[data-theme="dark"] .container h3,
 [data-theme="dark"] .container h4,
 [data-theme="dark"] .container h5,
 [data-theme="dark"] .container h6 {
   color: #f8fafc;
 }
 
-html[data-theme="light"] .container h1,
-html[data-theme="light"] .container h2,
-html[data-theme="light"] .container h3,
-html[data-theme="light"] .container h4,
-html[data-theme="light"] .container h5,
-html[data-theme="light"] .container h6,
-[data-theme="light"] .container h1,
-[data-theme="light"] .container h2,
-[data-theme="light"] .container h3,
-[data-theme="light"] .container h4,
-[data-theme="light"] .container h5,
-[data-theme="light"] .container h6 {
-  color: #1a202c;
+.container p,
+.container li {
+  color: #4a5568;
+  transition: color 0.3s ease;
 }
 
-html[data-theme="dark"] .container p,
-html[data-theme="dark"] .container li,
 [data-theme="dark"] .container p,
 [data-theme="dark"] .container li {
   color: #e2e8f0;
-}
-
-html[data-theme="light"] .container p,
-html[data-theme="light"] .container li,
-[data-theme="light"] .container p,
-[data-theme="light"] .container li {
-  color: #4a5568;
-}
-
-html[data-theme="dark"] .formContainer,
-[data-theme="dark"] .formContainer {
-  background-color: #1f2937;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
-  color: #f8fafc;
-}
-
-html[data-theme="light"] .formContainer,
-[data-theme="light"] .formContainer {
-  background-color: #ffffff;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  color: #1a202c;
-}
-
-html[data-theme="dark"] .instructionsContainer,
-[data-theme="dark"] .instructionsContainer {
-  background-color: #1f2937;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
-  color: #f8fafc;
-}
-
-html[data-theme="light"] .instructionsContainer,
-[data-theme="light"] .instructionsContainer {
-  background-color: #ffffff;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  color: #1a202c;
 }
 
 /* Responsive adjustments */

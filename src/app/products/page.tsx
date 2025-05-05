@@ -6,6 +6,10 @@ import ProductModel, { IProduct } from '@/lib/db/models/product';
 import { serializeDocuments } from '@/lib/utils/mongodb';
 import enCommon from '@/locales/en/common.json';
 import styles from './page.module.css';
+// Import client components
+import { ClientFilters } from '@/components/products/ClientFilters';
+import { ClientProductsHeader } from '@/components/products/ClientProductsHeader';
+import { ClientPagination } from '@/components/products/ClientPagination';
 
 export const metadata: Metadata = {
   title: `${enCommon.common.title} - ${enCommon.common.products}`,
@@ -22,111 +26,141 @@ interface ProductsPageProps {
   };
 }
 
+interface PaginationInfo {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPrevPage: boolean;
+}
+
+interface ProductsData {
+  products: IProduct[];
+  pagination: PaginationInfo;
+}
+
 // Cache product data fetching
-const getCachedProducts = cache(async (searchParams: ProductsPageProps['searchParams']) => {
-  await connectDB();
-  
-  // Await searchParams before accessing it
-  const resolvedSearchParams = await Promise.resolve(searchParams);
-  
-  const query: Record<string, any> = {};
-  
-  // Apply filters
-  if (resolvedSearchParams?.category) {
-    query.category = resolvedSearchParams.category;
-  }
-  
-  if (resolvedSearchParams?.minDiscount) {
-    query.discount = { $gte: parseInt(resolvedSearchParams.minDiscount) };
-  }
-  
-  if (resolvedSearchParams?.search) {
-    query.$text = { $search: resolvedSearchParams.search };
-  }
-  
-  // Parse pagination parameters
-  const page = parseInt(resolvedSearchParams?.page || '1');
-  const limit = 12; // Products per page
-  const skip = (page - 1) * limit;
-  
-  // Determine sort order
-  let sort: { [key: string]: 1 | -1 } = { createdAt: -1 }; // Default sort: newest first
-  
-  if (resolvedSearchParams?.sortBy === 'price-asc') {
-    sort = { price: 1 };
-  } else if (resolvedSearchParams?.sortBy === 'price-desc') {
-    sort = { price: -1 };
-  } else if (resolvedSearchParams?.sortBy === 'discount-desc') {
-    sort = { discount: -1 };
-  }
-  
-  // Use Promise.all to run queries in parallel
-  const [total, products] = await Promise.all([
-    ProductModel.countDocuments(query),
-    ProductModel.find(query)
-      .select('title price originalPrice discount images asin category') // Select only needed fields
-      .sort(sort)
-      .skip(skip)
-      .limit(limit)
-      .lean()
-  ]);
-  
-  // Calculate pagination info
-  const totalPages = Math.ceil(total / limit);
-  const hasNextPage = page < totalPages;
-  const hasPrevPage = page > 1;
-  
-  return {
-    products: serializeDocuments<IProduct>(products),
-    pagination: {
-      page,
-      limit,
-      total,
-      totalPages,
-      hasNextPage,
-      hasPrevPage
+const getCachedProducts = cache(
+  async (searchParams: ProductsPageProps['searchParams']): Promise<ProductsData> => {
+    try {
+      await connectDB();
+      
+      const resolvedParams = await Promise.resolve(searchParams);
+      
+      const query: Record<string, any> = {};
+      
+      // Apply filters
+      if (resolvedParams?.category) {
+        query.category = resolvedParams.category;
+      }
+      
+      if (resolvedParams?.minDiscount) {
+        query.discount = { $gte: parseInt(resolvedParams.minDiscount) };
+      }
+      
+      if (resolvedParams?.search) {
+        query.$text = { $search: resolvedParams.search };
+      }
+      
+      // Parse pagination parameters
+      const pageNum = parseInt(resolvedParams?.page || '1');
+      const limit = 12; // Products per page
+      const skip = (pageNum - 1) * limit;
+      
+      // Determine sort order
+      let sort: { [key: string]: 1 | -1 } = { createdAt: -1 }; // Default sort: newest first
+      
+      if (resolvedParams?.sortBy === 'price-asc') {
+        sort = { price: 1 };
+      } else if (resolvedParams?.sortBy === 'price-desc') {
+        sort = { price: -1 };
+      } else if (resolvedParams?.sortBy === 'discount-desc') {
+        sort = { discount: -1 };
+      }
+      
+      // Use Promise.all to run queries in parallel
+      const [total, products] = await Promise.all([
+        ProductModel.countDocuments(query),
+        ProductModel.find(query)
+          .select('title price originalPrice discount images asin category')
+          .sort(sort)
+          .skip(skip)
+          .limit(limit)
+          .lean()
+      ]);
+      
+      // Calculate pagination info
+      const totalPages = Math.ceil(total / limit);
+      const hasNextPage = pageNum < totalPages;
+      const hasPrevPage = pageNum > 1;
+      
+      return {
+        products: serializeDocuments<IProduct>(products),
+        pagination: {
+          page: pageNum,
+          limit,
+          total,
+          totalPages,
+          hasNextPage,
+          hasPrevPage
+        }
+      };
+    } catch (error) {
+      console.error('Error fetching products:', error);
+      return {
+        products: [],
+        pagination: {
+          page: 1,
+          limit: 12,
+          total: 0,
+          totalPages: 0,
+          hasNextPage: false,
+          hasPrevPage: false
+        }
+      };
     }
-  };
-});
+  }
+);
 
 // Cache categories data fetching
-const getCachedCategories = cache(async () => {
-  await connectDB();
-  
-  // Get all unique categories from products collection
-  const categories = await ProductModel.aggregate([
-    { $group: { _id: '$category' } },
-    { $sort: { _id: 1 } }
-  ]);
-  
-  // Return an array of simple strings to avoid passing MongoDB ObjectId
-  return categories.map((item: { _id: string }) => item._id as string);
-});
-
-// Client component for the filters to use translations
-import { ClientFilters } from '@/components/products/ClientFilters';
+const getCachedCategories = cache(
+  async (): Promise<string[]> => {
+    try {
+      await connectDB();
+      
+      // Get all unique categories from products collection
+      const categories = await ProductModel.aggregate([
+        { $group: { _id: '$category' } },
+        { $sort: { _id: 1 } }
+      ]);
+      
+      // Return an array of simple strings to avoid passing MongoDB ObjectId
+      return categories.map((item: { _id: string }) => item._id);
+    } catch (error) {
+      console.error('Error fetching categories:', error);
+      return [];
+    }
+  }
+);
 
 export default async function ProductsPage({ searchParams }: ProductsPageProps) {
   // Await searchParams before accessing it
-  const resolvedSearchParams = await Promise.resolve(searchParams);
+  const resolvedParams = await Promise.resolve(searchParams);
   
-  // Get searchParams properties as separate variables to avoid using them directly
-  const category = resolvedSearchParams?.category;
-  const minDiscount = resolvedSearchParams?.minDiscount;
-  const search = resolvedSearchParams?.search;
-  const sortBy = resolvedSearchParams?.sortBy;
-  const page = resolvedSearchParams?.page;
+  // Destructure search parameters
+  const { category, minDiscount, search, sortBy, page } = resolvedParams;
   
   // Fetch data in parallel
   const [productsData, categories] = await Promise.all([
-    getCachedProducts(resolvedSearchParams),
+    getCachedProducts(resolvedParams),
     getCachedCategories()
   ]);
   
   const { products, pagination } = productsData;
   
   // Helper function to create page URLs
-  const createPageUrl = (pageNum: number) => {
+  const createPageUrl = (pageNum: number): string => {
     const params = new URLSearchParams();
     
     if (category) {
@@ -196,8 +230,4 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
       </div>
     </div>
   );
-}
-
-// Import client components with translations
-import { ClientProductsHeader } from '@/components/products/ClientProductsHeader';
-import { ClientPagination } from '@/components/products/ClientPagination'; 
+} 

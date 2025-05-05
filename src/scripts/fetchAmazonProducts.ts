@@ -124,7 +124,7 @@ function sanitizeProductData(product: AmazonProduct): {
   discount: number;
   category: string;
   images: string[];
-  affiliateLink: string;
+  affiliateLinks: string[];
 } | null {
   try {
     // Required fields check
@@ -191,7 +191,7 @@ function sanitizeProductData(product: AmazonProduct): {
       discount,
       category,
       images,
-      affiliateLink: product.DetailPageURL,
+      affiliateLinks: [product.DetailPageURL],
     };
   } catch (error) {
     console.error('Error sanitizing product data:', error);
@@ -285,10 +285,10 @@ async function fetchAmazonProducts(): Promise<void> {
         }
 
         // Generate affiliate link with tag
-        const baseUrl = sanitizedProduct.affiliateLink.split('?')[0];
-        const queryParams = new URLSearchParams(sanitizedProduct.affiliateLink.split('?')[1] || '');
+        const baseUrl = sanitizedProduct.affiliateLinks[0].split('?')[0];
+        const queryParams = new URLSearchParams(sanitizedProduct.affiliateLinks[0].split('?')[1] || '');
         queryParams.set('tag', ASSOCIATE_TAG || '');
-        sanitizedProduct.affiliateLink = `${baseUrl}?${queryParams.toString()}`;
+        sanitizedProduct.affiliateLinks[0] = `${baseUrl}?${queryParams.toString()}`;
 
         // Save product to database
         await ProductModel.create({

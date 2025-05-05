@@ -1,6 +1,5 @@
 /* Form container styles */
 .formContainer {
-  background-color: #ffffff;
   padding: 1.5rem;
   border-radius: 0.5rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -144,6 +143,7 @@ html[data-theme="dark"] .darkLabel,
 .input,
 .textarea,
 .select {
+  box-sizing: border-box;
   margin-top: 0.25rem;
   display: block;
   width: 100%;
@@ -154,6 +154,10 @@ html[data-theme="dark"] .darkLabel,
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   color: #1a202c;
   transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.textarea {
+  resize: none;
 }
 
 html[data-theme="light"] .lightInput,
@@ -476,4 +480,69 @@ body[data-theme="light"] .option,
 [data-theme="light"] .option {
   color: #1a202c;
   background-color: #ffffff;
+}
+
+.affiliateLinkContainer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.affiliateLinkContainer:last-child {
+  margin-bottom: 0;
+}
+
+.affiliateLinkButtons {
+  display: flex;
+  gap: 5px;
+}
+
+.addLinkButton,
+.removeLinkButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.addLinkButton {
+  background-color: #38a169;
+  color: white;
+}
+
+.addLinkButton:hover {
+  background-color: #2f855a;
+}
+
+.removeLinkButton {
+  background-color: #e53e3e;
+  color: white;
+}
+
+.removeLinkButton:hover {
+  background-color: #c53030;
+}
+
+/* Dark mode styles */
+[data-theme="dark"] .addLinkButton {
+  background-color: #48bb78;
+}
+
+[data-theme="dark"] .addLinkButton:hover {
+  background-color: #38a169;
+}
+
+[data-theme="dark"] .removeLinkButton {
+  background-color: #f56565;
+}
+
+[data-theme="dark"] .removeLinkButton:hover {
+  background-color: #e53e3e;
 } 

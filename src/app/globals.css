@@ -6,6 +6,7 @@ body {
 }
 
 :root {
+  /* Light theme variables */
   --background: #ffffff;
   --foreground: #171717;
   --primary: #ff5722;
@@ -32,7 +33,8 @@ body {
   --gray-950: #030712;
 }
 
-.dark {
+[data-theme="dark"] {
+  /* Dark theme variables */
   --background: #121212;
   --foreground: #f5f5f5;
   --card-bg: #1f2937;
@@ -55,47 +57,49 @@ body {
 /* Ensure dark mode transitions are smooth */
 html {
   transition: background-color 0.3s ease;
-}
-
-html.dark {
-  background-color: #121212;
-}
-
-html:not(.dark) {
-  background-color: #ffffff;
+  background-color: var(--background);
 }
 
 /* Default text styles for light and dark mode */
 h1, h2, h3, h4, h5, h6 {
   color: #333333;
+  transition: color 0.3s ease;
 }
 
-.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+[data-theme="dark"] h1, 
+[data-theme="dark"] h2, 
+[data-theme="dark"] h3, 
+[data-theme="dark"] h4, 
+[data-theme="dark"] h5, 
+[data-theme="dark"] h6 {
   color: #f5f5f5;
 }
 
 /* Base text colors */
 .text-base {
   color: var(--gray-800);
+  transition: color 0.3s ease;
 }
 
-.dark .text-base {
+[data-theme="dark"] .text-base {
   color: white;
 }
 
 .text-secondary {
   color: var(--gray-600);
+  transition: color 0.3s ease;
 }
 
-.dark .text-secondary {
+[data-theme="dark"] .text-secondary {
   color: white;
 }
 
 .text-tertiary {
   color: var(--gray-500);
+  transition: color 0.3s ease;
 }
 
-.dark .text-tertiary {
+[data-theme="dark"] .text-tertiary {
   color: white;
 }
 
@@ -107,22 +111,23 @@ h1, h2, h3, h4, h5, h6 {
 
 .text-primary {
   color: var(--primary);
+  transition: color 0.3s ease;
 }
 
-.dark .text-primary {
+[data-theme="dark"] .text-primary {
   color: var(--primary-light);
 }
 
-/* Force dark mode styles with better contrast */
-.dark .dark\:bg-gray-900 {
+/* Theme-based background colors */
+[data-theme="dark"] .bg-gray-900 {
   background-color: #111827;
 }
 
-.dark .dark\:bg-gray-800 {
+[data-theme="dark"] .bg-gray-800 {
   background-color: #1f2937;
 }
 
-.dark .dark\:bg-gray-700 {
+[data-theme="dark"] .bg-gray-700 {
   background-color: #374151;
 }
 
@@ -145,7 +150,7 @@ h1, h2, h3, h4, h5, h6 {
   background-color: var(--primary-dark);
 }
 
-.dark .btn-primary:hover {
+[data-theme="dark"] .btn-primary:hover {
   background-color: var(--button-hover);
 }
 
@@ -153,9 +158,10 @@ h1, h2, h3, h4, h5, h6 {
   background-color: white;
   color: var(--gray-800);
   border: 1px solid var(--gray-300);
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out, border-color 0.15s ease-in-out;
 }
 
-.dark .btn-secondary {
+[data-theme="dark"] .btn-secondary {
   background-color: var(--gray-800);
   color: white;
   border-color: var(--gray-700);
@@ -165,7 +171,7 @@ h1, h2, h3, h4, h5, h6 {
   background-color: var(--gray-100);
 }
 
-.dark .btn-secondary:hover {
+[data-theme="dark"] .btn-secondary:hover {
   background-color: var(--gray-700);
 }
 
@@ -175,9 +181,10 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--gray-200);
   border-radius: 0.5rem;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.dark .card {
+[data-theme="dark"] .card {
   background-color: var(--gray-900);
   border-color: var(--gray-800);
 }
@@ -185,9 +192,10 @@ h1, h2, h3, h4, h5, h6 {
 .card-header {
   border-bottom: 1px solid var(--gray-200);
   padding: 1rem;
+  transition: border-color 0.3s ease;
 }
 
-.dark .card-header {
+[data-theme="dark"] .card-header {
   border-color: var(--gray-800);
 }
 
@@ -198,9 +206,10 @@ h1, h2, h3, h4, h5, h6 {
 .card-footer {
   border-top: 1px solid var(--gray-200);
   padding: 1rem;
+  transition: border-color 0.3s ease;
 }
 
-.dark .card-footer {
+[data-theme="dark"] .card-footer {
   border-color: var(--gray-800);
 }
 
@@ -210,6 +219,7 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--gray-300);
   border-radius: 0.375rem;
   color: var(--gray-800);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .input:focus {
@@ -218,7 +228,7 @@ h1, h2, h3, h4, h5, h6 {
   border-color: var(--gray-300);
 }
 
-.dark .input {
+[data-theme="dark"] .input {
   background-color: var(--gray-800);
   border-color: var(--gray-700);
   color: white;

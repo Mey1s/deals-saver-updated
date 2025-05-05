@@ -10,11 +10,18 @@ export const metadata: Metadata = {
   keywords: 'product categories, deals, discounts, shopping categories',
 };
 
+// Type definition for category data
+type CategoryData = {
+  name: string;
+  count: number;
+  icon: string;
+};
+
 // Server component to fetch category data with error handling
-async function getCategories() {
-  await connectDB();
-  
+async function getCategories(): Promise<CategoryData[]> {
   try {
+    await connectDB();
+    
     // Get all unique categories with their product counts
     const categoryStats = await ProductModel.aggregate([
       { $group: { _id: '$category', count: { $sum: 1 } } },
@@ -25,6 +32,7 @@ async function getCategories() {
     return categoryStats.map((item: any) => {
       const plainItem = JSON.parse(JSON.stringify(item));
       const categoryName = plainItem._id || 'Other';
+      
       // Find the matching category from our constants
       const categoryMatch = CATEGORIES.find(cat => 
         cat.name.toLowerCase() === categoryName.toLowerCase()

@@ -1,0 +1,10 @@
+{
+  "common": {
+    "notFoundPage": {
+      "title": "404",
+      "subtitle": "Página no encontrada",
+      "message": "La página que estás buscando no existe o ha sido movida.",
+      "backToHome": "Volver al inicio"
+    }
+  }
+} 

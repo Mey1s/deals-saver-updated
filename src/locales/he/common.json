@@ -116,11 +116,12 @@
     "originalPrice": "מחיר מקורי ($)",
     "category": "קטגוריה",
     "imageUrl": "כתובת תמונת המוצר",
-    "amazonAffiliateLink": "קישור שותפים של אמזון",
-    "affiliateLinkHelp": "הדבק כאן את קישור השותפים מ-SiteStripe של אמזון",
+    "amazonAffiliateLinks": "קישורי שותפים של אמזון",
+    "affiliateLinkHelp": "הדבק כאן את קישורי השותפים מ-SiteStripe של אמזון. אתה יכול להוסיף קישורים מרובים למוכרים שונים.",
     "adding": "מוסיף...",
     "addProduct": "הוסף מוצר",
     "productAddedSuccess": "המוצר נוסף בהצלחה!",
+    "validAffiliateLink": "אנא ספק לפחות קישור שותפים אחד תקף",
     "siteStripeInstructions": "איך להשיג קישורי שותפים של אמזון באמצעות SiteStripe",
     "siteStripeIntro": "מכיוון שאין לך את הכישורים הנדרשים ל-Product Advertising API, אתה יכול להשתמש ב-SiteStripe כדי ליצור קישורי שותפים:",
     "step1Title": "התחבר לחשבון השותפים של אמזון:",
@@ -134,7 +135,7 @@
     "step5Title": "העתק את הקישור:",
     "step5Description": "לחץ על \"Copy Link\" כדי להעתיק את קישור השותפים ללוח.",
     "step6Title": "הדבק כאן:",
-    "step6Description": "הדבק את הקישור בשדה \"קישור שותפים של אמזון\" למעלה.",
+    "step6Description": "הדבק את הקישור בשדה \"קישורי שותפים של אמזון\" למעלה.",
     "siteStripeNote": "ודא שאתה מחובר לחשבון Amazon Associates שלך בעת גלישה באמזון כדי לראות את סרגל ה-SiteStripe. אם אינך רואה אותו, עבור להגדרות חשבון השותפים שלך כדי להפעיל אותו.",
     "noteLabel": "הערה:"
   }

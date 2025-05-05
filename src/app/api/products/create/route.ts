@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
     const data = await request.json();
     
     // Validate required fields
-    const requiredFields = ['asin', 'title', 'description', 'price', 'category', 'images', 'affiliateLink'];
+    const requiredFields = ['asin', 'title', 'description', 'price', 'category', 'images', 'affiliateLinks'];
     for (const field of requiredFields) {
       if (!data[field]) {
         return NextResponse.json({ message: `Missing required field: ${field}` }, { status: 400 });

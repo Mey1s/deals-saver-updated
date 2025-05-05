@@ -11,6 +11,11 @@
   border-radius: 0.5rem;
   overflow: hidden;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s ease;
+}
+
+[data-theme="dark"] .heroSection {
+  background-color: #1a202c;
 }
 
 .heroContainer {
@@ -36,6 +41,11 @@
   font-size: 1.125rem;
   margin-bottom: 2rem;
   color: #4a5568;
+  transition: color 0.3s ease;
+}
+
+[data-theme="dark"] .heroDescription {
+  color: white;
 }
 
 /* Deprecated hero button styles - kept for backward compatibility */
@@ -60,6 +70,11 @@
   bottom: 0;
   width: 33.333333%;
   background: linear-gradient(to left, rgba(var(--color-primary-rgb), 0.2), transparent);
+  transition: background 0.3s ease;
+}
+
+[data-theme="dark"] .heroBackground {
+  background: linear-gradient(to left, rgba(var(--color-primary-rgb), 0.1), transparent);
 }
 
 .heroPattern {
@@ -84,14 +99,24 @@
   font-size: 1.5rem;
   font-weight: 700;
   color: #1a202c;
+  transition: color 0.3s ease;
+}
+
+[data-theme="dark"] .sectionTitle {
+  color: white;
 }
 
 .viewAllLink {
   color: var(--color-primary);
+  transition: color 0.3s ease;
 }
 
 .viewAllLink:hover {
   color: var(--color-primary-dark);
+}
+
+[data-theme="dark"] .viewAllLink:hover {
+  color: var(--color-primary-light);
 }
 
 /* Products grid */
@@ -123,6 +148,11 @@
   color: #718096;
   padding: 2.5rem 0;
   text-align: center;
+  transition: color 0.3s ease;
+}
+
+[data-theme="dark"] .noProductsMessage {
+  color: white;
 }
 
 /* CTA Section */
@@ -131,6 +161,11 @@
   border-radius: 0.5rem;
   padding: 2rem;
   text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+[data-theme="dark"] .ctaSection {
+  background-color: #2d3748;
 }
 
 .ctaTitle {
@@ -138,6 +173,11 @@
   font-weight: 700;
   margin-bottom: 1rem;
   color: #1a202c;
+  transition: color 0.3s ease;
+}
+
+[data-theme="dark"] .ctaTitle {
+  color: white;
 }
 
 .ctaDescription {
@@ -146,6 +186,11 @@
   margin-left: auto;
   margin-right: auto;
   color: #4a5568;
+  transition: color 0.3s ease;
+}
+
+[data-theme="dark"] .ctaDescription {
+  color: white;
 }
 
 /* Hero Section Link Style */
@@ -170,25 +215,19 @@
   transition: all 0.3s;
   text-decoration: underline;
   background: transparent;
-}
-
-.lightModeLink {
   color: #000000;
 }
 
-.darkModeLink {
+[data-theme="dark"] .ctaLink {
   color: #ffffff;
 }
 
 .ctaLink:hover {
   opacity: 0.8;
-}
-
-.lightModeLink:hover {
   color: #333333;
 }
 
-.darkModeLink:hover {
+[data-theme="dark"] .ctaLink:hover {
   color: #e0e0e0;
 }
 
@@ -201,14 +240,11 @@
   text-decoration: underline;
   background: transparent;
   box-shadow: none;
-}
-
-.lightModeButton {
   color: #000000;
   border: none;
 }
 
-.darkModeButton {
+[data-theme="dark"] .ctaButton {
   color: #ffffff;
   border: none;
 }
@@ -217,14 +253,11 @@
   transform: none;
   box-shadow: none;
   opacity: 0.8;
-}
-
-.lightModeButton:hover {
   color: #333333;
   background-color: transparent;
 }
 
-.darkModeButton:hover {
+[data-theme="dark"] .ctaButton:hover {
   color: #e0e0e0;
   background-color: transparent;
 }
@@ -237,33 +270,4 @@
 .darkButton:hover {
   background-color: var(--color-primary);
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
-}
-
-/* Dark mode styles */
-:global(.dark) .heroSection {
-  background-color: #1a202c;
-}
-
-:global(.dark) .heroTitle {
-  color: var(--color-primary);
-}
-
-:global(.dark) .heroDescription,
-:global(.dark) .sectionTitle,
-:global(.dark) .noProductsMessage,
-:global(.dark) .ctaTitle,
-:global(.dark) .ctaDescription {
-  color: white;
-}
-
-:global(.dark) .heroBackground {
-  background: linear-gradient(to left, rgba(var(--color-primary-rgb), 0.1), transparent);
-}
-
-:global(.dark) .viewAllLink:hover {
-  color: var(--color-primary-light);
-}
-
-:global(.dark) .ctaSection {
-  background-color: #2d3748;
 } 

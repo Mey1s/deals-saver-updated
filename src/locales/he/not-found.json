@@ -1,0 +1,10 @@
+{
+  "common": {
+    "notFoundPage": {
+      "title": "404",
+      "subtitle": "דף לא נמצא",
+      "message": "הדף שאתה מחפש אינו קיים או הועבר.",
+      "backToHome": "חזרה לדף הבית"
+    }
+  }
+} 

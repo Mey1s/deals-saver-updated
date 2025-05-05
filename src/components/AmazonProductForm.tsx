@@ -6,7 +6,7 @@ import { nanoid } from 'nanoid';
 import { useTheme } from '@/components/ThemeProvider';
 import styles from './AmazonProductForm.module.css';
 import { CATEGORIES, CATEGORY_NAMES } from '@/constants/categories';
-import { formatAffiliateLink } from '@/lib/utils';
+import { formatAffiliateLinks } from '@/lib/utils';
 
 interface ProductFormData {
   title: string;
@@ -15,7 +15,7 @@ interface ProductFormData {
   originalPrice: number;
   category: string;
   imageUrl: string;
-  affiliateLink: string;
+  affiliateLinks: string[];
 }
 
 export default function AmazonProductForm() {
@@ -31,7 +31,7 @@ export default function AmazonProductForm() {
     originalPrice: 0,
     category: CATEGORIES[0].name,
     imageUrl: '',
-    affiliateLink: '',
+    affiliateLinks: [''],
   });
 
   // Set mounted state after component mounts to prevent hydration mismatch
@@ -44,6 +44,37 @@ export default function AmazonProductForm() {
     setFormData(prev => ({
       ...prev,
       [name]: name === 'price' || name === 'originalPrice' ? parseFloat(value) || 0 : value
+    }));
+  };
+
+  // Handle changes to affiliate links
+  const handleAffiliateLinkChange = (index: number, value: string) => {
+    const updatedLinks = [...formData.affiliateLinks];
+    updatedLinks[index] = value;
+    setFormData(prev => ({
+      ...prev,
+      affiliateLinks: updatedLinks
+    }));
+  };
+
+  // Add new affiliate link field
+  const addAffiliateLink = () => {
+    setFormData(prev => ({
+      ...prev,
+      affiliateLinks: [...prev.affiliateLinks, '']
+    }));
+  };
+
+  // Remove affiliate link field
+  const removeAffiliateLink = (index: number) => {
+    if (formData.affiliateLinks.length <= 1) {
+      return; // Keep at least one field
+    }
+    const updatedLinks = [...formData.affiliateLinks];
+    updatedLinks.splice(index, 1);
+    setFormData(prev => ({
+      ...prev,
+      affiliateLinks: updatedLinks
     }));
   };
 
@@ -64,11 +95,16 @@ export default function AmazonProductForm() {
     setMessage({ type: '', text: '' });
 
     try {
-      // Format the affiliate link to ensure it's valid
-      const formattedLink = formatAffiliateLink(formData.affiliateLink);
+      // Format all affiliate links to ensure they're valid
+      const formattedLinks = formatAffiliateLinks(formData.affiliateLinks.filter(link => link.trim() !== ''));
       
-      // Extract ASIN and calculate discount
-      const asin = extractAsin(formattedLink);
+      // Make sure we have at least one valid link
+      if (formattedLinks.length === 0) {
+        throw new Error(t('form.validAffiliateLink') || 'Please provide at least one valid affiliate link');
+      }
+      
+      // Extract ASIN from the first link and calculate discount
+      const asin = extractAsin(formattedLinks[0]);
       const discount = calculateDiscount(formData.price, formData.originalPrice);
       
       const productData = {
@@ -80,7 +116,7 @@ export default function AmazonProductForm() {
         discount,
         category: formData.category,
         images: [formData.imageUrl],
-        affiliateLink: formattedLink
+        affiliateLinks: formattedLinks
       };
 
       const response = await fetch('/api/products/create', {
@@ -101,7 +137,7 @@ export default function AmazonProductForm() {
           originalPrice: 0,
           category: CATEGORIES[0].name,
           imageUrl: '',
-          affiliateLink: '',
+          affiliateLinks: [''],
         });
       } else {
         const error = await response.json();
@@ -319,18 +355,43 @@ export default function AmazonProductForm() {
               className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
               style={labelStyle}
             >
-              {t('form.amazonAffiliateLink')}
+              {t('form.amazonAffiliateLinks')}
             </label>
-            <input
-              type="url"
-              name="affiliateLink"
-              value={formData.affiliateLink}
-              onChange={handleChange}
-              required
-              placeholder={t('common.placeholderAffiliateLink')}
-              className={`${styles.input} ${isDark ? styles.darkInput : styles.lightInput}`}
-              style={inputStyle}
-            />
+            
+            {formData.affiliateLinks.map((link, index) => (
+              <div key={index} className={styles.affiliateLinkContainer}>
+                <input
+                  type="url"
+                  value={link}
+                  onChange={(e) => handleAffiliateLinkChange(index, e.target.value)}
+                  required={index === 0} // Only the first one is required
+                  placeholder={t('common.placeholderAffiliateLink')}
+                  className={`${styles.input} ${isDark ? styles.darkInput : styles.lightInput}`}
+                  style={inputStyle}
+                />
+                <div className={styles.affiliateLinkButtons}>
+                  {index === formData.affiliateLinks.length - 1 && (
+                    <button 
+                      type="button" 
+                      onClick={addAffiliateLink}
+                      className={styles.addLinkButton}
+                    >
+                      +
+                    </button>
+                  )}
+                  {formData.affiliateLinks.length > 1 && (
+                    <button 
+                      type="button" 
+                      onClick={() => removeAffiliateLink(index)}
+                      className={styles.removeLinkButton}
+                    >
+                      -
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+            
             <p 
               className={`${styles.helpText} ${isDark ? styles.darkHelpText : styles.lightHelpText}`}
               style={helpTextStyle}

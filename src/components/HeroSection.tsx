@@ -4,6 +4,7 @@ import Link from 'next/link';
 import styles from '@/app/page.module.css';
 import ThemeAwareImage from './ThemeAwareImage';
 import { useTheme } from './ThemeProvider';
+import { useEffect } from 'react';
 
 type HeroSectionProps = {
   title: string;
@@ -14,8 +15,13 @@ type HeroSectionProps = {
 export default function HeroSection({ title, description, buttonText }: HeroSectionProps) {
   const { theme } = useTheme();
 
+  // Ensure theme attribute is set
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
   return (
-    <section className={styles.heroSection}>
+    <section className={styles.heroSection} data-theme={theme}>
       <div className={styles.heroContainer}>
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>
@@ -26,7 +32,7 @@ export default function HeroSection({ title, description, buttonText }: HeroSect
           </p>
           <Link
             href="/products"
-            className={`${styles.heroSectionLink} ${theme === 'dark' ? styles.darkModeLink : styles.lightModeLink}`}
+            className={styles.heroSectionLink}
           >
             {buttonText}
           </Link>

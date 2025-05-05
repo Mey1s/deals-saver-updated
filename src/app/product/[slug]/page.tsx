@@ -4,9 +4,9 @@ import { cache } from "react";
 import connectDB from "@/lib/db/connect";
 import ProductModel, { IProduct } from "@/lib/db/models/product";
 import { serializeDocument, serializeDocuments } from "@/lib/utils/mongodb";
-import { formatAffiliateLink } from "@/lib/utils";
+import { formatAffiliateLinks } from "@/lib/utils";
 import { enCommon } from "@/lib/translations/en";
-import ProductClientWrapper from "../../../components/ProductClientWrapper";
+import ProductClientWrapper from "@/components/ProductClientWrapper";
 import dynamic from "next/dynamic";
 
 // Dynamically import the client component
@@ -22,9 +22,7 @@ interface ProductPageProps {
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
-  // Await params before accessing it
-  const resolvedParams = await Promise.resolve(params);
-  const product = await getCachedProduct(resolvedParams.slug);
+  const product = await getCachedProduct(params.slug);
 
   if (!product) {
     return {
@@ -44,45 +42,53 @@ export async function generateMetadata({
 // Cache the product data fetching
 const getCachedProduct = cache(
   async (slug: string): Promise<IProduct | null> => {
-    await connectDB();
+    try {
+      await connectDB();
 
-    // Extract ASIN from the slug
-    const asin = slug.split("-").pop() || "";
+      // Extract ASIN from the slug
+      const asin = slug.split("-").pop() || "";
 
-    // Fetch the product data
-    const product = await ProductModel.findOne({ asin })
-      .select(
-        "title price originalPrice discount images asin category description affiliateLink createdAt"
-      ) // Select only needed fields
-      .lean();
+      // Fetch the product data
+      const product = await ProductModel.findOne({ asin })
+        .select(
+          "title price originalPrice discount images asin category description affiliateLinks createdAt"
+        )
+        .lean();
 
-    return product ? serializeDocument<IProduct>(product) : null;
+      return product ? serializeDocument<IProduct>(product) : null;
+    } catch (error) {
+      console.error("Error fetching product:", error);
+      return null;
+    }
   }
 );
 
 // Cache related products fetching
 const getCachedRelatedProducts = cache(
-  async (category: string, currentAsin: string) => {
-    await connectDB();
+  async (category: string, currentAsin: string): Promise<IProduct[]> => {
+    try {
+      await connectDB();
 
-    const products = await ProductModel.find({
-      category,
-      asin: { $ne: currentAsin },
-    })
-      .select(
-        "title price originalPrice discount images asin shortCode category"
-      ) // Select only needed fields
-      .limit(4)
-      .lean();
+      const products = await ProductModel.find({
+        category,
+        asin: { $ne: currentAsin },
+      })
+        .select(
+          "title price originalPrice discount images asin shortCode category affiliateLinks"
+        )
+        .limit(4)
+        .lean();
 
-    return serializeDocuments<IProduct>(products);
+      return serializeDocuments<IProduct>(products);
+    } catch (error) {
+      console.error("Error fetching related products:", error);
+      return [];
+    }
   }
 );
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  // Await params before accessing it
-  const resolvedParams = await Promise.resolve(params);
-  const product = await getCachedProduct(resolvedParams.slug);
+  const product = await getCachedProduct(params.slug);
 
   if (!product) {
     notFound();
@@ -93,15 +99,26 @@ export default async function ProductPage({ params }: ProductPageProps) {
     product.asin
   );
 
-  // Format the affiliate links
-  const formattedAffiliateLink = formatAffiliateLink(product.affiliateLink);
+  // Format all affiliate links
+  const formattedAffiliateLinks = formatAffiliateLinks(
+    Array.isArray(product.affiliateLinks) ? 
+      product.affiliateLinks : 
+      // Backward compatibility
+      [(product as any).affiliateLink].filter(Boolean)
+  );
+
+  // Get the first link for the main button
+  const primaryAffiliateLink = formattedAffiliateLinks.length > 0 ? 
+    formattedAffiliateLinks[0] : 
+    '';
 
   return (
     <ProductClientWrapper>
       <ClientProductContent 
         product={product} 
         relatedProducts={relatedProducts} 
-        formattedAffiliateLink={formattedAffiliateLink} 
+        formattedAffiliateLinks={formattedAffiliateLinks}
+        primaryAffiliateLink={primaryAffiliateLink}
       />
     </ProductClientWrapper>
   );

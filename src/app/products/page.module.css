@@ -19,10 +19,20 @@
   border-radius: 0.5rem;
   padding: 2.5rem;
   text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+[data-theme="dark"] .emptyResults {
+  background-color: #1f2937;
 }
 
 .emptyResultsText {
   color: #6b7280;
+  transition: color 0.3s ease;
+}
+
+[data-theme="dark"] .emptyResultsText {
+  color: #d1d5db;
 }
 
 @media (min-width: 640px) {
@@ -40,16 +50,5 @@
 @media (min-width: 1024px) {
   .productsGrid {
     grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* Dark mode styles */
-@media (prefers-color-scheme: dark) {
-  .emptyResults {
-    background-color: #1f2937;
-  }
-  
-  .emptyResultsText {
-    color: #d1d5db;
   }
 } 
