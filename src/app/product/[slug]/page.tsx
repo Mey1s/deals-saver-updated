@@ -51,7 +51,7 @@ const getCachedProduct = cache(
       // Fetch the product data
       const product = await ProductModel.findOne({ asin })
         .select(
-          "title price originalPrice discount images asin category description affiliateLinks createdAt"
+          "title price originalPrice discount images videos asin category description affiliateLinks createdAt"
         )
         .lean();
 
@@ -74,7 +74,7 @@ const getCachedRelatedProducts = cache(
         asin: { $ne: currentAsin },
       })
         .select(
-          "title price originalPrice discount images asin shortCode category affiliateLinks"
+          "title price originalPrice discount images videos asin shortCode category affiliateLinks"
         )
         .limit(4)
         .lean();

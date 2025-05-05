@@ -17,6 +17,7 @@ interface ProductSuggestion {
   description?: string;
   asin: string;
   image?: string | null;
+  video?: string | null;
   price: number;
   discount?: number;
 }
@@ -348,6 +349,18 @@ function Header() {
                         <div className={styles.suggestionContent}>
                           <div className={`${styles.suggestionTitle} ${theme === 'dark' ? styles.dark : ''}`}>
                             {suggestion.name}
+                            {suggestion.video && (
+                              <span className={styles.videoIndicator} title={t('common.videoUrls')}>
+                                <svg 
+                                  xmlns="http://www.w3.org/2000/svg" 
+                                  viewBox="0 0 24 24" 
+                                  fill="currentColor" 
+                                  className={styles.videoIcon}
+                                >
+                                  <path d="M8 6.82v10.36c0 .79.87 1.27 1.54.84l8.14-5.18c.62-.39.62-1.29 0-1.69L9.54 5.98C8.87 5.55 8 6.03 8 6.82z"/>
+                                </svg>
+                              </span>
+                            )}
                           </div>
                           {suggestion.description && (
                             <div className={`${styles.suggestionDesc} ${theme === 'dark' ? styles.dark : ''}`}>

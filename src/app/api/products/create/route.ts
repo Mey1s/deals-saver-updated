@@ -16,6 +16,11 @@ export async function POST(request: NextRequest) {
       }
     }
     
+    // Set videos to empty array if not provided
+    if (!data.videos) {
+      data.videos = [];
+    }
+    
     // Check if product with this ASIN already exists
     const existingProduct = await ProductModel.findOne({ asin: data.asin });
     if (existingProduct) {

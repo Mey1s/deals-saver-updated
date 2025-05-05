@@ -83,7 +83,7 @@ const getCachedProducts = cache(
       const [total, products] = await Promise.all([
         ProductModel.countDocuments(query),
         ProductModel.find(query)
-          .select('title price originalPrice discount images asin category')
+          .select('title price originalPrice discount images videos asin category')
           .sort(sort)
           .skip(skip)
           .limit(limit)

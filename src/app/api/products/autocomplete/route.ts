@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
         { asin: new RegExp(`${escapedSearchTerm}`, 'i') }
       ]
     })
-    .select('title description asin images price discount')
+    .select('title description asin images videos price discount')
     .limit(5)
     .lean();
     
@@ -55,6 +55,7 @@ export async function GET(request: NextRequest) {
       description: item.description,
       asin: item.asin,
       image: item.images && item.images.length > 0 ? item.images[0] : null, // Use first image
+      video: item.videos && item.videos.length > 0 ? item.videos[0] : null, // Use first video
       price: item.price,
       discount: item.discount
     }));

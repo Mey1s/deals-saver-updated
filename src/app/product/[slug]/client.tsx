@@ -99,6 +99,26 @@ export default function ClientProductContent({
             <p className={styles.descriptionContent}>{product.description}</p>
           </div>
 
+          {/* Videos section - display if available */}
+          {product.videos && product.videos.length > 0 && (
+            <div className={styles.videosContainer}>
+              <h2 className={styles.videosTitle}>Product Videos</h2>
+              <div className={styles.videosList}>
+                {product.videos.map((videoUrl: string, index: number) => (
+                  <div key={index} className={styles.videoWrapper}>
+                    <iframe
+                      src={videoUrl}
+                      title={`${product.title} - video ${index + 1}`}
+                      className={styles.videoFrame}
+                      allowFullScreen
+                      loading="lazy"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className={styles.buttonContainer}>
             {/* Primary buy button */}
             <BuyButton

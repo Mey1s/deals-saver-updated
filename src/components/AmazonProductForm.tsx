@@ -15,6 +15,7 @@ interface ProductFormData {
   originalPrice: number;
   category: string;
   imageUrl: string;
+  videoUrls: string[];
   affiliateLinks: string[];
 }
 
@@ -31,6 +32,7 @@ export default function AmazonProductForm() {
     originalPrice: 0,
     category: CATEGORIES[0].name,
     imageUrl: '',
+    videoUrls: [''],
     affiliateLinks: [''],
   });
 
@@ -78,6 +80,34 @@ export default function AmazonProductForm() {
     }));
   };
 
+  // Handle changes to video URLs
+  const handleVideoUrlChange = (index: number, value: string) => {
+    const updatedVideos = [...formData.videoUrls];
+    updatedVideos[index] = value;
+    setFormData(prev => ({
+      ...prev,
+      videoUrls: updatedVideos
+    }));
+  };
+
+  // Add new video URL field
+  const addVideoUrl = () => {
+    setFormData(prev => ({
+      ...prev,
+      videoUrls: [...prev.videoUrls, '']
+    }));
+  };
+
+  // Remove video URL field
+  const removeVideoUrl = (index: number) => {
+    const updatedVideos = [...formData.videoUrls];
+    updatedVideos.splice(index, 1);
+    setFormData(prev => ({
+      ...prev,
+      videoUrls: updatedVideos.length ? updatedVideos : ['']
+    }));
+  };
+
   const extractAsin = (url: string): string => {
     // Try to extract ASIN from Amazon URL
     const asinMatch = url.match(/\/([A-Z0-9]{10})(?:\/|\?|$)/);
@@ -103,6 +133,9 @@ export default function AmazonProductForm() {
         throw new Error(t('form.validAffiliateLink') || 'Please provide at least one valid affiliate link');
       }
       
+      // Filter out empty video URLs
+      const videos = formData.videoUrls.filter(url => url.trim() !== '');
+      
       // Extract ASIN from the first link and calculate discount
       const asin = extractAsin(formattedLinks[0]);
       const discount = calculateDiscount(formData.price, formData.originalPrice);
@@ -116,6 +149,7 @@ export default function AmazonProductForm() {
         discount,
         category: formData.category,
         images: [formData.imageUrl],
+        videos,
         affiliateLinks: formattedLinks
       };
 
@@ -137,6 +171,7 @@ export default function AmazonProductForm() {
           originalPrice: 0,
           category: CATEGORIES[0].name,
           imageUrl: '',
+          videoUrls: [''],
           affiliateLinks: [''],
         });
       } else {
@@ -348,6 +383,55 @@ export default function AmazonProductForm() {
               className={`${styles.input} ${isDark ? styles.darkInput : styles.lightInput}`}
               style={inputStyle}
             />
+          </div>
+          
+          <div>
+            <label 
+              className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
+              style={labelStyle}
+            >
+              {t('form.videoUrls')}
+            </label>
+            
+            {formData.videoUrls.map((url, index) => (
+              <div key={index} className={styles.affiliateLinkContainer}>
+                <input
+                  type="url"
+                  value={url}
+                  onChange={(e) => handleVideoUrlChange(index, e.target.value)}
+                  placeholder={t('common.placeholderVideoUrl') || "https://example.com/video.mp4"}
+                  className={`${styles.input} ${isDark ? styles.darkInput : styles.lightInput}`}
+                  style={inputStyle}
+                />
+                <div className={styles.affiliateLinkButtons}>
+                  {index === formData.videoUrls.length - 1 && (
+                    <button 
+                      type="button" 
+                      onClick={addVideoUrl}
+                      className={styles.addLinkButton}
+                    >
+                      +
+                    </button>
+                  )}
+                  {formData.videoUrls.length > 1 && (
+                    <button 
+                      type="button" 
+                      onClick={() => removeVideoUrl(index)}
+                      className={styles.removeLinkButton}
+                    >
+                      -
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+            
+            <p 
+              className={`${styles.helpText} ${isDark ? styles.darkHelpText : styles.lightHelpText}`}
+              style={helpTextStyle}
+            >
+              {t('form.videoUrlHelp') || "Optional: Add video URLs for product demonstrations"}
+            </p>
           </div>
           
           <div>

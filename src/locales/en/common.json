@@ -112,7 +112,15 @@
       "orderItems": "Order Items",
       "cardEnding": "Card ending in",
       "expires": "Expires"
-    }
+    },
+    "addImageUrl": "Add Image URL",
+    "imageUrl": "Image URL",
+    "placeholderImageUrl": "Enter image URL (https://...)",
+    "videoUrls": "Video URLs",
+    "placeholderVideoUrl": "Enter video URL (https://...)",
+    "videoUrlHelp": "Optional: Add video URLs for product demonstrations",
+    "addVideoUrl": "Add Video URL",
+    "amazonAffiliateLinks": "Amazon Affiliate Links"
   },
   "form": {
     "addAmazonProduct": "Add Amazon Product",
@@ -122,6 +130,8 @@
     "originalPrice": "Original Price ($)",
     "category": "Category",
     "imageUrl": "Product Image URL",
+    "videoUrls": "Product Video URLs",
+    "videoUrlHelp": "Optional: Add video URLs for product demonstrations",
     "amazonAffiliateLinks": "Amazon Affiliate Links",
     "affiliateLinkHelp": "Paste your Amazon SiteStripe affiliate links here. You can add multiple links for different sellers.",
     "adding": "Adding...",

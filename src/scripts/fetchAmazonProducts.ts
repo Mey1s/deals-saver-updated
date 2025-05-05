@@ -124,6 +124,7 @@ function sanitizeProductData(product: AmazonProduct): {
   discount: number;
   category: string;
   images: string[];
+  videos: string[];
   affiliateLinks: string[];
 } | null {
   try {
@@ -174,6 +175,9 @@ function sanitizeProductData(product: AmazonProduct): {
       return null;
     }
     
+    // Videos array - empty by default as Amazon API doesn't directly provide video URLs
+    const videos: string[] = [];
+    
     const discount = calculateDiscountPercentage(currentPrice, originalPrice);
     
     // Safety check for valid data
@@ -191,6 +195,7 @@ function sanitizeProductData(product: AmazonProduct): {
       discount,
       category,
       images,
+      videos,
       affiliateLinks: [product.DetailPageURL],
     };
   } catch (error) {
