@@ -24,11 +24,14 @@
 .container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 0.75rem 1rem;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .rtl {
@@ -42,6 +45,7 @@
 .logoContainer {
   display: flex;
   align-items: center;
+  z-index: 60;
 }
 
 .logo {
@@ -374,50 +378,268 @@
   height: 1.5rem;
 }
 
+/* Mobile menu styles */
+.menuIconContainer {
+  display: none;
+  z-index: 60;
+}
+
+.menuButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menuIcon {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: #4b5563; /* text-gray-600 */
+}
+
+.menuIcon.dark {
+  color: #d1d5db; /* dark:text-gray-300 */
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 80%;
+  max-width: 300px;
+  background-color: white;
+  z-index: 50;
+  padding: 5rem 1.5rem 1.5rem;
+  transform: translateX(100%);
+  transition: transform 0.3s ease, visibility 0.3s ease;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+}
+
+.rtl .mobileMenu {
+  right: auto;
+  left: 0;
+  transform: translateX(-100%);
+}
+
+.mobileMenu.dark {
+  background-color: #1f2937;
+}
+
+.mobileMenu.open {
+  transform: translateX(0);
+  visibility: visible;
+  z-index: 50;
+}
+
+.mobileNavigation {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2rem;
+}
+
+.mobileNavLink {
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.rtl .mobileNavLink {
+  text-align: right;
+}
+
+.mobileNavLink.dark {
+  border-bottom-color: #374151;
+}
+
+.mobileNavLinkActive {
+  color: #ff8800;
+  font-weight: 600;
+}
+
+.mobileNavLinkActive.dark {
+  color: #ffa340;
+}
+
+.mobileNavLinkNormal {
+  color: #111827;
+}
+
+.mobileNavLinkNormal.dark {
+  color: #f3f4f6;
+}
+
+.mobileSearchForm {
+  margin-bottom: 2rem;
+}
+
+.mobileIconsContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.mobileIconsContainer.dark {
+  border-top-color: #374151;
+}
+
+.mobileThemeSwitcherContainer,
+.mobileLanguageSwitcherContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.mobileThemeSwitcherContainer.dark,
+.mobileLanguageSwitcherContainer.dark {
+  border-bottom-color: #374151;
+}
+
+.mobileSettingLabel {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #111827;
+}
+
+.mobileSettingLabel.dark {
+  color: #f3f4f6;
+}
+
 /* Media Queries for Responsive Design */
 @media (min-width: 640px) {
   .container {
-    flex-direction: row;
-  }
-  
-  .logoContainer {
-    margin-bottom: 0;
-  }
-  
-  .navContainer {
-    flex-direction: row;
-    width: auto;
+    padding: 0.75rem 1.5rem;
   }
 }
 
-/* Mobile layout adjustments */
-@media (max-width: 639px) {
+@media (min-width: 768px) {
   .container {
-    flex-direction: column;
+    padding: 0.875rem 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Desktop styles */
+  .desktopNav, 
+  .desktopSearch, 
+  .desktopIcons {
+    display: flex;
   }
   
-  .logoContainer {
-    margin-bottom: 1rem;
+  .menuIconContainer {
+    display: none;
+  }
+  
+  /* Hide mobile menu on desktop */
+  .mobileMenu {
+    display: none;
+    visibility: hidden;
+    transform: translateX(100%);
+    z-index: -1;
+  }
+  
+  .overlay {
+    display: none;
+    visibility: hidden;
+    z-index: -1;
+  }
+  
+  .container {
+    padding: 1rem 2rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* Tablet and mobile styles */
+  .header {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .desktopNav, 
+  .desktopSearch, 
+  .desktopIcons {
+    display: none;
+  }
+  
+  .menuIconContainer {
+    display: block;
+    margin-left: 1.5rem;
+    padding: 0.5rem;
+  }
+  
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
   }
   
   .navContainer {
-    flex-direction: column;
-    width: 100%;
     margin-left: 0;
+    display: none;
   }
   
-  .navigation {
-    margin-bottom: 1rem;
-    justify-content: center;
+  .logoContainer {
+    flex: 1;
+    padding: 0 1rem;
   }
   
-  .searchForm {
-    margin: 1rem 0;
-    max-width: 100%;
+  .menuButton {
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Mobile styles */
+  .container {
+    padding: 0.5rem 1rem;
+  }
+
+  .logo {
+    width: 140px; /* Smaller logo on mobile */
   }
   
-  .iconContainer {
-    margin-top: 1rem;
-    justify-content: center;
+  .logoContainer {
+    justify-content: flex-start;
+  }
+  
+  .mobileMenu {
+    width: 85%;
   }
 } 

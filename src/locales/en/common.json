@@ -68,6 +68,8 @@
     "viewCategory": "View Category",
     "noCategoriesFound": "No categories found at the moment.",
     "checkBackSoon": "Our team is working on adding exciting new deals. Check back soon!",
+    "theme": "Theme",
+    "language": "Language",
     "notFoundPage": {
       "title": "404",
       "subtitle": "Page Not Found",

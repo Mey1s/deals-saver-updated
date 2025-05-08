@@ -24,7 +24,7 @@ interface ProductSuggestion {
 
 // Memoize child components to prevent unnecessary re-renders
 const MemoizedThemeSwitcher = memo(ThemeSwitcher);
-const MemoizedLanguageSwitcher = memo(LanguageSwitcher);
+// const MemoizedLanguageSwitcher = memo(LanguageSwitcher);
 
 function SearchIcon({ className = styles.svgIcon }) {
   return (
@@ -45,6 +45,46 @@ function SearchIcon({ className = styles.svgIcon }) {
   );
 }
 
+function MenuIcon({ className = styles.svgIcon, onClick }: { className?: string, onClick?: () => void }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      onClick={onClick}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M4 6h16M4 12h16M4 18h16"
+      />
+    </svg>
+  );
+}
+
+function CloseIcon({ className = styles.svgIcon, onClick }: { className?: string, onClick?: () => void }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      onClick={onClick}
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M6 18L18 6M6 6l12 12"
+      />
+    </svg>
+  );
+}
+
 // Main Header component with optimization
 function Header() {
   const { t, i18n } = useTranslation('common');
@@ -59,7 +99,9 @@ function Header() {
   const [suggestions, setSuggestions] = useState<ProductSuggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const searchContainerRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   // Only run client-side code after mount
   useEffect(() => {
@@ -107,16 +149,38 @@ function Header() {
       ) {
         setShowSuggestions(false);
       }
+
+      // Close mobile menu when clicking outside
+      if (
+        mobileMenuRef.current &&
+        !mobileMenuRef.current.contains(event.target as Node) &&
+        !(event.target as Element).closest(`.${styles.menuIconContainer}`)
+      ) {
+        setMobileMenuOpen(false);
+      }
     };
     
     window.addEventListener('languageChange', handleCustomLanguageChange);
     window.addEventListener('scroll', handleScroll);
     document.addEventListener('mousedown', handleClickOutside);
     
+    // Close mobile menu on resize to desktop size
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileMenuOpen(false);
+      }
+    };
+    
+    window.addEventListener('resize', handleResize);
+    
+    // Run resize handler once on mount to ensure proper state
+    handleResize();
+    
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('languageChange', handleCustomLanguageChange);
       document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('resize', handleResize);
       i18n.off('languageChanged', handleLanguageChanged);
     };
   }, [searchParams, i18n]);
@@ -171,12 +235,26 @@ function Header() {
     } else {
       router.push('/products');
     }
+    // Close mobile menu if open
+    setMobileMenuOpen(false);
   };
 
   // Handle suggestion click
   const handleSuggestionClick = (suggestion: ProductSuggestion) => {
     setShowSuggestions(false);
     router.push(`/products/${suggestion.asin}`);
+    // Close mobile menu if open
+    setMobileMenuOpen(false);
+  };
+
+  // Handle mobile nav link click
+  const handleNavLinkClick = () => {
+    setMobileMenuOpen(false);
+  };
+
+  // Toggle mobile menu
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen(!mobileMenuOpen);
   };
 
   // Debounce search input for autocomplete suggestions
@@ -234,6 +312,19 @@ function Header() {
     return document.documentElement.dir === 'rtl';
   }, [mounted, currentLang]);
   
+  useEffect(() => {
+    // Prevent body scroll when mobile menu is open
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+  
   if (!mounted) {
     return null; // Prevent layout shift during hydration
   }
@@ -253,6 +344,11 @@ function Header() {
 
   // Suggestions container class
   const suggestionsContainerClass = `${styles.suggestionsContainer} ${theme === 'dark' ? styles.dark : ''}`;
+  
+  // Mobile menu classes
+  const mobileMenuClass = `${styles.mobileMenu} ${theme === 'dark' ? styles.dark : ''} ${mobileMenuOpen ? styles.open : ''}`;
+  const menuIconClass = `${styles.menuIcon} ${theme === 'dark' ? styles.dark : ''}`;
+  const overlayClass = `${styles.overlay} ${mobileMenuOpen ? styles.visible : ''}`;
 
   return (
     <header className={headerClasses}>
@@ -271,8 +367,24 @@ function Header() {
           </Link>
         </div>
 
+        {/* Hamburger menu icon for mobile/tablet */}
+        <div className={styles.menuIconContainer}>
+          <button 
+            className={styles.menuButton}
+            aria-label={mobileMenuOpen ? t('common.close') : t('common.menu')}
+            onClick={toggleMobileMenu}
+          >
+            {mobileMenuOpen ? (
+              <CloseIcon className={menuIconClass} />
+            ) : (
+              <MenuIcon className={menuIconClass} />
+            )}
+          </button>
+        </div>
+
+        {/* Desktop navigation */}
         <div className={styles.navContainer}>
-          <nav className={styles.navigation}>
+          <nav className={`${styles.navigation} ${styles.desktopNav}`}>
             {navLinks.map((link, index) => (
               <React.Fragment key={link.href}>
                 {index > 0 && <span className={isRtl ? styles.spacerRtl : styles.spacer} />}
@@ -290,7 +402,7 @@ function Header() {
             ))}
           </nav>
 
-          <form onSubmit={handleSearchSubmit} className={styles.searchForm}>
+          <form onSubmit={handleSearchSubmit} className={`${styles.searchForm} ${styles.desktopSearch}`}>
             <div className={styles.searchContainer} ref={searchContainerRef}>
               <input
                 type="text"
@@ -383,10 +495,69 @@ function Header() {
             </div>
           </form>
 
-          <div className={styles.iconContainer}>
+          <div className={`${styles.iconContainer} ${styles.desktopIcons}`}>
             <MemoizedThemeSwitcher />
-            <span className={iconSpacerClass} />
+            {/* <span className={iconSpacerClass} />
+            <MemoizedLanguageSwitcher /> */}
+          </div>
+        </div>
+        
+        {/* Mobile menu overlay */}
+        <div className={overlayClass} onClick={() => setMobileMenuOpen(false)}></div>
+
+        {/* Mobile menu */}
+        <div className={mobileMenuClass} ref={mobileMenuRef}>
+          <nav className={styles.mobileNavigation}>
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`${styles.mobileNavLink} ${
+                  pathname === link.href 
+                    ? `${styles.mobileNavLinkActive} ${theme === 'dark' ? styles.dark : ''}` 
+                    : `${styles.mobileNavLinkNormal} ${theme === 'dark' ? styles.dark : ''}`
+                }`}
+                onClick={handleNavLinkClick}
+              >
+                {t(link.label)}
+              </Link>
+            ))}
+          </nav>
+          
+          <form onSubmit={handleSearchSubmit} className={styles.mobileSearchForm}>
+            <div className={styles.searchContainer}>
+              <input
+                type="text"
+                placeholder={t('common.search')}
+                value={searchQuery}
+                onChange={handleSearchChange}
+                className={searchInputClass}
+              />
+              <button
+                type="submit"
+                className={searchButtonClass}
+                aria-label={t('common.search')}
+              >
+                <SearchIcon className={`${styles.searchIcon} ${theme === 'dark' ? styles.dark : ''}`} />
+              </button>
+            </div>
+          </form>
+          
+          <div className={`${styles.mobileThemeSwitcherContainer} ${theme === 'dark' ? styles.dark : ''}`}>
+            <span className={`${styles.mobileSettingLabel} ${theme === 'dark' ? styles.dark : ''}`}>{t('common.theme')}</span>
+            <MemoizedThemeSwitcher />
+          </div>
+          
+          {/* <div className={`${styles.mobileLanguageSwitcherContainer} ${theme === 'dark' ? styles.dark : ''}`}>
+            <span className={`${styles.mobileSettingLabel} ${theme === 'dark' ? styles.dark : ''}`}>{t('common.language')}</span>
             <MemoizedLanguageSwitcher />
+          </div> */}
+          
+          {/* We'll keep this div for backward compatibility but it's now hidden */}
+          <div className={styles.mobileIconsContainer} style={{ display: 'none' }}>
+            <MemoizedThemeSwitcher />
+            {/* <span className={iconSpacerClass} />
+            <MemoizedLanguageSwitcher /> */}
           </div>
         </div>
       </div>

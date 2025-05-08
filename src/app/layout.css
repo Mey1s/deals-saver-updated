@@ -11,13 +11,37 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
   background-color: var(--background);
   color: var(--foreground);
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 main {
   flex-grow: 1;
+  width: 100%;
+  box-sizing: border-box;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 1rem;
   color: var(--foreground);
   transition: color 0.3s ease;
+}
+
+/* Media Queries for Responsive Layout */
+@media (min-width: 640px) {
+  main {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  main {
+    padding: 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  main {
+    padding: 2rem;
+  }
 } 

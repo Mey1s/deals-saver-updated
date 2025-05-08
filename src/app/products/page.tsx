@@ -186,7 +186,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   
   return (
     <div className={styles.container}>
-      {/* Sidebar with filters */}
+      {/* Filters */}
       <ClientFilters 
         category={category}
         minDiscount={minDiscount}
