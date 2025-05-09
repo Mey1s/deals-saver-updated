@@ -545,4 +545,34 @@ body[data-theme="light"] .option,
 
 [data-theme="dark"] .removeLinkButton:hover {
   background-color: #e53e3e;
+}
+
+/* Category dropdown styles */
+.categoryOption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.categoryIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: currentColor;
+}
+
+.selectWrapper {
+  position: relative;
+}
+
+.selectedCategoryIcon {
+  position: absolute;
+  top: 50%;
+  right: 2rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
 } 

@@ -167,7 +167,7 @@
 .descriptionContent {
   margin-top: 0.75rem;
   line-height: 1.6;
-  color: var(--color-text-secondary);
+  color: #000000;
 }
 
 [data-theme="dark"] .descriptionContent {

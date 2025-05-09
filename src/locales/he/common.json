@@ -64,6 +64,17 @@
     "biggestDiscount": "ההנחה הגדולה ביותר",
     "loading": "טוען",
     "noResults": "לא נמצאו תוצאות",
+    "newsletter": {
+      "emailPlaceholder": "הכנס את האימייל שלך",
+      "addMe": "הוסף אותי!",
+      "termsAndConditions": "אני מסכים ל",
+      "termsLink": "תנאים והגבלות",
+      "success": "תודה שנרשמת!",
+      "error": "נכשל ברישום. אנא נסה שוב.",
+      "emailRequired": "אימייל הוא שדה חובה",
+      "termsRequired": "אנא הסכם לתנאים וההגבלות",
+      "alreadySubscribed": "אתה כבר רשום לניוזלטר שלנו"
+    },
     "notFoundPage": {
       "title": "404",
       "subtitle": "דף לא נמצא",
@@ -126,6 +137,8 @@
     "originalPrice": "מחיר מקורי ($)",
     "category": "קטגוריה",
     "imageUrl": "כתובת תמונת המוצר",
+    "imageUrls": "כתובות תמונות המוצר",
+    "imageUrlHelp": "הוסף כתובות תמונה למוצר (נדרשת לפחות אחת)",
     "videoUrls": "כתובות וידאו של המוצר",
     "videoUrlHelp": "אופציונלי: הוסף כתובות וידאו להדגמת המוצר",
     "amazonAffiliateLinks": "קישורי שותפים של אמזון",

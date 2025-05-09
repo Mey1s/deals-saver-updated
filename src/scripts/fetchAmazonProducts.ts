@@ -123,9 +123,9 @@ function sanitizeProductData(product: AmazonProduct): {
   originalPrice: number;
   discount: number;
   category: string;
-  images: string[];
-  videos: string[];
-  affiliateLinks: string[];
+  imageUrls: string[];
+  videoUrls: string[];
+  affiliateLink: string;
 } | null {
   try {
     // Required fields check
@@ -156,27 +156,27 @@ function sanitizeProductData(product: AmazonProduct): {
     }
     
     // Images array
-    const images: string[] = [];
+    const imageUrls: string[] = [];
     if (product.Images?.Primary?.Large?.URL) {
-      images.push(product.Images.Primary.Large.URL);
+      imageUrls.push(product.Images.Primary.Large.URL);
     }
     
     if (product.Images?.Variants) {
       product.Images.Variants.forEach(variant => {
         if (variant?.Large?.URL) {
-          images.push(variant.Large.URL);
+          imageUrls.push(variant.Large.URL);
         }
       });
     }
     
     // If no images, skip this product
-    if (images.length === 0) {
+    if (imageUrls.length === 0) {
       console.warn(`Skipping product ${asin} due to missing images`);
       return null;
     }
     
     // Videos array - empty by default as Amazon API doesn't directly provide video URLs
-    const videos: string[] = [];
+    const videoUrls: string[] = [];
     
     const discount = calculateDiscountPercentage(currentPrice, originalPrice);
     
@@ -194,9 +194,9 @@ function sanitizeProductData(product: AmazonProduct): {
       originalPrice,
       discount,
       category,
-      images,
-      videos,
-      affiliateLinks: [product.DetailPageURL],
+      imageUrls,
+      videoUrls,
+      affiliateLink: product.DetailPageURL,
     };
   } catch (error) {
     console.error('Error sanitizing product data:', error);
@@ -290,10 +290,10 @@ async function fetchAmazonProducts(): Promise<void> {
         }
 
         // Generate affiliate link with tag
-        const baseUrl = sanitizedProduct.affiliateLinks[0].split('?')[0];
-        const queryParams = new URLSearchParams(sanitizedProduct.affiliateLinks[0].split('?')[1] || '');
+        const baseUrl = sanitizedProduct.affiliateLink.split('?')[0];
+        const queryParams = new URLSearchParams(sanitizedProduct.affiliateLink.split('?')[1] || '');
         queryParams.set('tag', ASSOCIATE_TAG || '');
-        sanitizedProduct.affiliateLinks[0] = `${baseUrl}?${queryParams.toString()}`;
+        sanitizedProduct.affiliateLink = `${baseUrl}?${queryParams.toString()}`;
 
         // Save product to database
         await ProductModel.create({

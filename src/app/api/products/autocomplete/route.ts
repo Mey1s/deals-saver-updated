@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
         { asin: new RegExp(`${escapedSearchTerm}`, 'i') }
       ]
     })
-    .select('title description asin images videos price discount')
+    .select('title description asin imageUrls videoUrls price discount')
     .limit(5)
     .lean();
     
@@ -54,8 +54,8 @@ export async function GET(request: NextRequest) {
       name: item.title,             // Map title to name for frontend
       description: item.description,
       asin: item.asin,
-      image: item.images && item.images.length > 0 ? item.images[0] : null, // Use first image
-      video: item.videos && item.videos.length > 0 ? item.videos[0] : null, // Use first video
+      image: item.imageUrls && item.imageUrls.length > 0 ? item.imageUrls[0] : null, // Use first image
+      video: item.videoUrls && item.videoUrls.length > 0 ? item.videoUrls[0] : null, // Use first video
       price: item.price,
       discount: item.discount
     }));

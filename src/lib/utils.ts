@@ -57,15 +57,4 @@ export const formatAffiliateLink = (url: string): string => {
     // If there's an error parsing the URL, return the original
     return url;
   }
-};
-
-/**
- * Validates and formats an array of Amazon affiliate links
- * @param urls Array of affiliate links to validate and format
- * @returns Array of formatted affiliate links
- */
-export const formatAffiliateLinks = (urls: string[]): string[] => {
-  if (!urls || !Array.isArray(urls)) return [];
-  
-  return urls.map(url => formatAffiliateLink(url)).filter(url => url !== '');
 }; 

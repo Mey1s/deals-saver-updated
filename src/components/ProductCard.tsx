@@ -6,7 +6,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { IProduct } from '@/lib/db/models/product';
 import { useTheme } from './ThemeProvider';
-import { formatAffiliateLink } from '@/lib/utils';
 import styles from './ProductCard.module.css';
 
 interface ProductCardProps {
@@ -46,21 +45,12 @@ const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
   // Create a slug for the product URL
   const slug = `${product.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${product.asin}`;
   
-  // Format the affiliate link to ensure it's valid
-  // Use the first affiliate link from the array
-  const formattedAffiliateLink = formatAffiliateLink(
-    Array.isArray(product.affiliateLinks) ? 
-      product.affiliateLinks[0] : 
-      // Fallback for backward compatibility with older product data
-      (product as any).affiliateLink || ''
-  );
-
   return (
     <div className={`${styles.card} ${theme === 'dark' ? styles.dark : ''}`}>
       <Link href={`/product/${slug}`}>
         <div className={`${styles.imageContainer} ${theme === 'dark' ? styles.dark : ''}`}>
           <Image
-            src={product.images[0] || '/placeholder-product.jpg'}
+            src={product.imageUrls[0] || '/placeholder-product.jpg'}
             alt={product.title}
             width={300}
             height={300}
@@ -97,7 +87,7 @@ const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
           </div>
           
           <ProductBuyButton
-            href={formattedAffiliateLink}
+            href={product.affiliateLink}
             className={`${styles.buyButton} ${theme === 'dark' ? styles.dark : ''}`}
           >
             {t('common.buyNow')}

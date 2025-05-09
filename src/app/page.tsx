@@ -33,7 +33,7 @@ const getCachedFeaturedProducts = cache(async () => {
   await connectDB();
   // Get products with highest discounts (max 6)
   const products = await ProductModel.find({})
-    .select('title price originalPrice discount images videos asin category') // Select only needed fields
+    .select('title price originalPrice discount imageUrls videoUrls asin category affiliateLink') // Select only needed fields
     .sort({ discount: -1 })
     .limit(6)
     .lean();
@@ -46,7 +46,7 @@ const getCachedNewProducts = cache(async () => {
   await connectDB();
   // Get newest products (max 8)
   const products = await ProductModel.find({})
-    .select('title price originalPrice discount images videos asin category') // Select only needed fields
+    .select('title price originalPrice discount imageUrls videoUrls asin category affiliateLink') // Select only needed fields
     .sort({ createdAt: -1 })
     .limit(8)
     .lean();

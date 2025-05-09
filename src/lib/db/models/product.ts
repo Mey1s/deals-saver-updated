@@ -10,9 +10,9 @@ export interface IProduct {
   originalPrice?: number;
   discount: number;
   category: string;
-  images: string[];
-  videos: string[];
-  affiliateLinks: string[];
+  imageUrls: string[];
+  videoUrls: string[];
+  affiliateLink: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -26,9 +26,9 @@ interface ProductDocument extends Document {
   originalPrice?: number;
   discount: number;
   category: string;
-  images: string[];
-  videos: string[];
-  affiliateLinks: string[];
+  imageUrls: string[];
+  videoUrls: string[];
+  affiliateLink: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -42,9 +42,9 @@ const ProductSchema: Schema = new Schema(
     originalPrice: { type: Number },
     discount: { type: Number, required: true },
     category: { type: String, required: true },
-    images: { type: [String], required: true },
-    videos: { type: [String], default: [] },
-    affiliateLinks: { type: [String], required: true },
+    imageUrls: { type: [String], required: true },
+    videoUrls: { type: [String], default: [] },
+    affiliateLink: { type: String, required: true },
   },
   { timestamps: true }
 );

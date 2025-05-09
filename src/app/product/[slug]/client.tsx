@@ -14,15 +14,13 @@ import styles from "./product.module.css";
 interface ProductContentProps {
   product: IProduct;
   relatedProducts: IProduct[];
-  formattedAffiliateLinks: string[];
-  primaryAffiliateLink: string;
+  formattedAffiliateLink: string;
 }
 
 export default function ClientProductContent({ 
   product, 
   relatedProducts, 
-  formattedAffiliateLinks,
-  primaryAffiliateLink
+  formattedAffiliateLink
 }: ProductContentProps) {
   const { theme } = useTheme();
   
@@ -38,7 +36,7 @@ export default function ClientProductContent({
         <div className={styles.imageContainer}>
           <div className={styles.imageWrapper}>
             <Image
-              src={product.images[0] || "/placeholder-product.jpg"}
+              src={product.imageUrls[0] || "/placeholder-product.jpg"}
               alt={product.title}
               width={600}
               height={600}
@@ -54,9 +52,9 @@ export default function ClientProductContent({
             )}
 
             {/* Image thumbnails if there are multiple images */}
-            {product.images.length > 1 && (
+            {product.imageUrls.length > 1 && (
               <div className={styles.thumbnailContainer}>
-                {product.images.map((image: string, index: number) => (
+                {product.imageUrls.map((image: string, index: number) => (
                   <div key={index} className={styles.thumbnailWrapper}>
                     <Image
                       src={image}
@@ -93,6 +91,17 @@ export default function ClientProductContent({
               )}
           </div>
 
+          <div className={styles.buttonContainer}>
+            {/* Buy button */}
+            <BuyButton
+              href={formattedAffiliateLink}
+              className={styles.buyButton}
+              iconClassName={styles.buyIcon}
+            >
+              {enCommon.common.buyOnAmazon}
+            </BuyButton>
+          </div>
+
           <div className={styles.descriptionContainer}>
             <h2 className={styles.descriptionTitle}>Description</h2>
 
@@ -100,11 +109,11 @@ export default function ClientProductContent({
           </div>
 
           {/* Videos section - display if available */}
-          {product.videos && product.videos.length > 0 && (
+          {product.videoUrls && product.videoUrls.length > 0 && (
             <div className={styles.videosContainer}>
               <h2 className={styles.videosTitle}>Product Videos</h2>
               <div className={styles.videosList}>
-                {product.videos.map((videoUrl: string, index: number) => (
+                {product.videoUrls.map((videoUrl: string, index: number) => (
                   <div key={index} className={styles.videoWrapper}>
                     <iframe
                       src={videoUrl}
@@ -119,35 +128,7 @@ export default function ClientProductContent({
             </div>
           )}
 
-          <div className={styles.buttonContainer}>
-            {/* Primary buy button */}
-            <BuyButton
-              href={primaryAffiliateLink}
-              className={styles.buyButton}
-              iconClassName={styles.buyIcon}
-            >
-              {enCommon.common.buyOnAmazon}
-            </BuyButton>
 
-            {/* Show additional buy options if there are more than one link */}
-            {formattedAffiliateLinks.length > 1 && (
-              <div className={styles.additionalBuyOptions}>
-                <h3 className={styles.additionalOptionsTitle}>More buying options:</h3>
-                <div className={styles.additionalBuyButtons}>
-                  {formattedAffiliateLinks.slice(1).map((link, index) => (
-                    <BuyButton
-                      key={index}
-                      href={link}
-                      className={styles.additionalBuyButton}
-                      iconClassName={styles.buyIcon}
-                    >
-                      {`Option ${index + 2}`}
-                    </BuyButton>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
         </div>
       </div>
 
@@ -163,10 +144,8 @@ export default function ClientProductContent({
                 .toLowerCase()
                 .replace(/[^a-z0-9]+/g, "-")}-${relProduct.asin}`;
               
-              // Get the first affiliate link for the related product
-              const relProductLink = Array.isArray(relProduct.affiliateLinks) && relProduct.affiliateLinks.length > 0
-                ? formatAffiliateLink(relProduct.affiliateLinks[0])
-                : formatAffiliateLink((relProduct as any).affiliateLink || '');
+              // Format the affiliate link for the related product
+              const relProductLink = formatAffiliateLink(relProduct.affiliateLink || '');
               
               return (
                 <div key={relProduct._id} className={styles.productCard}>
@@ -174,7 +153,7 @@ export default function ClientProductContent({
                     <div className={styles.productImageContainer}>
                       <Image
                         src={
-                          relProduct.images[0] || "/placeholder-product.jpg"
+                          relProduct.imageUrls[0] || "/placeholder-product.jpg"
                         }
                         alt={relProduct.title}
                         width={300}

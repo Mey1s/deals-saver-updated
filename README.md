@@ -116,8 +116,8 @@ If you have an established Amazon Associates account with at least 3 qualifying 
 - `originalPrice`: Number - Original price before discount
 - `discount`: Number - Discount percentage
 - `category`: String - Product category
-- `images`: [String] - Array of image URLs
-- `videos`: [String] - Array of video URLs
+- `imageUrls`: [String] - Array of image URLs
+- `videoUrls`: [String] - Array of video URLs
 - `affiliateLinks`: [String] - Array of Amazon affiliate URLs for different sellers
 - `createdAt`: Date - Creation timestamp
 - `updatedAt`: Date - Last update timestamp

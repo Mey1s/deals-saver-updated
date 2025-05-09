@@ -4,7 +4,7 @@ import { cache } from "react";
 import connectDB from "@/lib/db/connect";
 import ProductModel, { IProduct } from "@/lib/db/models/product";
 import { serializeDocument, serializeDocuments } from "@/lib/utils/mongodb";
-import { formatAffiliateLinks } from "@/lib/utils";
+import { formatAffiliateLink } from "@/lib/utils";
 import { enCommon } from "@/lib/translations/en";
 import ProductClientWrapper from "@/components/ProductClientWrapper";
 import dynamic from "next/dynamic";
@@ -22,7 +22,10 @@ interface ProductPageProps {
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
-  const product = await getCachedProduct(params.slug);
+  // Await params before accessing its properties
+  const resolvedParams = await Promise.resolve(params);
+  const slug = resolvedParams.slug;
+  const product = await getCachedProduct(slug);
 
   if (!product) {
     return {
@@ -34,7 +37,7 @@ export async function generateMetadata({
     title: `${product.title} | ${enCommon.common.title}`,
     description: product.description.substring(0, 160),
     openGraph: {
-      images: [product.images[0]],
+      images: [product.imageUrls[0]],
     },
   };
 }
@@ -51,7 +54,7 @@ const getCachedProduct = cache(
       // Fetch the product data
       const product = await ProductModel.findOne({ asin })
         .select(
-          "title price originalPrice discount images videos asin category description affiliateLinks createdAt"
+          "title price originalPrice discount imageUrls videoUrls asin category description affiliateLink createdAt"
         )
         .lean();
 
@@ -74,7 +77,7 @@ const getCachedRelatedProducts = cache(
         asin: { $ne: currentAsin },
       })
         .select(
-          "title price originalPrice discount images videos asin shortCode category affiliateLinks"
+          "title price originalPrice discount imageUrls videoUrls asin shortCode category affiliateLink"
         )
         .limit(4)
         .lean();
@@ -88,7 +91,10 @@ const getCachedRelatedProducts = cache(
 );
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  const product = await getCachedProduct(params.slug);
+  // Await params before accessing its properties
+  const resolvedParams = await Promise.resolve(params);
+  const slug = resolvedParams.slug;
+  const product = await getCachedProduct(slug);
 
   if (!product) {
     notFound();
@@ -99,26 +105,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
     product.asin
   );
 
-  // Format all affiliate links
-  const formattedAffiliateLinks = formatAffiliateLinks(
-    Array.isArray(product.affiliateLinks) ? 
-      product.affiliateLinks : 
-      // Backward compatibility
-      [(product as any).affiliateLink].filter(Boolean)
-  );
-
-  // Get the first link for the main button
-  const primaryAffiliateLink = formattedAffiliateLinks.length > 0 ? 
-    formattedAffiliateLinks[0] : 
-    '';
+  // Format the affiliate link
+  const formattedAffiliateLink = formatAffiliateLink(product.affiliateLink);
 
   return (
     <ProductClientWrapper>
       <ClientProductContent 
         product={product} 
         relatedProducts={relatedProducts} 
-        formattedAffiliateLinks={formattedAffiliateLinks}
-        primaryAffiliateLink={primaryAffiliateLink}
+        formattedAffiliateLink={formattedAffiliateLink}
       />
     </ProductClientWrapper>
   );
