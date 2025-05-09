@@ -9,6 +9,7 @@ import { enCommon } from "@/lib/translations/en";
 import { useTheme } from "@/components/ThemeProvider";
 import BuyButton from "@/components/ui/BuyButton";
 import RelatedProductBuyButton from "@/components/ui/RelatedProductBuyButton";
+import ProductGallery from "@/components/ProductGallery";
 import styles from "./product.module.css";
 
 interface ProductContentProps {
@@ -32,43 +33,13 @@ export default function ClientProductContent({
   return (
     <div className={styles.container} data-theme={theme}>
       <div className={styles.productGrid}>
-        {/* Product images */}
+        {/* Product Gallery */}
         <div className={styles.imageContainer}>
-          <div className={styles.imageWrapper}>
-            <Image
-              src={product.imageUrls[0] || "/placeholder-product.jpg"}
-              alt={product.title}
-              width={600}
-              height={600}
-              className={styles.mainImage}
-              priority={true}
-            />
-            
-            {/* Add discount tag for main product image */}
-            {product.discount > 0 && (
-              <div className={styles.discountTag}>
-                -{product.discount}%
-              </div>
-            )}
-
-            {/* Image thumbnails if there are multiple images */}
-            {product.imageUrls.length > 1 && (
-              <div className={styles.thumbnailContainer}>
-                {product.imageUrls.map((image: string, index: number) => (
-                  <div key={index} className={styles.thumbnailWrapper}>
-                    <Image
-                      src={image}
-                      alt={`${product.title} - image ${index + 1}`}
-                      width={64}
-                      height={64}
-                      className={styles.thumbnailImage}
-                      loading="lazy"
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <ProductGallery 
+            images={product.imageUrls} 
+            productTitle={product.title}
+            discount={product.discount}
+          />
         </div>
 
         {/* Product details */}

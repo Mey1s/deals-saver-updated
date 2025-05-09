@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { I18nProvider } from "@/components/I18nProvider";
 import '@/i18n';
+import { Suspense } from "react";
 
 // Import translations to use in metadata
 import enCommon from '@/locales/en/common.json';
@@ -40,13 +41,15 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
         <I18nProvider>
-          <ThemeProvider>
-            <Header />
-            <main>
-              {children}
-            </main>
-            <Footer />
-          </ThemeProvider>
+          <Suspense fallback={<div>Loading...</div>}>
+            <ThemeProvider>
+              <Header />
+              <main>
+                {children}
+              </main>
+              <Footer />
+            </ThemeProvider>
+          </Suspense>
         </I18nProvider>
       </body>
     </html>

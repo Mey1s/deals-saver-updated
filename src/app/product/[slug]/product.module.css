@@ -1,8 +1,6 @@
-/* Import variables */
-@import '../../../styles/variables.css';
-
 /* Container layout */
 .container {
+  composes: variables from '../../../styles/variables.module.css';
   max-width: 1280px;
   margin: 0 auto;
   padding: 2rem 1rem;
@@ -109,6 +107,7 @@
 .priceContainer {
   margin-top: 0.75rem;
   position: relative;
+  z-index: 1;
 }
 
 .currentPrice {

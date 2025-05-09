@@ -99,7 +99,7 @@ export default function Footer() {
           </div>
           
           <div className={styles.socialContainer}>
-            <SocialLink
+            {/* <SocialLink
               href="https://twitter.com"
               ariaLabel="Twitter"
               icon={<TwitterIcon className={styles.icon} />}
@@ -116,7 +116,7 @@ export default function Footer() {
               ariaLabel="Instagram"
               icon={<InstagramIcon className={styles.icon} />}
               theme={theme}
-            />
+            /> */}
           </div>
           
           <div className={copyrightClassName}>
