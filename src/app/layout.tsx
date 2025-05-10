@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./layout.css";
@@ -6,11 +7,11 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { I18nProvider } from "@/components/I18nProvider";
-import '@/i18n';
+import "@/i18n";
 import { Suspense } from "react";
 
 // Import translations to use in metadata
-import enCommon from '@/locales/en/common.json';
+import enCommon from "@/locales/en/common.json";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +30,8 @@ export const metadata: Metadata = {
     default: `${enCommon.common.title} - ${enCommon.common.tagline}`,
   },
   description: enCommon.common.discoverDiscounts,
-  keywords: "amazon deals, discounts, shopping, affiliate products, online shopping",
+  keywords:
+    "amazon deals, discounts, shopping, affiliate products, online shopping",
 };
 
 export default function RootLayout({
@@ -39,18 +41,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable}`}
+        suppressHydrationWarning
+      >
         <I18nProvider>
           <Suspense fallback={<div>Loading...</div>}>
             <ThemeProvider>
               <Header />
-              <main>
-                {children}
-              </main>
+              <main>{children}</main>
               <Footer />
             </ThemeProvider>
           </Suspense>
         </I18nProvider>
+        <SpeedInsights />
       </body>
     </html>
   );

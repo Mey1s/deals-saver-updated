@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import ThemeSwitcher from './ThemeSwitcher';
-import LanguageSwitcher from './LanguageSwitcher';
 import { useTheme } from './ThemeProvider';
 import styles from './Header.module.css';
 import ThemeAwareImage from './ThemeAwareImage';
+// import LanguageSwitcher from './LanguageSwitcher';
 
 // Product suggestion type
 interface ProductSuggestion {
@@ -287,7 +287,7 @@ function Header() {
     { href: '/', label: 'common.home' },
     { href: '/products', label: 'common.products' },
     { href: '/categories', label: 'common.categories' },
-    { href: '/admin/add-product', label: 'common.admin' }
+    // { href: '/admin/add-product', label: 'common.admin' }
   ], []);
 
   const headerClasses = useMemo(() => {
