@@ -18,6 +18,6 @@ export const getCurrentTheme = (): 'light' | 'dark' => {
     return savedTheme;
   }
   
-  // Check system preference
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  // Always default to light theme instead of checking system preference
+  return 'light';
 }; 
