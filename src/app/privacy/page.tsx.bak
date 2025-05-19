@@ -1,0 +1,197 @@
+import Link from 'next/link';
+import styles from '../page.module.css';
+
+export const metadata = {
+  title: 'Privacy Policy',
+  description: 'How we collect, use, and protect your data',
+};
+
+export default function PrivacyPolicyPage() {
+  return (
+    <main className={styles.container}>
+      <section className={styles.pageSection}>
+        <div className={styles.pageSectionContainer}>
+          <h1 className={styles.pageTitle}>Privacy Policy</h1>
+          
+          <div className={styles.pageContent}>
+            <p>
+              <strong>Last Updated:</strong> May 19, 2025
+            </p>
+            
+            <h2>Introduction</h2>
+            <p>
+              At Deals-Saver, we respect your privacy and are committed to protecting your personal data. 
+              This Privacy Policy explains how we collect, use, disclose, and safeguard your information when 
+              you visit our website or use our services.
+            </p>
+            <p>
+              Please read this Privacy Policy carefully. If you do not agree with the terms of this Privacy Policy, 
+              please do not access the site or use our services.
+            </p>
+            
+            <h2>Information We Collect</h2>
+            <p>
+              We collect information that you voluntarily provide to us when you register on the website, 
+              express interest in obtaining information about us or our products and services, or otherwise 
+              contact us.
+            </p>
+            
+            <h3>Personal Data</h3>
+            <p>
+              When you create an account, we may collect the following types of information:
+            </p>
+            <ul>
+              <li>Name</li>
+              <li>Email address</li>
+              <li>Password (stored in encrypted form)</li>
+              <li>Profile information (optional)</li>
+              <li>Preferences and saved deals</li>
+            </ul>
+            
+            <h3>Automatically Collected Information</h3>
+            <p>
+              When you access our website, we may automatically collect certain information about your device, 
+              including:
+            </p>
+            <ul>
+              <li>IP address</li>
+              <li>Browser type and version</li>
+              <li>Device type and operating system</li>
+              <li>Time zone setting and location</li>
+              <li>Pages you visit and how you interact with our website</li>
+              <li>Referring website or source</li>
+            </ul>
+            
+            <h2>How We Use Your Information</h2>
+            <p>
+              We use the information we collect in various ways, including to:
+            </p>
+            <ul>
+              <li>Provide, operate, and maintain our website and services</li>
+              <li>Improve, personalize, and expand our website and services</li>
+              <li>Understand and analyze how you use our website</li>
+              <li>Develop new products, services, features, and functionality</li>
+              <li>Communicate with you, including for customer service, updates, and marketing purposes</li>
+              <li>Send you emails about new deals, products, and other information</li>
+              <li>Find and prevent fraud or security issues</li>
+            </ul>
+            
+            <h2>Cookies and Tracking Technologies</h2>
+            <p>
+              We use cookies and similar tracking technologies to track activity on our website and hold certain 
+              information. Cookies are files with a small amount of data which may include an anonymous unique 
+              identifier.
+            </p>
+            <p>
+              Types of cookies we use:
+            </p>
+            <ul>
+              <li><strong>Essential cookies:</strong> Necessary for the website to function properly</li>
+              <li><strong>Functional cookies:</strong> Help us recognize you and remember your preferences</li>
+              <li><strong>Analytical cookies:</strong> Help us understand how visitors interact with our website</li>
+              <li><strong>Marketing cookies:</strong> Used to track visitors across websites to display relevant advertisements</li>
+            </ul>
+            <p>
+              You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. 
+              However, if you do not accept cookies, you may not be able to use some portions of our website.
+            </p>
+            
+            <h2>Third-Party Services</h2>
+            <p>
+              We may use third-party service providers to help us operate our website, conduct our business, or 
+              administer activities on our behalf. These third parties may have access to your personal information 
+              only to perform these tasks on our behalf and are obligated not to disclose or use it for any other 
+              purpose.
+            </p>
+            <p>
+              These third-party services may include:
+            </p>
+            <ul>
+              <li>Payment processors</li>
+              <li>Analytics providers</li>
+              <li>Email marketing services</li>
+              <li>Customer support services</li>
+              <li>Hosting and infrastructure providers</li>
+            </ul>
+            
+            <h2>Data Security</h2>
+            <p>
+              We implement appropriate security measures to protect your personal data against accidental or 
+              unlawful destruction, loss, alteration, unauthorized disclosure, or access. These measures include:
+            </p>
+            <ul>
+              <li>Encryption of sensitive data</li>
+              <li>Regular security assessments</li>
+              <li>Access controls and authentication procedures</li>
+              <li>Secure network architecture</li>
+              <li>Monitoring for suspicious activities</li>
+            </ul>
+            <p>
+              However, please note that no method of transmission over the Internet or method of electronic 
+              storage is 100% secure. While we strive to use commercially acceptable means to protect your 
+              personal information, we cannot guarantee its absolute security.
+            </p>
+            
+            <h2>Your Rights</h2>
+            <p>
+              Depending on your location, you may have certain rights regarding your personal information:
+            </p>
+            <ul>
+              <li>Right to access: You can request copies of your personal data.</li>
+              <li>Right to rectification: You can request that we correct inaccurate information.</li>
+              <li>Right to erasure: You can request that we delete your personal data in certain circumstances.</li>
+              <li>Right to restrict processing: You can request that we restrict the processing of your data.</li>
+              <li>Right to data portability: You can request the transfer of your data to another organization.</li>
+              <li>Right to object: You can object to our processing of your personal data.</li>
+            </ul>
+            <p>
+              To exercise any of these rights, please contact us using the information provided below.
+            </p>
+            
+            <h2>Children's Privacy</h2>
+            <p>
+              Our website is not intended for children under the age of 13. We do not knowingly collect personal 
+              information from children under 13. If you are a parent or guardian and you are aware that your 
+              child has provided us with personal information, please contact us so that we can take necessary actions.
+            </p>
+            
+            <h2>International Data Transfers</h2>
+            <p>
+              Your information may be transferred to and maintained on computers located outside of your state, 
+              province, country, or other governmental jurisdiction where the data protection laws may differ 
+              from those in your jurisdiction.
+            </p>
+            <p>
+              If you are located outside the United States and choose to provide information to us, please note 
+              that we transfer the data to servers within the United States and process it there. Your submission 
+              of such information represents your agreement to that transfer.
+            </p>
+            
+            <h2>Changes to This Privacy Policy</h2>
+            <p>
+              We may update our Privacy Policy from time to time. We will notify you of any changes by posting 
+              the new Privacy Policy on this page and updating the "Last Updated" date. You are advised to 
+              review this Privacy Policy periodically for any changes.
+            </p>
+            <p>
+              Changes to this Privacy Policy are effective when they are posted on this page.
+            </p>
+            
+            <h2>Contact Us</h2>
+            <p>
+              If you have any questions about this Privacy Policy, please contact us:
+            </p>
+            <ul>
+              <li>By email: privacy@deals-saver.com</li>
+              <li>By visiting our contact page on the website</li>
+            </ul>
+          </div>
+          
+          <Link href="/" className={styles.backLink}>
+            Back to Home
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}

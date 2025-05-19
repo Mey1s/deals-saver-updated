@@ -1,5 +1,9 @@
 {
   "common": {
+    "about": "Sobre Nosotros",
+    "accessibility": "Accesibilidad", 
+    "privacyPolicy": "Política de Privacidad",
+    "termsOfService": "Términos de Servicio",
     "title": "Deal Whisperer",
     "tagline": "Encuentra las mejores ofertas en Amazon",
     "search": "Buscar productos...",

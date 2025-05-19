@@ -97,56 +97,62 @@ export default function CategoryIcon({ iconName, className = '' }: CategoryIconP
   
   // Map category icons to available heroicons
   switch (iconName) {
-    case 'DevicePhoneMobileIcon':
-      return <OutlineIcons.DevicePhoneMobileIcon {...iconProps} />;
-    case 'ShirtIcon':
-      return <ShirtIcon {...iconProps} />;
-    case 'HomeIcon':
-      return <OutlineIcons.HomeIcon {...iconProps} />;
-    case 'SparklesIcon':
-      return <OutlineIcons.SparklesIcon {...iconProps} />;
-    case 'BookOpenIcon':
-      return <OutlineIcons.BookOpenIcon {...iconProps} />;
-    case 'GlobeAmericasIcon':
-      // GlobeAmericas isn't available, use GlobeAlt instead
-      return <OutlineIcons.GlobeAltIcon {...iconProps} />;
-    case 'PuzzlePieceIcon':
-      return <OutlineIcons.PuzzlePieceIcon {...iconProps} />;
-    case 'TruckIcon':
-      return <OutlineIcons.TruckIcon {...iconProps} />;
-    case 'TreeIcon':
-      return <TreeIcon {...iconProps} />;
-    case 'SquareIcon':
-      // Use a square-like icon that's available
-      return <OutlineIcons.Square2StackIcon {...iconProps} />;
-    case 'StarIcon':
-      return <OutlineIcons.StarIcon {...iconProps} />;
-    case 'CakeIcon':
-      return <OutlineIcons.CakeIcon {...iconProps} />;
-    case 'HeartIcon':
-      return <OutlineIcons.HeartIcon {...iconProps} />;
-    case 'FireIcon':
-      return <OutlineIcons.FireIcon {...iconProps} />;
-    case 'MountainIcon':
-      return <MountainIcon {...iconProps} />;
-    case 'PawPrintIcon':
-      return <PawPrintIcon {...iconProps} />;
-    case 'FaceSmileIcon':
-      return <OutlineIcons.FaceSmileIcon {...iconProps} />;
-    case 'WrenchIcon':
-      return <OutlineIcons.WrenchIcon {...iconProps} />;
-    case 'PaperAirplaneIcon':
-      return <OutlineIcons.PaperAirplaneIcon {...iconProps} />;
-    case 'BriefcaseIcon':
-      return <OutlineIcons.BriefcaseIcon {...iconProps} />;
+    case 'BeakerIcon':
+      return <OutlineIcons.BeakerIcon {...iconProps} />;
     case 'CommandLineIcon':
       return <OutlineIcons.CommandLineIcon {...iconProps} />;
     case 'PaintBrushIcon':
       return <OutlineIcons.PaintBrushIcon {...iconProps} />;
+    case 'TruckIcon':
+      return <OutlineIcons.TruckIcon {...iconProps} />;
+    case 'FaceSmileIcon':
+      return <OutlineIcons.FaceSmileIcon {...iconProps} />;
+    case 'SparklesIcon':
+      return <OutlineIcons.SparklesIcon {...iconProps} />;
+    case 'BookOpenIcon':
+      return <OutlineIcons.BookOpenIcon {...iconProps} />;
     case 'MusicalNoteIcon':
       return <OutlineIcons.MusicalNoteIcon {...iconProps} />;
-    case 'BoltIcon':
-      return <OutlineIcons.BoltIcon {...iconProps} />;
+    case 'DevicePhoneMobileIcon':
+      return <OutlineIcons.DevicePhoneMobileIcon {...iconProps} />;
+    case 'TShirtIcon':
+      return <ShirtIcon {...iconProps} />;
+    case 'StarIcon':
+      return <OutlineIcons.StarIcon {...iconProps} />;
+    case 'ComputerDesktopIcon':
+      return <OutlineIcons.ComputerDesktopIcon {...iconProps} />;
+    case 'FilmIcon':
+      return <OutlineIcons.FilmIcon {...iconProps} />;
+    case 'GiftIcon':
+      return <OutlineIcons.GiftIcon {...iconProps} />;
+    case 'CakeIcon':
+      return <OutlineIcons.CakeIcon {...iconProps} />;
+    case 'HandRaisedIcon':
+      return <OutlineIcons.HandRaisedIcon {...iconProps} />;
+    case 'HeartIcon':
+      return <OutlineIcons.HeartIcon {...iconProps} />;
+    case 'HomeIcon':
+      return <OutlineIcons.HomeIcon {...iconProps} />;
+    case 'HomeModernIcon':
+      return <OutlineIcons.HomeModernIcon {...iconProps} />;
+    case 'BriefcaseIcon':
+      return <OutlineIcons.BriefcaseIcon {...iconProps} />;
+    case 'PaperAirplaneIcon':
+      return <OutlineIcons.PaperAirplaneIcon {...iconProps} />;
+    case 'GlobeAmericasIcon':
+      return <OutlineIcons.GlobeAltIcon {...iconProps} />;
+    case 'TreeIcon':
+      return <TreeIcon {...iconProps} />;
+    case 'ArchiveBoxIcon':
+      return <OutlineIcons.ArchiveBoxIcon {...iconProps} />;
+    case 'CodeBracketIcon':
+      return <OutlineIcons.CodeBracketIcon {...iconProps} />;
+    case 'InboxIcon':
+      return <OutlineIcons.InboxIcon {...iconProps} />;
+    case 'WrenchIcon':
+      return <OutlineIcons.WrenchIcon {...iconProps} />;
+    case 'PuzzlePieceIcon':
+      return <OutlineIcons.PuzzlePieceIcon {...iconProps} />;
     case 'TagIcon':
     default:
       return <OutlineIcons.TagIcon {...iconProps} />;

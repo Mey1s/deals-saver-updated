@@ -8,6 +8,8 @@ import ThemeSwitcher from './ThemeSwitcher';
 import { useTheme } from './ThemeProvider';
 import styles from './Header.module.css';
 import ThemeAwareImage from './ThemeAwareImage';
+import AccessibleLink from './AccessibleLink';
+import xss from '@/lib/security/xss';
 // import LanguageSwitcher from './LanguageSwitcher';
 
 // Product suggestion type
@@ -17,13 +19,12 @@ interface ProductSuggestion {
   description?: string;
   asin: string;
   image?: string | null;
-  video?: string | null;
   price: number;
   discount?: number;
 }
 
 // Memoize child components to prevent unnecessary re-renders
-const MemoizedThemeSwitcher = memo(ThemeSwitcher);
+// const MemoizedThemeSwitcher = memo(ThemeSwitcher);
 // const MemoizedLanguageSwitcher = memo(LanguageSwitcher);
 
 function SearchIcon({ className = styles.svgIcon }) {
@@ -205,9 +206,11 @@ function Header() {
     setIsLoading(true);
     try {
       const response = await fetch(`/api/products/autocomplete?q=${encodeURIComponent(query)}`);
+
       if (!response.ok) throw new Error('Failed to fetch suggestions');
       
       const data = await response.json();
+      console.log({data});
       setSuggestions(data.suggestions || []);
     } catch (error) {
       console.error('Error fetching suggestions:', error);
@@ -217,14 +220,49 @@ function Header() {
     }
   }, []);
 
-  // Handle search input
+  // Handle search input with sanitization for XSS prevention
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
+    // Sanitize the input to prevent XSS attacks
+    const value = xss.sanitize(e.target.value);
     setSearchQuery(value);
-    
-    // Show suggestions when user types
+    fetchSuggestions(value);
     setShowSuggestions(value.length > 0);
   };
+
+  // Handle keyboard interactions for accessibility
+  const handleKeyDown = useCallback((event: KeyboardEvent) => {
+    // ESC key closes dropdowns and modals
+    if (event.key === 'Escape') {
+      setShowSuggestions(false);
+      if (mobileMenuOpen) {
+        setMobileMenuOpen(false);
+        // Return focus to the menu button after closing
+        const menuButton = document.querySelector('[aria-label="Toggle menu"]') as HTMLElement;
+        if (menuButton) menuButton.focus();
+      }
+    }
+    
+    // Handle arrow key navigation in search suggestions
+    if (showSuggestions && ['ArrowUp', 'ArrowDown'].includes(event.key)) {
+      const suggestions = document.querySelectorAll(`.${styles.suggestionItem}`);
+      if (suggestions.length === 0) return;
+      
+      // Find currently focused element
+      const focusedElement = document.activeElement;
+      const focusedIndex = Array.from(suggestions).findIndex(el => el === focusedElement);
+      
+      let nextIndex = 0;
+      if (event.key === 'ArrowDown') {
+        nextIndex = focusedIndex < suggestions.length - 1 ? focusedIndex + 1 : 0;
+      } else { // ArrowUp
+        nextIndex = focusedIndex > 0 ? focusedIndex - 1 : suggestions.length - 1;
+      }
+      
+      // Focus the next/previous suggestion
+      (suggestions[nextIndex] as HTMLElement).focus();
+      event.preventDefault();
+    }
+  }, [mobileMenuOpen, showSuggestions, styles.suggestionItem]);
 
   // Handle search submission
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -252,9 +290,24 @@ function Header() {
     setMobileMenuOpen(false);
   };
 
-  // Toggle mobile menu
+  // Toggle mobile menu with proper focus management
   const toggleMobileMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
+    const newMenuState = !mobileMenuOpen;
+    setMobileMenuOpen(newMenuState);
+    
+    // Set focus appropriately when menu opens/closes
+    if (newMenuState && mobileMenuRef.current) {
+      // Focus first focusable element in the menu when opening
+      setTimeout(() => {
+        const firstFocusable = mobileMenuRef.current?.querySelector(
+          'a[href], button, input, textarea, select, [tabindex]:not([tabindex="-1"])'
+        ) as HTMLElement;
+        if (firstFocusable) firstFocusable.focus();
+        
+        // Announce to screen readers using the global function from AccessibilityManager
+        (window as any).announceToScreenReader?.(mobileMenuOpen ? 'Menu closed' : 'Menu opened');
+      }, 100);
+    }
   };
 
   // Debounce search input for autocomplete suggestions
@@ -354,17 +407,21 @@ function Header() {
     <header className={headerClasses}>
       <div className={containerClass}>
         <div className={styles.logoContainer}>
-          <Link href="/" className={styles.logoLink}>
+          <AccessibleLink 
+            href="/" 
+            onClick={handleNavLinkClick}
+            ariaLabel={t('common.homePage')}
+          >
             <ThemeAwareImage 
               lightSrc="/logos/logo-light.png"
               darkSrc="/logos/logo-dark.png"
-              alt={t('common.title')}
-              width={180} 
-              height={60}
+              alt={t('common.logoAlt')}
+              width={150}
+              height={40}
               className={styles.logo}
               priority={true}
             />
-          </Link>
+          </AccessibleLink>
         </div>
 
         {/* Hamburger menu icon for mobile/tablet */}
@@ -404,7 +461,11 @@ function Header() {
 
           <form onSubmit={handleSearchSubmit} className={`${styles.searchForm} ${styles.desktopSearch}`}>
             <div className={styles.searchContainer} ref={searchContainerRef}>
+              <label htmlFor="desktop-search" className="sr-only">
+                {t('common.search')}
+              </label>
               <input
+                id="desktop-search"
                 type="text"
                 placeholder={t('common.search')}
                 value={searchQuery}
@@ -438,7 +499,9 @@ function Header() {
                           <img 
                             src={suggestion.image} 
                             alt={suggestion.name}
-                            className={`${styles.suggestionImage} ${theme === 'dark' ? styles.dark : ''}`}
+                            className={styles.suggestionImage}
+                            width={40}
+                            height={40}
                             onError={(e) => {
                               // Replace with placeholder on error
                               const imgElement = e.target as HTMLImageElement;
@@ -453,7 +516,7 @@ function Header() {
                           />
                         ) : null}
                         <div 
-                          className={`${styles.suggestionImagePlaceholder} ${theme === 'dark' ? styles.dark : ''}`}
+                          className={styles.suggestionImagePlaceholder}
                           style={{ display: suggestion.image ? 'none' : 'flex' }}
                         >
                           {suggestion.name.charAt(0)}
@@ -461,18 +524,6 @@ function Header() {
                         <div className={styles.suggestionContent}>
                           <div className={`${styles.suggestionTitle} ${theme === 'dark' ? styles.dark : ''}`}>
                             {suggestion.name}
-                            {suggestion.video && (
-                              <span className={styles.videoIndicator} title={t('common.videoUrls')}>
-                                <svg 
-                                  xmlns="http://www.w3.org/2000/svg" 
-                                  viewBox="0 0 24 24" 
-                                  fill="currentColor" 
-                                  className={styles.videoIcon}
-                                >
-                                  <path d="M8 6.82v10.36c0 .79.87 1.27 1.54.84l8.14-5.18c.62-.39.62-1.29 0-1.69L9.54 5.98C8.87 5.55 8 6.03 8 6.82z"/>
-                                </svg>
-                              </span>
-                            )}
                           </div>
                           {suggestion.description && (
                             <div className={`${styles.suggestionDesc} ${theme === 'dark' ? styles.dark : ''}`}>
@@ -495,11 +546,11 @@ function Header() {
             </div>
           </form>
 
-          <div className={`${styles.iconContainer} ${styles.desktopIcons}`}>
+          {/* <div className={`${styles.iconContainer} ${styles.desktopIcons}`}>
             <MemoizedThemeSwitcher />
-            {/* <span className={iconSpacerClass} />
-            <MemoizedLanguageSwitcher /> */}
-          </div>
+            <span className={iconSpacerClass} />
+            <MemoizedLanguageSwitcher />
+          </div> */}
         </div>
         
         {/* Mobile menu overlay */}
@@ -507,9 +558,9 @@ function Header() {
 
         {/* Mobile menu */}
         <div className={mobileMenuClass} ref={mobileMenuRef}>
-          <nav className={styles.mobileNavigation}>
+          <nav className={styles.mobileNavigation} aria-label="Main navigation">
             {navLinks.map((link) => (
-              <Link
+              <AccessibleLink
                 key={link.href}
                 href={link.href}
                 className={`${styles.mobileNavLink} ${
@@ -518,15 +569,21 @@ function Header() {
                     : `${styles.mobileNavLinkNormal} ${theme === 'dark' ? styles.dark : ''}`
                 }`}
                 onClick={handleNavLinkClick}
+                aria-current={pathname === link.href ? 'page' : undefined}
+                ariaLabel={t(link.label)}
               >
                 {t(link.label)}
-              </Link>
+              </AccessibleLink>
             ))}
           </nav>
           
           <form onSubmit={handleSearchSubmit} className={styles.mobileSearchForm}>
             <div className={styles.searchContainer}>
+              <label htmlFor="mobile-search" className="sr-only">
+                {t('common.search')}
+              </label>
               <input
+                id="mobile-search"
                 type="text"
                 placeholder={t('common.search')}
                 value={searchQuery}
@@ -543,22 +600,22 @@ function Header() {
             </div>
           </form>
           
-          <div className={`${styles.mobileThemeSwitcherContainer} ${theme === 'dark' ? styles.dark : ''}`}>
+          {/* <div className={`${styles.mobileThemeSwitcherContainer} ${theme === 'dark' ? styles.dark : ''}`}>
             <span className={`${styles.mobileSettingLabel} ${theme === 'dark' ? styles.dark : ''}`}>{t('common.theme')}</span>
             <MemoizedThemeSwitcher />
           </div>
-          
+           */}
           {/* <div className={`${styles.mobileLanguageSwitcherContainer} ${theme === 'dark' ? styles.dark : ''}`}>
             <span className={`${styles.mobileSettingLabel} ${theme === 'dark' ? styles.dark : ''}`}>{t('common.language')}</span>
             <MemoizedLanguageSwitcher />
           </div> */}
           
           {/* We'll keep this div for backward compatibility but it's now hidden */}
-          <div className={styles.mobileIconsContainer} style={{ display: 'none' }}>
+          {/* <div className={styles.mobileIconsContainer} style={{ display: 'none' }}>
             <MemoizedThemeSwitcher />
-            {/* <span className={iconSpacerClass} />
-            <MemoizedLanguageSwitcher /> */}
-          </div>
+            <span className={iconSpacerClass} />
+            <MemoizedLanguageSwitcher />
+          </div> */}
         </div>
       </div>
     </header>

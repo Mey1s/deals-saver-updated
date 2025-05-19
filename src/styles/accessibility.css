@@ -1,0 +1,72 @@
+/* Screen reader only class */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Skip to content link */
+.skip-to-content {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  background: #ffffff;
+  color: #000000;
+  padding: 1rem;
+  z-index: 9999;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-to-content:focus {
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  outline: 2px solid #0070f3;
+  outline-offset: 2px;
+}
+
+/* Focus styles */
+:focus {
+  outline: none;
+}
+
+/* Show focus styles only when using keyboard navigation */
+.user-is-tabbing :focus {
+  outline: 2px solid #0070f3 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 3px rgba(0, 112, 243, 0.4) !important;
+  border-radius: 2px;
+  z-index: 1;
+}
+
+/* High contrast mode improvements */
+@media (forced-colors: active) {
+  :root {
+    --focus-ring-color: CanvasText;
+  }
+
+  a:focus, button:focus, input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--focus-ring-color);
+  }
+}
+
+/* Remove animations/transitions for users with reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+    scroll-behavior: auto !important;
+  }
+}

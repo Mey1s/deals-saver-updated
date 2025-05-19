@@ -1,5 +1,9 @@
 {
   "common": {
+    "about": "עלינו",
+    "accessibility": "נגישות", 
+    "privacyPolicy": "מדיניות פרטיות",
+    "termsOfService": "תנאי שימוש",
     "title": "Deal Whisperer",
     "tagline": "מצא את העסקאות הטובות ביותר באמזון",
     "search": "חפש מוצרים...",

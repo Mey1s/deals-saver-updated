@@ -81,11 +81,11 @@ export default function Footer() {
   const copyrightClassName = `${styles.copyright} ${theme === 'dark' ? styles.dark : ''}`;
   
   return (
-    <footer className={footerClassName}>
+    <footer className={footerClassName} role="contentinfo" aria-label="Site footer">
       <div className={styles.container}>
         <div className={styles.flexContainer}>
           <div className={styles.logoContainer}>
-            <Link href="/" className={styles.logoLink}>
+            <Link href="/" className={styles.logoLink} aria-label="Return to homepage">
               <ThemeAwareImage 
                 lightSrc="/logos/logo-light.png"
                 darkSrc="/logos/logo-dark.png"
@@ -119,7 +119,44 @@ export default function Footer() {
             /> */}
           </div>
           
-          <div className={copyrightClassName}>
+          <nav className={styles.footerNav} aria-label="Footer navigation">
+            <ul className={styles.footerNavList}>
+              {/* <li>
+                <Link 
+                  href="/about" 
+                  className={`${styles.footerNavLink} ${theme === 'dark' ? styles.dark : ''}`}
+                >
+                  {t('common.about')}
+                </Link>
+              </li> */}
+              <li>
+                <Link 
+                  href="/accessibility" 
+                  className={`${styles.footerNavLink} ${theme === 'dark' ? styles.dark : ''}`}
+                >
+                  {t('common.accessibility')}
+                </Link>
+              </li>
+              <li>
+                <Link 
+                  href="/privacy" 
+                  className={`${styles.footerNavLink} ${theme === 'dark' ? styles.dark : ''}`}
+                >
+                  {t('common.privacyPolicy')}
+                </Link>
+              </li>
+              <li>
+                <Link 
+                  href="/terms" 
+                  className={`${styles.footerNavLink} ${theme === 'dark' ? styles.dark : ''}`}
+                >
+                  {t('common.termsOfService')}
+                </Link>
+              </li>
+            </ul>
+          </nav>
+          
+          <div className={copyrightClassName} role="contentinfo">
             {t('common.allRightsReserved')}
           </div>
         </div>

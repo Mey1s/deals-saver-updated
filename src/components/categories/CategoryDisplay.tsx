@@ -34,13 +34,18 @@ export default function CategoryDisplay({ categories }: CategoryDisplayProps) {
         Find the best deals by category. Click on a category to see all related products.
       </p>
       
-      <input
-        type="text"
-        placeholder="Search categories..."
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-        className="w-full p-3 rounded-lg border mb-6 focus:outline-none focus:ring-2 focus:ring-primary"
-      />
+      <div className="mb-6">
+        <label htmlFor="category-search-component" className="sr-only">Search categories</label>
+        <input
+          type="text"
+          id="category-search-component"
+          placeholder="Search categories..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="w-full p-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-primary"
+          aria-label="Search categories"
+        />
+      </div>
       
       {filteredCategories.length === 0 ? (
         <div className={styles.emptyState}>

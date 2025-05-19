@@ -91,28 +91,38 @@ export default function CtaSection({
   };
   
   return (
-    <section className={styles.ctaSection} data-theme={theme}>
-      <h2 className={styles.ctaTitle}>
+    <section 
+      className={styles.ctaSection} 
+      data-theme={theme}
+      aria-labelledby="cta-title"
+    >
+      <h2 id="cta-title" className={styles.ctaTitle}>
         {titleText}
       </h2>
       <p className={styles.ctaDescription}>
         {descriptionText}
       </p>
 {/* 
-      <form className={styles.newsletterForm} onSubmit={handleSubmit}>
+      <form className={styles.newsletterForm} onSubmit={handleSubmit} aria-labelledby="newsletter-title">
+        <h3 id="newsletter-title" className="sr-only">{t('common.newsletter.title') || 'Newsletter Signup'}</h3>
         <div className={styles.inputContainer}>
+          <label htmlFor="email-input" className="sr-only">{t('common.newsletter.emailLabel') || 'Email Address'}</label>
           <input
             type="email"
+            id="email-input"
             className={styles.emailInput}
             placeholder={t('common.newsletter.emailPlaceholder')}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={isSubmitting}
+            aria-required="true"
+            aria-invalid={responseMessage?.type === 'error' ? 'true' : 'false'}
           />
           <button 
             type="submit" 
             className={styles.submitButton}
             disabled={isSubmitting}
+            aria-busy={isSubmitting}
           >
             {t('common.newsletter.addMe')}
           </button>
@@ -126,6 +136,7 @@ export default function CtaSection({
             checked={hasConfirmedTerms}
             onChange={(e) => setHasConfirmedTerms(e.target.checked)}
             disabled={isSubmitting}
+            aria-required="true"
           />
           <label htmlFor="termsCheckbox" className={styles.termsText}>
             {t('common.newsletter.termsAndConditions')}
@@ -136,9 +147,13 @@ export default function CtaSection({
         </div>
         
         {responseMessage && (
-          <p className={`${styles.responseMessage} ${
-            responseMessage.type === 'success' ? styles.successMessage : styles.errorMessage
-          }`}>
+          <p 
+            className={`${styles.responseMessage} ${
+              responseMessage.type === 'success' ? styles.successMessage : styles.errorMessage
+            }`}
+            role="status"
+            aria-live="polite"
+          >
             {responseMessage.text}
           </p>
         )}
@@ -147,6 +162,7 @@ export default function CtaSection({
       <Link
         href="/products"
         className={styles.ctaLink}
+        aria-label={`${buttonText}: Explore all available deals`}
       >
         {buttonText}
       </Link>

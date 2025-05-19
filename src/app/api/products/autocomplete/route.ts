@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import logger from "@/lib/logger";
 import connectDB from '@/lib/db/connect';
 import ProductModel from '@/lib/db/models/product';
 
@@ -14,7 +15,7 @@ export async function GET(request: NextRequest) {
     }
     
     // Log the search term for debugging
-    console.log('Autocomplete search term:', searchTerm);
+    logger.debug('Autocomplete search term:', searchTerm);
     
     // Escape any special regex characters in the search term
     const escapedSearchTerm = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -43,9 +44,9 @@ export async function GET(request: NextRequest) {
     .lean();
     
     // Log the found suggestions for debugging
-    console.log(`Found ${suggestions.length} suggestions for "${searchTerm}"`);
+    logger.debug(`Found ${suggestions.length} suggestions for "${searchTerm}"`);
     if (suggestions.length > 0) {
-      console.log('First suggestion:', suggestions[0].title);
+      logger.debug('First suggestion:', suggestions[0].title);
     }
     
     // Transform to match the expected format in the frontend
@@ -62,7 +63,7 @@ export async function GET(request: NextRequest) {
     
     return NextResponse.json({ suggestions: formattedSuggestions });
   } catch (error) {
-    console.error('Error fetching autocomplete suggestions:', error);
+    logger.error('Error fetching autocomplete suggestions:', error);
     return NextResponse.json(
       { error: 'Failed to fetch suggestions', suggestions: [] },
       { status: 500 }

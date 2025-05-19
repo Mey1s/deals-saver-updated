@@ -3,9 +3,14 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./layout.css";
+import "@/styles/accessibility.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SkipToContent from "@/components/SkipToContent";
+import AccessibilityManager from "@/components/AccessibilityManager";
+import A11yValidator from "@/components/A11yValidator";
+import AriaEnhancer from "@/components/AriaEnhancer";
 import { I18nProvider } from "@/components/I18nProvider";
 import "@/i18n";
 import { Suspense } from "react";
@@ -41,20 +46,32 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable}`}
         suppressHydrationWarning
       >
         <I18nProvider>
-          <Suspense fallback={<div>Loading...</div>}>
+          <Suspense fallback={<div aria-live="polite" role="status">Loading...</div>}>
             <ThemeProvider>
+              <AccessibilityManager />
+              <AriaEnhancer />
+              <SkipToContent contentId="main-content" />
               <Header />
-              <main>{children}</main>
+              <div id="main-content" tabIndex={-1}>
+                {children}
+              </div>
               <Footer />
+              {/* A11yValidator is disabled in production mode via its internal logic */}
+              {process.env.NODE_ENV !== 'production' && <A11yValidator />}
             </ThemeProvider>
           </Suspense>
         </I18nProvider>
         <SpeedInsights />
+        {/* Add accessibility polyfill for older browsers */}
+        <script src="https://cdn.jsdelivr.net/npm/focus-visible@5.2.0/dist/focus-visible.min.js" defer></script>
       </body>
     </html>
   );

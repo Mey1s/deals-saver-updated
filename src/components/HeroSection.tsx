@@ -21,10 +21,15 @@ export default function HeroSection({ title, description, buttonText }: HeroSect
   }, [theme]);
 
   return (
-    <section className={styles.heroSection} data-theme={theme}>
+    <section 
+      className={styles.heroSection} 
+      data-theme={theme}
+      role="banner"
+      aria-labelledby="hero-title"
+    >
       <div className={styles.heroContainer}>
         <div className={styles.heroContent}>
-          <h1 className={styles.heroTitle}>
+          <h1 id="hero-title" className={styles.heroTitle}>
             {title}
           </h1>
           <p className={styles.heroDescription}>
@@ -33,17 +38,18 @@ export default function HeroSection({ title, description, buttonText }: HeroSect
           <Link
             href="/products"
             className={styles.heroSectionLink}
+            aria-label={`${buttonText}: Browse all products`}
           >
             {buttonText}
           </Link>
         </div>
       </div>
-      <div className={styles.heroBackground}>
+      <div className={styles.heroBackground} aria-hidden="true">
         <div className={styles.heroPattern}>
           <ThemeAwareImage
             lightSrc="/shopping-pattern-light.png"
             darkSrc="/shopping-pattern-dark.png"
-            alt="Shopping pattern"
+            alt="" /* Decorative image, using aria-hidden on parent */
             fill
             className={styles.heroImage}
             priority={false}

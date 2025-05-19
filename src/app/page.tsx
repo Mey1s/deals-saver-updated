@@ -2,7 +2,6 @@ import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
 import connectDB from '@/lib/db/connect';
 import ProductModel, { IProduct } from '@/lib/db/models/product';
-import { cache } from 'react';
 import styles from './page.module.css';
 import HeroSection from '@/components/HeroSection';
 import CtaSection from '@/components/CtaSection';
@@ -16,6 +15,9 @@ import esCommon from '@/locales/es/common.json';
 // Just using default English translations
 const t = enCommon.common;
 
+// Set revalidation period - adjust as needed based on your data update frequency
+export const revalidate = 60; // revalidate this page every 60 seconds
+
 // Function to properly serialize MongoDB documents
 const serializeDocument = (doc: any): IProduct => {
   const plainDoc = JSON.parse(JSON.stringify(doc));
@@ -28,21 +30,21 @@ const serializeDocument = (doc: any): IProduct => {
   return plainDoc as IProduct;
 };
 
-// Cache data fetching requests
-const getCachedFeaturedProducts = cache(async () => {
+// Data fetching functions with built-in Next.js revalidation
+async function getFeaturedProducts() {
   await connectDB();
   // Get products with highest discounts (max 6)
   const products = await ProductModel.find({})
     .select('title price originalPrice discount imageUrls videoUrls asin category affiliateLink') // Select only needed fields
     .sort({ discount: -1 })
-    .limit(6)
+    .limit(8)
     .lean();
     
   // Serialize products to plain objects
   return products.map(serializeDocument);
-});
+}
 
-const getCachedNewProducts = cache(async () => {
+async function getNewProducts() {
   await connectDB();
   // Get newest products (max 8)
   const products = await ProductModel.find({})
@@ -53,16 +55,16 @@ const getCachedNewProducts = cache(async () => {
     
   // Serialize products to plain objects
   return products.map(serializeDocument);
-});
+}
 
 export default async function Home() {
   const [featuredProducts, newProducts] = await Promise.all([
-    getCachedFeaturedProducts(),
-    getCachedNewProducts(),
+    getFeaturedProducts(),
+    getNewProducts(),
   ]);
 
   return (
-    <div className={styles.container}>
+    <main className={styles.container}>
       {/* Hero Section */}
       <HeroSection 
         title={t.findAmazingDeals}
@@ -71,50 +73,66 @@ export default async function Home() {
       />
 
       {/* Featured Products */}
-      <section>
+      {/* <section aria-labelledby="featured-items-title">
         <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>{t.featured}</h2>
+          <h2 id="featured-items-title" className={styles.sectionTitle}>{t.featured}</h2>
           <Link 
             href="/products?sortBy=discount-desc" 
             className={styles.viewAllLink}
+            aria-label={`${t.viewAll} ${t.featured.toLowerCase()}`}
           >
             {t.viewAll}
           </Link>
         </div>
         
         {featuredProducts.length > 0 ? (
-          <div className={styles.productsGrid}>
+          <div 
+            className={styles.productsGrid}
+            role="region"
+            aria-label="Featured products grid"
+          >
             {featuredProducts.map((product) => (
               <ProductCard key={product._id} product={product} />
             ))}
           </div>
         ) : (
-          <p className={styles.noProductsMessage}>
+          <p 
+            className={styles.noProductsMessage}
+            role="status"
+          >
             {t.noFeaturedProducts}
           </p>
         )}
-      </section>
+      </section> */}
 
-      {/* New Arrivals */}
-      <section>
+      {/* New Products */}
+      <section aria-labelledby="new-items-title">
         <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionTitle}>{t.newItems}</h2>
+          <h2 id="new-items-title" className={styles.sectionTitle}>{t.newItems}</h2>
           <Link 
             href="/products?sortBy=newest" 
             className={styles.viewAllLink}
+            aria-label={`${t.viewAll} ${t.newItems.toLowerCase()}`}
           >
             {t.viewAll}
           </Link>
         </div>
         
         {newProducts.length > 0 ? (
-          <div className={styles.productsGrid}>
+          <div 
+            className={styles.productsGrid}
+            role="region"
+            aria-label="New products grid"
+          >
             {newProducts.map((product) => (
               <ProductCard key={product._id} product={product} />
             ))}
           </div>
         ) : (
-          <p className={styles.noProductsMessage}>
+          <p 
+            className={styles.noProductsMessage}
+            role="status"
+          >
             {t.noNewProducts}
           </p>
         )}
@@ -126,6 +144,6 @@ export default async function Home() {
         descriptionText={t.joinCommunity}
         buttonText={t.exploreAllDeals}
       />
-    </div>
+    </main>
   );
 }
