@@ -159,31 +159,6 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   
   const { products, pagination } = productsData;
   
-  // Helper function to create page URLs
-  const createPageUrl = (pageNum: number): string => {
-    const params = new URLSearchParams();
-    
-    if (category) {
-      params.set('category', category);
-    }
-    
-    if (minDiscount) {
-      params.set('minDiscount', minDiscount);
-    }
-    
-    if (search) {
-      params.set('search', search);
-    }
-    
-    if (sortBy) {
-      params.set('sortBy', sortBy);
-    }
-    
-    params.set('page', pageNum.toString());
-    
-    return `/products?${params.toString()}`;
-  };
-  
   return (
     <div className={styles.container}>
       {/* Filters */}
@@ -224,7 +199,12 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         {pagination.totalPages > 1 && (
           <ClientPagination 
             pagination={pagination}
-            createPageUrl={createPageUrl}
+            searchParams={{
+              category,
+              minDiscount,
+              search,
+              sortBy
+            }}
           />
         )}
       </div>

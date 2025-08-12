@@ -14,10 +14,15 @@ interface PaginationInfo {
 
 interface ClientPaginationProps {
   pagination: PaginationInfo;
-  createPageUrl: (page: number) => string;
+  searchParams: {
+    category?: string;
+    minDiscount?: string;
+    search?: string;
+    sortBy?: string;
+  };
 }
 
-export function ClientPagination({ pagination, createPageUrl }: ClientPaginationProps) {
+export function ClientPagination({ pagination, searchParams }: ClientPaginationProps) {
   const { t } = useTranslation('common');
   const [mounted, setMounted] = useState(false);
 
@@ -25,6 +30,31 @@ export function ClientPagination({ pagination, createPageUrl }: ClientPagination
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Create page URL on the client side
+  const createPageUrl = (pageNum: number): string => {
+    const params = new URLSearchParams();
+    
+    if (searchParams.category) {
+      params.set('category', searchParams.category);
+    }
+    
+    if (searchParams.minDiscount) {
+      params.set('minDiscount', searchParams.minDiscount);
+    }
+    
+    if (searchParams.search) {
+      params.set('search', searchParams.search);
+    }
+    
+    if (searchParams.sortBy) {
+      params.set('sortBy', searchParams.sortBy);
+    }
+    
+    params.set('page', pageNum.toString());
+    
+    return `/products?${params.toString()}`;
+  };
 
   if (!mounted) {
     // Return a placeholder during SSR to prevent hydration errors

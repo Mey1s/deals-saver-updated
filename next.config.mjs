@@ -12,6 +12,22 @@ const nextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'aax-us-iad.amazon.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.amazon.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'amazon.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.amazon.com',
+      },
+      {
+        protocol: 'https',
         hostname: 'example.com',
       },
     ],

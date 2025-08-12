@@ -6,12 +6,19 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "deals:fetch": "tsx src/scripts/fetchAmazonDealsCrawler.ts",
+    "deals:scheduler": "tsx src/scripts/scheduleDeals.ts",
+    "deals:start": "npm run deals:scheduler start",
+    "deals:once": "npm run deals:scheduler once",
+    "deals:crawl": "tsx src/scripts/comprehensiveAmazonCrawler.ts",
+    "deals:websites": "tsx src/scripts/websitesCrawler.ts"
   },
   "dependencies": {
     "@types/mongoose": "^5.11.96",
     "@vercel/speed-insights": "^1.2.0",
     "axios": "^1.8.4",
+    "cheerio": "^1.1.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "critters": "^0.0.23",
@@ -28,21 +35,29 @@
     "next": "15.3.1",
     "next-i18next": "^15.4.2",
     "next-themes": "^0.4.6",
+    "node-cron": "^3.0.3",
+    "puppeteer": "^24.15.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-i18next": "^15.5.1",
     "react-icons": "^5.5.0",
-    "style-loader": "^4.0.0"
+    "rss-parser": "^3.13.0",
+    "style-loader": "^4.0.0",
+    "uuid": "^11.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@heroicons/react": "^2.2.0",
     "@types/node": "^20",
+    "@types/node-cron": "^3.0.11",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "autoprefixer": "^10.4.21",
     "eslint": "^9",
     "eslint-config-next": "15.3.1",
+    "tsx": "^4.7.1",
     "typescript": "^5"
   }
 }
