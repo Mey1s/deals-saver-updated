@@ -16,6 +16,16 @@ export function ClientProductsHeader({ total, sortBy, search, category }: Client
   const { t } = useTranslation('common');
   const [mounted, setMounted] = useState(false);
   const { theme } = useTheme();
+  const decodeHtmlEntities = (input?: string) => {
+    if (!input) return '';
+    return input
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#x27;/g, "'")
+      .replace(/&#x2F;/g, '/');
+  };
 
   // Only run client-side
   useEffect(() => {
@@ -37,7 +47,7 @@ export function ClientProductsHeader({ total, sortBy, search, category }: Client
         {search 
           ? t('common.searchResults', { query: search }) 
           : t('common.allProducts')}
-        {category && ` ${t('common.inCategory', { category: category })}`}
+        {category && ` ${t('common.inCategory', { category: decodeHtmlEntities(category) })}`}
         {sortBy && sortBy === 'discount-desc' && ` ${t('common.withHighestDiscount')}`}
       </h1>
       <p className={resultsCountClass}>

@@ -92,8 +92,8 @@ export function sanitizeHtml(html: string): string {
   
   // Keep only allowed attributes
   const allTagsPattern = new RegExp(`<(${allowedTags.join('|')})\\b([^>]*)>`, 'gi');
-  result = result.replace(allTagsPattern, (match, tag, attrs) => {
-    const cleanAttrs = attrs.replace(/(\w+)\s*=\s*("[^"]*"|'[^']*'|[^\s>]*)/gi, (attrMatch, name, value) => {
+  result = result.replace(allTagsPattern, (match: string, tag: string, attrs: string) => {
+    const cleanAttrs = attrs.replace(/(\w+)\s*=\s*("[^"]*"|'[^']*'|[^\s>]*)/gi, (_attrMatch: string, name: string, value: string) => {
       if (allowedAttrs.includes(name.toLowerCase())) {
         // For href attributes, ensure no javascript: URLs
         if (name.toLowerCase() === 'href') {
@@ -108,6 +108,21 @@ export function sanitizeHtml(html: string): string {
   });
   
   return result;
+}
+
+/**
+ * Decodes common HTML entities back to their literal characters
+ * Use this when rendering text that was previously HTML-encoded
+ */
+export function decodeHtmlEntities(input: string): string {
+  if (!input) return '';
+  return input
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;/g, "'")
+    .replace(/&#x2F;/g, '/');
 }
 
 /**
@@ -161,47 +176,41 @@ export function safeUrl(url: string): string {
  * @param props Object containing props to sanitize
  * @returns Sanitized props object
  */
-export function sanitizeProps<T extends Record<string, any>>(props: T): T {
-  const result = { ...props };
-  
+export function sanitizeProps<T extends Record<string, unknown>>(props: T): T {
+  const out: Record<string, unknown> = { ...props };
+
   // Sanitize string props
-  Object.keys(result).forEach(key => {
-    if (typeof result[key] === 'string') {
-      // Special handling for html content props
-      if (key.toLowerCase().includes('html') || key.toLowerCase().includes('content')) {
-        result[key] = sanitizeHtml(result[key]);
-      } else {
-        result[key] = sanitize(result[key]);
-      }
+  for (const key of Object.keys(out)) {
+    const val = out[key];
+    if (typeof val === 'string') {
+      const lower = key.toLowerCase();
+      out[key] = lower.includes('html') || lower.includes('content') ? sanitizeHtml(val) : sanitize(val);
     }
-  });
-  
+  }
+
   // Sanitize specific props that might contain user input
-  if ('dangerouslySetInnerHTML' in result) {
-    const html = result.dangerouslySetInnerHTML?.__html;
-    if (html) {
-      result.dangerouslySetInnerHTML = { 
-        __html: sanitizeHtml(html) 
-      };
-    }
+  const maybe = out as { dangerouslySetInnerHTML?: { __html?: unknown }; href?: unknown; src?: unknown };
+  const innerHtml = maybe.dangerouslySetInnerHTML?.__html;
+  if (typeof innerHtml === 'string') {
+    maybe.dangerouslySetInnerHTML = { __html: sanitizeHtml(innerHtml) };
   }
-  
-  // Sanitize href/src attributes
-  if ('href' in result) {
-    result.href = safeUrl(result.href as string);
+
+  // Sanitize href/src attributes with proper narrowing
+  if (typeof maybe.href === 'string') {
+    maybe.href = safeUrl(maybe.href);
   }
-  
-  if ('src' in result) {
-    result.src = safeUrl(result.src as string);
+  if (typeof maybe.src === 'string') {
+    maybe.src = safeUrl(maybe.src);
   }
-  
-  return result;
+
+  return out as T;
 }
 
 export default {
   sanitize,
   containsXss,
   sanitizeHtml,
+  decodeHtmlEntities,
   generateNonce,
   safeUrl,
   sanitizeProps

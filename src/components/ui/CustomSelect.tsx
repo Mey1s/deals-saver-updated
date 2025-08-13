@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useId } from 'react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import styles from './CustomSelect.module.css';
 
@@ -19,6 +19,10 @@ interface CustomSelectProps {
   isDisabled?: boolean;
   isDark?: boolean;
   style?: React.CSSProperties;
+  id?: string;
+  ariaLabel?: string;
+  ariaLabelledBy?: string;
+  ariaDescribedBy?: string;
 }
 
 export default function CustomSelect({
@@ -30,9 +34,16 @@ export default function CustomSelect({
   isDisabled = false,
   isDark = false,
   style,
+  id,
+  ariaLabel,
+  ariaLabelledBy,
+  ariaDescribedBy,
 }: CustomSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const selectRef = useRef<HTMLDivElement>(null);
+  const reactId = useId();
+  const selectId = id || `custom-select-${reactId}`;
+  const listboxId = `${selectId}-listbox`;
 
   // Get the currently selected option
   const selectedOption = options.find(option => option.value === value);
@@ -68,8 +79,14 @@ export default function CustomSelect({
     <div 
       ref={selectRef} 
       className={`${styles.selectContainer} ${className}`}
-      aria-expanded={isOpen}
+      id={selectId}
       role="combobox"
+      aria-expanded={isOpen}
+      aria-controls={listboxId}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
+      aria-describedby={ariaDescribedBy}
+      tabIndex={0}
     >
       <div
         className={`
@@ -104,6 +121,7 @@ export default function CustomSelect({
         <ul 
           className={`${styles.dropdown} ${isDark ? styles.darkDropdown : styles.lightDropdown}`}
           role="listbox"
+          id={listboxId}
           style={style}
         >
           {options.map((option) => (

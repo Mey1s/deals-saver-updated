@@ -108,6 +108,17 @@ export function ClientFilters({
     sort: false
   });
 
+  const decodeHtmlEntities = (input?: string) => {
+    if (!input) return '';
+    return input
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#x27;/g, "'")
+      .replace(/&#x2F;/g, '/');
+  };
+
   // Toggle collapsed state for a section
   const toggleSection = (section: string) => {
     setCollapsedSections(prev => ({
@@ -187,7 +198,7 @@ export function ClientFilters({
             }}
             onClick={() => setMobileFiltersOpen(false)}
           >
-            {t(`common.${cat.toLowerCase()}`, cat)}
+            {decodeHtmlEntities(t(`common.${cat.toLowerCase()}`, cat))}
           </Link>
         </li>
       ))}

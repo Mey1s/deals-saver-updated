@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { useTranslation } from 'next-i18next';
 import { nanoid } from 'nanoid';
 import { useTheme } from '@/components/ThemeProvider';
@@ -27,6 +27,17 @@ export default function AmazonProductForm() {
   const [mounted, setMounted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
+  const reactId = useId();
+  const titleId = `product-title-${reactId}`;
+  const descriptionId = `product-description-${reactId}`;
+  const priceId = `product-price-${reactId}`;
+  const originalPriceId = `product-original-price-${reactId}`;
+  const categoryId = `product-category-${reactId}`;
+  const categoryLabelId = `product-category-label-${reactId}`;
+  const imageHelpId = `product-image-help-${reactId}`;
+  const videoHelpId = `product-video-help-${reactId}`;
+  const affiliateId = `product-affiliate-${reactId}`;
+  const affiliateHelpId = `product-affiliate-help-${reactId}`;
   const [formData, setFormData] = useState<ProductFormData>({
     title: '',
     description: '',
@@ -115,10 +126,21 @@ export default function AmazonProductForm() {
     }));
   };
 
-  const extractAsin = (url: string): string => {
-    // Try to extract ASIN from Amazon URL
-    const asinMatch = url.match(/\/([A-Z0-9]{10})(?:\/|\?|$)/);
-    return asinMatch ? asinMatch[1] : nanoid(10);
+  const extractAsin = (url: string): string | null => {
+    const upperUrl = url.toUpperCase();
+    // Common Amazon URL patterns
+    const patterns = [
+      /\/DP\/([A-Z0-9]{10})(?:[\/?#]|$)/, // /dp/ASIN
+      /\/GP\/PRODUCT\/([A-Z0-9]{10})(?:[\/?#]|$)/, // /gp/product/ASIN
+      /\/PRODUCT\/([A-Z0-9]{10})(?:[\/?#]|$)/, // /product/ASIN
+      /[?&#]ASIN=([A-Z0-9]{10})(?:[&#]|$)/, // ?asin=ASIN
+      /\b([A-Z0-9]{10})\b/, // last resort: any standalone 10-char token
+    ];
+    for (const pattern of patterns) {
+      const m = upperUrl.match(pattern);
+      if (m && m[1]) return m[1];
+    }
+    return null;
   };
 
   const calculateDiscount = (price: number, originalPrice: number): number => {
@@ -153,10 +175,13 @@ export default function AmazonProductForm() {
       
       // Extract ASIN from the link and calculate discount
       const asin = extractAsin(formattedLink);
+      if (!asin) {
+        throw new Error(t('form.validAffiliateLink') || 'Please provide a valid affiliate link');
+      }
       const discount = calculateDiscount(formData.price, formData.originalPrice);
       
       const productData = {
-        asin,
+        asin, // optional; server will derive from affiliateLink if missing/invalid
         title: formData.title,
         description: formData.description,
         price: formData.price,
@@ -278,10 +303,12 @@ export default function AmazonProductForm() {
             <label 
               className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
               style={labelStyle}
+              htmlFor={titleId}
             >
               {t('form.productTitle')}
             </label>
             <input
+              id={titleId}
               type="text"
               name="title"
               value={formData.title}
@@ -296,10 +323,12 @@ export default function AmazonProductForm() {
             <label 
               className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
               style={labelStyle}
+              htmlFor={descriptionId}
             >
               {t('form.productDescription')}
             </label>
             <textarea
+              id={descriptionId}
               name="description"
               value={formData.description}
               onChange={handleChange}
@@ -315,10 +344,12 @@ export default function AmazonProductForm() {
               <label 
                 className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
                 style={labelStyle}
+                htmlFor={priceId}
               >
                 {t('form.currentPrice')}
               </label>
               <input
+                id={priceId}
                 type="number"
                 name="price"
                 value={formData.price || ''}
@@ -335,10 +366,12 @@ export default function AmazonProductForm() {
               <label 
                 className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
                 style={labelStyle}
+                htmlFor={originalPriceId}
               >
                 {t('form.originalPrice')}
               </label>
               <input
+                id={originalPriceId}
                 type="number"
                 name="originalPrice"
                 value={formData.originalPrice || ''}
@@ -355,6 +388,8 @@ export default function AmazonProductForm() {
             <label 
               className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
               style={labelStyle}
+              id={categoryLabelId}
+              htmlFor={categoryId}
             >
               {t('form.category')}
             </label>
@@ -369,6 +404,8 @@ export default function AmazonProductForm() {
               isDark={isDark}
               className={`${styles.select} ${isDark ? styles.darkSelect : styles.lightSelect}`}
               style={inputStyle}
+              id={categoryId}
+              ariaLabelledBy={categoryLabelId}
             />
           </div>
           
@@ -376,6 +413,7 @@ export default function AmazonProductForm() {
             <label 
               className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
               style={labelStyle}
+              id={`image-urls-label-${reactId}`}
             >
               {t('form.imageUrls')}
             </label>
@@ -390,6 +428,8 @@ export default function AmazonProductForm() {
                   placeholder={t('common.placeholderImageUrl') || "https://example.com/image.jpg"}
                   className={`${styles.input} ${isDark ? styles.darkInput : styles.lightInput}`}
                   style={inputStyle}
+                  aria-label={`${t('form.imageUrl')} ${index + 1}`}
+                  aria-describedby={imageHelpId}
                 />
                 <div className={styles.affiliateLinkButtons}>
                   {index === formData.imageUrls.length - 1 && (
@@ -417,6 +457,7 @@ export default function AmazonProductForm() {
             <p 
               className={`${styles.helpText} ${isDark ? styles.darkHelpText : styles.lightHelpText}`}
               style={helpTextStyle}
+              id={imageHelpId}
             >
               {t('form.imageUrlHelp') || "Add image URLs for the product (at least one is required)"}
             </p>
@@ -426,6 +467,7 @@ export default function AmazonProductForm() {
             <label 
               className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
               style={labelStyle}
+              id={`video-urls-label-${reactId}`}
             >
               {t('form.videoUrls')}
             </label>
@@ -439,6 +481,8 @@ export default function AmazonProductForm() {
                   placeholder={t('common.placeholderVideoUrl') || "https://example.com/video.mp4"}
                   className={`${styles.input} ${isDark ? styles.darkInput : styles.lightInput}`}
                   style={inputStyle}
+                  aria-label={`${t('form.videoUrls')} ${index + 1}`}
+                  aria-describedby={videoHelpId}
                 />
                 <div className={styles.affiliateLinkButtons}>
                   {index === formData.videoUrls.length - 1 && (
@@ -466,6 +510,7 @@ export default function AmazonProductForm() {
             <p 
               className={`${styles.helpText} ${isDark ? styles.darkHelpText : styles.lightHelpText}`}
               style={helpTextStyle}
+              id={videoHelpId}
             >
               {t('form.videoUrlHelp') || "Optional: Add video URLs for product demonstrations"}
             </p>
@@ -475,11 +520,13 @@ export default function AmazonProductForm() {
             <label 
               className={`${styles.label} ${isDark ? styles.darkLabel : styles.lightLabel}`}
               style={labelStyle}
+              htmlFor={affiliateId}
             >
               {t('form.amazonAffiliateLink')}
             </label>
             
             <input
+              id={affiliateId}
               type="url"
               value={formData.affiliateLink}
               onChange={(e) => handleAffiliateLinkChange(e.target.value)}
@@ -487,11 +534,13 @@ export default function AmazonProductForm() {
               placeholder={t('common.placeholderAffiliateLink')}
               className={`${styles.input} ${isDark ? styles.darkInput : styles.lightInput}`}
               style={inputStyle}
+              aria-describedby={affiliateHelpId}
             />
             
             <p 
               className={`${styles.helpText} ${isDark ? styles.darkHelpText : styles.lightHelpText}`}
               style={helpTextStyle}
+              id={affiliateHelpId}
             >
               {t('form.affiliateLinkHelp')}
             </p>

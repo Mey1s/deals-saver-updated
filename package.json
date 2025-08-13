@@ -7,12 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "deals:fetch": "tsx src/scripts/fetchAmazonDealsCrawler.ts",
-    "deals:scheduler": "tsx src/scripts/scheduleDeals.ts",
-    "deals:start": "npm run deals:scheduler start",
-    "deals:once": "npm run deals:scheduler once",
     "deals:crawl": "tsx src/scripts/comprehensiveAmazonCrawler.ts",
-    "deals:websites": "tsx src/scripts/websitesCrawler.ts"
+    "deals:api": "tsx src/scripts/amazonAPI.ts"
   },
   "dependencies": {
     "@types/mongoose": "^5.11.96",
@@ -28,6 +24,8 @@
     "i18next": "^25.0.2",
     "i18next-browser-languagedetector": "^8.1.0",
     "i18next-fs-backend": "^2.6.0",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
     "lucide-react": "^0.503.0",
     "mongodb": "^6.15.0",
     "mongoose": "^8.13.2",
@@ -39,8 +37,8 @@
     "puppeteer": "^24.15.0",
     "puppeteer-extra": "^3.3.6",
     "puppeteer-extra-plugin-stealth": "^2.11.2",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "react-i18next": "^15.5.1",
     "react-icons": "^5.5.0",
     "rss-parser": "^3.13.0",
@@ -57,6 +55,7 @@
     "autoprefixer": "^10.4.21",
     "eslint": "^9",
     "eslint-config-next": "15.3.1",
+    "@types/jsonwebtoken": "^9.0.6",
     "tsx": "^4.7.1",
     "typescript": "^5"
   }

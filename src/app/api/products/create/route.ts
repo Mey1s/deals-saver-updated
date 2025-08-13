@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/db/connect';
 import ProductModel from '@/lib/db/models/product';
 import { sanitizeInput } from '@/lib/middleware/security';
+import { requireAdmin } from '@/lib/auth/guards';
+import { CATEGORY_NAMES } from '@/constants/categories';
 
 // Add API key validation
 const API_KEY = process.env.API_KEY || 'default-secure-key-for-dev-only';
@@ -24,19 +26,77 @@ const validateAsin = (asin: string): boolean => {
   return /^[A-Z0-9]{10}$/.test(asin);
 };
 
+// Attempt to expand shortened affiliate URLs (e.g., amzn.to) and extract ASIN
+async function resolveFinalUrl(inputUrl: string): Promise<string> {
+  try {
+    // Try HEAD first to follow redirects cheaply
+    const headRes = await fetch(inputUrl, { method: 'HEAD', redirect: 'follow' });
+    if (headRes && headRes.url) return headRes.url;
+  } catch {}
+  try {
+    // Fallback to GET if HEAD is not supported
+    const getRes = await fetch(inputUrl, { method: 'GET', redirect: 'follow' });
+    if (getRes && getRes.url) return getRes.url;
+  } catch {}
+  return inputUrl;
+}
+
+function extractAsinFromUrl(url: string): string | null {
+  const upper = url.toUpperCase();
+  const patterns = [
+    /\/DP\/([A-Z0-9]{10})(?:[\/?#]|$)/,
+    /\/GP\/PRODUCT\/([A-Z0-9]{10})(?:[\/?#]|$)/,
+    /\/PRODUCT\/([A-Z0-9]{10})(?:[\/?#]|$)/,
+    /[?&#]ASIN=([A-Z0-9]{10})(?:[&#]|$)/,
+    /\b([A-Z0-9]{10})\b/,
+  ];
+  for (const p of patterns) {
+    const m = upper.match(p);
+    if (m && m[1]) return m[1];
+  }
+  return null;
+}
+
+function decodeHtmlEntities(input: string): string {
+  if (!input) return '';
+  return input
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;/g, "'")
+    .replace(/&#x2F;/g, '/');
+}
+
+function normalizeCategory(input: string): string {
+  const decoded = decodeHtmlEntities(String(input || '').trim());
+  const found = CATEGORY_NAMES.find(
+    (name) => name.toLowerCase() === decoded.toLowerCase()
+  );
+  return found || decoded;
+}
+
+// For plain text fields, avoid HTML-encoding. Strip tags and normalize whitespace.
+function sanitizePlainText(input: unknown): string {
+  if (input == null) return '';
+  const str = String(input);
+  return str
+    .replace(/<[^>]*>/g, '') // strip HTML tags
+    .replace(/[\u0000-\u001F\u007F]/g, '') // remove control chars
+    .replace(/\s+/g, ' ') // normalize whitespace
+    .trim();
+}
+
 export async function POST(request: NextRequest) {
   try {
-    // Validate API key for authorization
+    // Allow either admin session or API key for server-to-server
+    const admin = await requireAdmin();
     const authHeader = request.headers.get('Authorization');
-    const apiKey = authHeader?.startsWith('Bearer ') 
-      ? authHeader.substring(7) 
+    const apiKey = authHeader?.startsWith('Bearer ')
+      ? authHeader.substring(7)
       : null;
-    
-    if (!apiKey || apiKey !== API_KEY) {
-      return NextResponse.json(
-        { message: 'Unauthorized' },
-        { status: 401 }
-      );
+    if (!admin.ok && apiKey !== API_KEY) {
+      return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
     }
     
     // Rate limiting can be added here, but we've implemented it in middleware
@@ -54,16 +114,26 @@ export async function POST(request: NextRequest) {
       );
     }
     
-    // Validate required fields
-    const requiredFields = ['asin', 'title', 'description', 'price', 'category', 'imageUrls', 'affiliateLink'];
+    // Validate required fields (asin can be derived from affiliateLink)
+    const requiredFields = ['title', 'description', 'price', 'category', 'imageUrls', 'affiliateLink'];
     for (const field of requiredFields) {
       if (!data[field]) {
         return NextResponse.json({ message: `Missing required field: ${field}` }, { status: 400 });
       }
     }
     
-    // Validate data types and ranges
-    if (!validateAsin(data.asin)) {
+    // Derive a valid ASIN if needed
+    let asin: string | null = typeof data.asin === 'string' ? data.asin : null;
+    if (!asin || !validateAsin(asin)) {
+      // Try extracting directly
+      asin = extractAsinFromUrl(data.affiliateLink);
+      if (!asin) {
+        // Try to resolve redirects first (shortened URLs), then extract
+        const finalUrl = await resolveFinalUrl(data.affiliateLink);
+        asin = extractAsinFromUrl(finalUrl);
+      }
+    }
+    if (!asin || !validateAsin(asin)) {
       return NextResponse.json({ message: 'Invalid ASIN format' }, { status: 400 });
     }
     
@@ -93,9 +163,12 @@ export async function POST(request: NextRequest) {
     // Sanitize text inputs to prevent XSS
     const sanitizedData = {
       ...data,
-      title: sanitizeInput(data.title),
-      description: sanitizeInput(data.description),
-      category: sanitizeInput(data.category)
+      asin,
+      uniqueId: asin,
+      title: sanitizePlainText(data.title),
+      description: sanitizePlainText(data.description),
+      // keep category as a normalized, human label (no HTML entities)
+      category: normalizeCategory(data.category)
     };
     
     // Set videoUrls to empty array if not provided

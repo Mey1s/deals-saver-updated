@@ -12,7 +12,6 @@ import AccessibilityManager from "@/components/AccessibilityManager";
 import A11yValidator from "@/components/A11yValidator";
 import AriaEnhancer from "@/components/AriaEnhancer";
 import { I18nProvider } from "@/components/I18nProvider";
-import "@/i18n";
 import { Suspense } from "react";
 
 // Import translations to use in metadata

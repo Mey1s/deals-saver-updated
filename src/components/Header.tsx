@@ -103,6 +103,7 @@ function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   // Only run client-side code after mount
   useEffect(() => {
@@ -119,6 +120,12 @@ function Header() {
     // Initialize search query from URL
     const query = searchParams.get('search') || '';
     setSearchQuery(query);
+
+    // Check admin session
+    fetch('/api/auth/session')
+      .then((r) => r.json())
+      .then((d) => setIsAdmin(Boolean(d?.isAdmin)))
+      .catch(() => setIsAdmin(false));
     
     // Set up scroll handler with proper cleanup
     const handleScroll = () => {
@@ -340,8 +347,15 @@ function Header() {
     { href: '/', label: 'common.home' },
     { href: '/products', label: 'common.products' },
     { href: '/categories', label: 'common.categories' },
-    // { href: '/admin/add-product', label: 'common.admin' }
+    // admin link is appended conditionally below
   ], []);
+
+  const fullNavLinks = useMemo(() => {
+    if (isAdmin) {
+      return [...navLinks, { href: '/admin/add-product', label: 'common.admin' }];
+    }
+    return navLinks;
+  }, [isAdmin, navLinks]);
 
   const headerClasses = useMemo(() => {
     const classes = [styles.header];
@@ -442,7 +456,7 @@ function Header() {
         {/* Desktop navigation */}
         <div className={styles.navContainer}>
           <nav className={`${styles.navigation} ${styles.desktopNav}`}>
-            {navLinks.map((link, index) => (
+            {fullNavLinks.map((link, index) => (
               <React.Fragment key={link.href}>
                 {index > 0 && <span className={isRtl ? styles.spacerRtl : styles.spacer} />}
                 <Link
@@ -559,7 +573,7 @@ function Header() {
         {/* Mobile menu */}
         <div className={mobileMenuClass} ref={mobileMenuRef}>
           <nav className={styles.mobileNavigation} aria-label="Main navigation">
-            {navLinks.map((link) => (
+            {fullNavLinks.map((link) => (
               <AccessibleLink
                 key={link.href}
                 href={link.href}
