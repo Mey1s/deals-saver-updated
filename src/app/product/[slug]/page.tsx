@@ -7,7 +7,10 @@ import { serializeDocument, serializeDocuments } from "@/lib/utils/mongodb";
 import { formatAffiliateLink } from "@/lib/utils";
 import { enCommon } from "@/lib/translations/en";
 import ProductClientWrapper from "@/components/ProductClientWrapper";
+import ProductGallery from "@/components/ProductGallery";
 import dynamic from "next/dynamic";
+import { ProductAd } from "@/components/ads";
+import styles from "./product.module.css";
 
 // Dynamically import the client component
 const ClientProductContent = dynamic(() => import("./client"), { ssr: true });
@@ -115,6 +118,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         relatedProducts={relatedProducts} 
         formattedAffiliateLink={formattedAffiliateLink}
       />
+      <ProductAd />
     </ProductClientWrapper>
   );
 }

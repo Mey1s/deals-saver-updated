@@ -367,7 +367,8 @@
 }
 
 /* Mobile-first approach - default state for small screens */
-@media (max-width: 767px) {
+/* Very small screens (320px and up) */
+@media (min-width: 320px) {
   /* Show mobile components */
   .mobileSidebar {
     display: flex;
@@ -376,15 +377,112 @@
   /* Show filter toggle on mobile */
   .filtersToggle {
     display: flex;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .filtersToggleText {
+    font-size: 0.875rem;
   }
   
   /* Hide desktop sidebar */
   .sidebar {
     display: none;
   }
+  
+  .mobileSidebarContent {
+    width: 90%;
+    max-width: 300px;
+    padding: 0.75rem;
+  }
+  
+  .mobileSidebarTitle {
+    font-size: 1rem;
+  }
+  
+  .filterContainer {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .filterHeading {
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .filterLabel {
+    font-size: 0.8rem;
+    padding: 0.2rem 0;
+  }
 }
 
-/* Desktop and large screens */
+/* Small mobile devices (375px and up) */
+@media (min-width: 375px) {
+  .filtersToggle {
+    padding: 0.875rem;
+    margin-bottom: 0.875rem;
+  }
+  
+  .mobileSidebarContent {
+    width: 88%;
+    max-width: 320px;
+    padding: 0.875rem;
+  }
+  
+  .filterContainer {
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  
+  .filterHeading {
+    font-size: 0.95rem;
+    margin-bottom: 0.875rem;
+  }
+  
+  .filterLabel {
+    font-size: 0.825rem;
+    padding: 0.25rem 0;
+  }
+}
+
+/* Standard mobile devices (640px and up) */
+@media (min-width: 640px) {
+  .filtersToggle {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .filtersToggleText {
+    font-size: 0.9rem;
+  }
+  
+  .mobileSidebarContent {
+    width: 85%;
+    max-width: 350px;
+    padding: 1rem;
+  }
+  
+  .mobileSidebarTitle {
+    font-size: 1.125rem;
+  }
+  
+  .filterContainer {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .filterHeading {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .filterLabel {
+    font-size: 0.875rem;
+    padding: 0.25rem 0;
+  }
+}
+
+/* Desktop and large screens (768px and up) */
 @media (min-width: 768px) {
   .sidebar {
     width: 240px;
@@ -408,5 +506,23 @@
   /* Hide filter toggle on desktop */
   .filtersToggle {
     display: none;
+  }
+}
+
+/* Large tablets and small laptops (1024px and up) */
+@media (min-width: 1024px) {
+  .sidebar {
+    width: 260px;
+  }
+  
+  .filterContainer {
+    margin-right: 2rem;
+  }
+}
+
+/* Desktop and larger screens (1280px and up) */
+@media (min-width: 1280px) {
+  .sidebar {
+    width: 280px;
   }
 } 

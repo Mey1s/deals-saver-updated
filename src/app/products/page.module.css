@@ -40,8 +40,8 @@
   color: #d1d5db;
 }
 
-/* Small mobile devices (portrait) */
-@media (max-width: 400px) {
+/* Very small screens (320px and up) */
+@media (min-width: 320px) {
   .container {
     padding: 0 0.5rem;
     gap: 1rem;
@@ -50,38 +50,65 @@
   .productsGrid {
     gap: 1rem;
   }
+  
+  .emptyResults {
+    padding: 1.5rem;
+  }
 }
 
-/* Mobile devices */
-@media (min-width: 401px) and (max-width: 639px) {
+/* Small mobile devices (375px and up) */
+@media (min-width: 375px) {
   .container {
-    padding: 0 1rem;
+    padding: 0 0.75rem;
+    gap: 1.25rem;
   }
   
   .productsGrid {
-    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  
+  .emptyResults {
+    padding: 2rem;
   }
 }
 
-/* Small tablets and large phones */
-@media (min-width: 640px) and (max-width: 767px) {
+/* Standard mobile devices (640px and up) */
+@media (min-width: 640px) {
+  .container {
+    padding: 0 1rem;
+    gap: 1.5rem;
+  }
+  
   .productsGrid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .emptyResults {
+    padding: 2.5rem;
   }
 }
 
-/* Medium tablets and up - desktop layout */
+/* Medium tablets (768px and up) */
 @media (min-width: 768px) {
   .container {
     flex-direction: row;
     align-items: flex-start;
+    gap: 2rem;
+    padding: 0 1.5rem;
+  }
+  
+  .productsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
   }
 }
 
-/* Large tablets and small laptops */
+/* Large tablets and small laptops (1024px and up) */
 @media (min-width: 1024px) {
   .productsGrid {
     grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
   }
   
   .container {
@@ -89,13 +116,23 @@
   }
 }
 
-/* Desktops and larger screens */
+/* Desktop and larger screens (1280px and up) */
 @media (min-width: 1280px) {
   .container {
     padding: 0;
+    max-width: 1280px;
   }
   
   .productsGrid {
     grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* Extra large screens (1536px and up) */
+@media (min-width: 1536px) {
+  .productsGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
   }
 } 

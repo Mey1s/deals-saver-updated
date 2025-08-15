@@ -545,18 +545,51 @@
 }
 
 /* Media Queries for Responsive Design */
+/* Very small screens (320px and up) */
+@media (min-width: 320px) {
+  .container {
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .logo {
+    width: 120px;
+  }
+}
+
+/* Small mobile devices (375px and up) */
+@media (min-width: 375px) {
+  .container {
+    padding: 0.5rem 1rem;
+  }
+  
+  .logo {
+    width: 140px;
+  }
+}
+
+/* Standard mobile devices (640px and up) */
 @media (min-width: 640px) {
   .container {
     padding: 0.75rem 1.5rem;
   }
+  
+  .logo {
+    width: 160px;
+  }
 }
 
+/* Medium tablets (768px and up) */
 @media (min-width: 768px) {
   .container {
     padding: 0.875rem 1.75rem;
   }
+  
+  .logo {
+    width: 170px;
+  }
 }
 
+/* Large tablets and small laptops (1024px and up) */
 @media (min-width: 1024px) {
   /* Desktop styles */
   .desktopNav, 
@@ -586,8 +619,20 @@
   .container {
     padding: 1rem 2rem;
   }
+  
+  .logo {
+    width: 180px;
+  }
 }
 
+/* Desktop and larger screens (1280px and up) */
+@media (min-width: 1280px) {
+  .container {
+    padding: 1rem 2rem;
+  }
+}
+
+/* Tablet and mobile styles (below 1024px) */
 @media (max-width: 1023px) {
   /* Tablet and mobile styles */
   .header {
@@ -606,7 +651,7 @@
   
   .menuIconContainer {
     display: block;
-    margin-left: 1.5rem;
+    margin-left: 1rem;
     padding: 0.5rem;
   }
   
@@ -624,7 +669,7 @@
   
   .logoContainer {
     flex: 1;
-    padding: 0 1rem;
+    padding: 0 0.5rem;
   }
   
   .menuButton {
@@ -632,21 +677,48 @@
   }
 }
 
+/* Small mobile devices (below 640px) */
 @media (max-width: 639px) {
-  /* Mobile styles */
   .container {
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 0.75rem;
   }
 
   .logo {
-    width: 140px; /* Smaller logo on mobile */
+    width: 120px;
   }
   
   .logoContainer {
     justify-content: flex-start;
+    padding: 0 0.25rem;
   }
   
   .mobileMenu {
     width: 85%;
+    padding: 4rem 1rem 1rem;
+  }
+  
+  .menuIconContainer {
+    margin-left: 0.5rem;
+  }
+}
+
+/* Very small screens (below 375px) */
+@media (max-width: 374px) {
+  .container {
+    padding: 0.25rem 0.5rem;
+  }
+  
+  .logo {
+    width: 100px;
+  }
+  
+  .mobileMenu {
+    width: 90%;
+    padding: 3.5rem 0.75rem 1rem;
+  }
+  
+  .mobileNavLink {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
   }
 } 

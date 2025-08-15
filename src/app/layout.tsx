@@ -13,6 +13,7 @@ import A11yValidator from "@/components/A11yValidator";
 import AriaEnhancer from "@/components/AriaEnhancer";
 import { I18nProvider } from "@/components/I18nProvider";
 import { Suspense } from "react";
+import { HeaderAd, FooterAd } from "@/components/ads";
 
 // Import translations to use in metadata
 import enCommon from "@/locales/en/common.json";
@@ -47,30 +48,57 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* Google AdSense */}
+        {process.env.NODE_ENV === "production" &&
+          process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && (
+            <script
+              async
+              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`}
+              crossOrigin="anonymous"
+            />
+          )}
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable}`}
         suppressHydrationWarning
       >
         <I18nProvider>
-          <Suspense fallback={<div aria-live="polite" role="status">Loading...</div>}>
+          <Suspense
+            fallback={
+              <div aria-live="polite" role="status">
+                Loading...
+              </div>
+            }
+          >
             <ThemeProvider>
               <AccessibilityManager />
               <AriaEnhancer />
               <SkipToContent contentId="main-content" />
               <Header />
+              <HeaderAd />
               <div id="main-content" tabIndex={-1}>
                 {children}
               </div>
+              <FooterAd />
               <Footer />
               {/* A11yValidator is disabled in production mode via its internal logic */}
-              {process.env.NODE_ENV !== 'production' && <A11yValidator />}
+              {process.env.NODE_ENV !== "production" && <A11yValidator />}
             </ThemeProvider>
           </Suspense>
         </I18nProvider>
-        <SpeedInsights />
+        {process.env.NODE_ENV === "production" && process.env.VERCEL && (
+          <SpeedInsights />
+        )}
         {/* Add accessibility polyfill for older browsers */}
-        <script src="https://cdn.jsdelivr.net/npm/focus-visible@5.2.0/dist/focus-visible.min.js" defer></script>
+        <script
+          src="https://cdn.jsdelivr.net/npm/focus-visible@5.2.0/dist/focus-visible.min.js"
+          defer
+        ></script>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5890310766382734"
+          crossOrigin="anonymous"
+        ></script>
       </body>
     </html>
   );

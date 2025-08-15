@@ -61,58 +61,79 @@ export function ClientPagination({ pagination, searchParams }: ClientPaginationP
     return <div className={styles.paginationContainer} />;
   }
 
+  // Generate page numbers to display
+  const getPageNumbers = () => {
+    const pages = [];
+    const maxVisiblePages = 5;
+    
+    if (pagination.totalPages <= maxVisiblePages) {
+      // Show all pages if total is 5 or less
+      for (let i = 1; i <= pagination.totalPages; i++) {
+        pages.push(i);
+      }
+    } else {
+      // Show 5 pages with current page in the middle when possible
+      const startPage = Math.max(1, pagination.page - 2);
+      const endPage = Math.min(pagination.totalPages, pagination.page + 2);
+      
+      if (endPage - startPage < 4) {
+        if (startPage === 1) {
+          // Near the beginning
+          for (let i = 1; i <= Math.min(maxVisiblePages, pagination.totalPages); i++) {
+            pages.push(i);
+          }
+        } else {
+          // Near the end
+          for (let i = Math.max(1, pagination.totalPages - maxVisiblePages + 1); i <= pagination.totalPages; i++) {
+            pages.push(i);
+          }
+        }
+      } else {
+        // Current page in the middle
+        for (let i = startPage; i <= endPage; i++) {
+          pages.push(i);
+        }
+      }
+    }
+    
+    return pages;
+  };
+
+  const pageNumbers = getPageNumbers();
+
   return (
     <div className={styles.paginationContainer}>
-      <nav className={styles.pagination}>
+      <nav className={styles.pagination} role="navigation" aria-label="Pagination">
         {/* Previous page */}
         {pagination.hasPrevPage && (
           <Link
             href={createPageUrl(pagination.page - 1)}
             className={styles.pageItem}
+            aria-label={`Go to previous page (${pagination.page - 1})`}
           >
             {t('common.previous')}
           </Link>
         )}
         
         {/* Page numbers */}
-        <div className={styles.pagination}>
-          {Array.from({ length: Math.min(5, pagination.totalPages) }, (_, i) => {
-            // Show 5 pages max, with current page in the middle if possible
-            let pageNum;
-            if (pagination.totalPages <= 5) {
-              pageNum = i + 1;
-            } else {
-              const startPage = Math.max(1, pagination.page - 2);
-              const endPage = Math.min(pagination.totalPages, pagination.page + 2);
-              
-              if (endPage - startPage < 4) {
-                if (startPage === 1) {
-                  pageNum = i + 1;
-                } else {
-                  pageNum = pagination.totalPages - 4 + i;
-                }
-              } else {
-                pageNum = startPage + i;
-              }
-            }
-            
-            return (
-              <Link
-                key={pageNum}
-                href={createPageUrl(pageNum)}
-                className={`${styles.pageItem} ${pagination.page === pageNum ? styles.active : ''}`}
-              >
-                {pageNum}
-              </Link>
-            );
-          })}
-        </div>
+        {pageNumbers.map((pageNum) => (
+          <Link
+            key={pageNum}
+            href={createPageUrl(pageNum)}
+            className={`${styles.pageItem} ${pagination.page === pageNum ? styles.active : ''}`}
+            aria-label={`Go to page ${pageNum}`}
+            aria-current={pagination.page === pageNum ? 'page' : undefined}
+          >
+            {pageNum}
+          </Link>
+        ))}
         
         {/* Next page link */}
         {pagination.hasNextPage && (
           <Link
             href={createPageUrl(pagination.page + 1)}
             className={styles.pageItem}
+            aria-label={`Go to next page (${pagination.page + 1})`}
           >
             {t('common.next')}
           </Link>

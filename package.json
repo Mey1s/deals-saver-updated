@@ -6,6 +6,9 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
+    "start:8080": "next start -p 8080",
+    "start:3001": "next start -p 3001",
+    "start:4000": "next start -p 4000",
     "lint": "next lint",
     "deals:crawl": "tsx src/scripts/comprehensiveAmazonCrawler.ts",
     "deals:api": "tsx src/scripts/amazonAPI.ts"

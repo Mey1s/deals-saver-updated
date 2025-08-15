@@ -10,6 +10,7 @@ import styles from './page.module.css';
 import { ClientFilters } from '@/components/products/ClientFilters';
 import { ClientProductsHeader } from '@/components/products/ClientProductsHeader';
 import { ClientPagination } from '@/components/products/ClientPagination';
+import { ContentAd, CategoryAd, SidebarAd } from "@/components/ads";
 
 export const metadata: Metadata = {
   title: `${enCommon.common.title} - ${enCommon.common.products}`,
@@ -144,7 +145,11 @@ const getCachedCategories = cache(
   }
 );
 
-export default async function ProductsPage({ searchParams }: ProductsPageProps) {
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams: { [key: string]: string | string[] | undefined };
+}) {
   // Await searchParams before accessing it
   const resolvedParams = await Promise.resolve(searchParams);
   
@@ -161,52 +166,40 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   
   return (
     <div className={styles.container}>
-      {/* Filters */}
-      <ClientFilters 
-        category={category}
-        minDiscount={minDiscount}
-        search={search}
-        sortBy={sortBy}
-        categories={categories}
+      <ClientProductsHeader 
+        totalProducts={products.length} 
+        searchParams={searchParams}
       />
       
-      {/* Products grid */}
-      <div className={styles.productsContent}>
-        {/* Products header */}
-        <ClientProductsHeader 
-          total={pagination.total}
-          sortBy={sortBy}
-          search={search}
-          category={category}
-        />
+      <div className={styles.mainContent}>
+        <aside className={styles.sidebar}>
+          <ClientFilters searchParams={searchParams} />
+          <SidebarAd />
+        </aside>
         
-        {/* Products grid */}
-        {products.length > 0 ? (
+        <main className={styles.productsSection}>
+          <CategoryAd />
+          
           <div className={styles.productsGrid}>
             {products.map((product) => (
               <ProductCard key={product._id} product={product} />
             ))}
           </div>
-        ) : (
-          <div className={styles.emptyResults}>
-            <p className={styles.emptyResultsText}>
-              {enCommon.common.notFound}
-            </p>
-          </div>
-        )}
-        
-        {/* Pagination */}
-        {pagination.totalPages > 1 && (
-          <ClientPagination 
-            pagination={pagination}
-            searchParams={{
-              category,
-              minDiscount,
-              search,
-              sortBy
-            }}
-          />
-        )}
+          
+          {products.length > 0 && (
+            <>
+              <ContentAd />
+              <ClientPagination pagination={pagination} searchParams={searchParams} />
+            </>
+          )}
+          
+          {products.length === 0 && (
+            <div className={styles.noProducts}>
+              <h2>No products found</h2>
+              <p>Try adjusting your filters or search terms</p>
+            </div>
+          )}
+        </main>
       </div>
     </div>
   );

@@ -126,24 +126,6 @@
   gap: 1.5rem;
 }
 
-@media (min-width: 640px) {
-  .productsGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 768px) {
-  .productsGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .productsGrid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
 .noProductsMessage {
   color: #718096;
   padding: 2.5rem 0;
@@ -417,4 +399,194 @@
 
 .darkButton:hover {
   background-color: #2d3748;
+}
+
+/* Responsive Design */
+/* Very small screens (320px and up) */
+@media (min-width: 320px) {
+  .container {
+    gap: 2rem;
+  }
+  
+  .heroContainer {
+    padding: 2rem 1rem;
+  }
+  
+  .heroTitle {
+    font-size: 1.5rem;
+  }
+  
+  .heroDescription {
+    font-size: 1rem;
+  }
+  
+  .sectionTitle {
+    font-size: 1.25rem;
+  }
+  
+  .ctaTitle {
+    font-size: 1.25rem;
+  }
+  
+  .ctaSection {
+    padding: 1.5rem;
+  }
+  
+  .productsGrid {
+    gap: 1rem;
+  }
+  
+  .sectionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+/* Small mobile devices (375px and up) */
+@media (min-width: 375px) {
+  .heroContainer {
+    padding: 2.5rem 1.25rem;
+  }
+  
+  .heroTitle {
+    font-size: 1.75rem;
+  }
+  
+  .heroDescription {
+    font-size: 1.05rem;
+  }
+  
+  .sectionTitle {
+    font-size: 1.35rem;
+  }
+  
+  .ctaTitle {
+    font-size: 1.35rem;
+  }
+  
+  .ctaSection {
+    padding: 1.75rem;
+  }
+  
+  .productsGrid {
+    gap: 1.25rem;
+  }
+}
+
+/* Standard mobile devices (640px and up) */
+@media (min-width: 640px) {
+  .container {
+    gap: 2.5rem;
+  }
+  
+  .heroContainer {
+    padding: 3rem 1.5rem;
+  }
+  
+  .heroTitle {
+    font-size: 2rem;
+  }
+  
+  .heroDescription {
+    font-size: 1.1rem;
+  }
+  
+  .sectionTitle {
+    font-size: 1.4rem;
+  }
+  
+  .ctaTitle {
+    font-size: 1.4rem;
+  }
+  
+  .ctaSection {
+    padding: 2rem;
+  }
+  
+  .productsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .sectionHeader {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Medium tablets (768px and up) */
+@media (min-width: 768px) {
+  .container {
+    gap: 3rem;
+  }
+  
+  .heroContainer {
+    padding: 3.5rem 1.75rem;
+  }
+  
+  .heroTitle {
+    font-size: 2.125rem;
+  }
+  
+  .heroDescription {
+    font-size: 1.125rem;
+  }
+  
+  .sectionTitle {
+    font-size: 1.45rem;
+  }
+  
+  .ctaTitle {
+    font-size: 1.45rem;
+  }
+  
+  .productsGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+/* Large tablets and small laptops (1024px and up) */
+@media (min-width: 1024px) {
+  .heroContainer {
+    padding: 4rem 2rem;
+  }
+  
+  .heroTitle {
+    font-size: 2.25rem;
+  }
+  
+  .sectionTitle {
+    font-size: 1.5rem;
+  }
+  
+  .ctaTitle {
+    font-size: 1.5rem;
+  }
+  
+  .productsGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* Desktop and larger screens (1280px and up) */
+@media (min-width: 1280px) {
+  .heroContainer {
+    padding: 4rem 2rem;
+  }
+  
+  .productsGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* Extra large screens (1536px and up) */
+@media (min-width: 1536px) {
+  .productsGrid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2rem;
+  }
 } 
