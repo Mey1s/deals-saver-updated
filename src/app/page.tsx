@@ -67,9 +67,9 @@ export default async function Home() {
     <main className={styles.container}>
       {/* Hero Section */}
       <HeroSection 
-        title={t.findAmazingDeals}
+        title="Find Amazing Deals"
         description={t.discoverDiscounts}
-        buttonText={t.browseAllDeals}
+        buttonText="Browse All Deals"
       />
 
       {/* Featured Products */}
@@ -108,11 +108,11 @@ export default async function Home() {
       {/* New Products */}
       <section aria-labelledby="new-items-title">
         <div className={styles.sectionHeader}>
-          <h2 id="new-items-title" className={styles.sectionTitle}>{t.newItems}</h2>
+          <h2 id="new-items-title" className={styles.sectionTitle}>New Products</h2>
           <Link 
             href="/products?sortBy=newest" 
             className={styles.viewAllLink}
-            aria-label={`${t.viewAll} ${t.newItems.toLowerCase()}`}
+            aria-label={`${t.viewAll} new products`}
           >
             {t.viewAll}
           </Link>
@@ -129,20 +129,20 @@ export default async function Home() {
             ))}
           </div>
         ) : (
-          <p 
-            className={styles.noProductsMessage}
-            role="status"
-          >
-            {t.noNewProducts}
-          </p>
+                  <p 
+          className={styles.noProductsMessage}
+          role="status"
+        >
+          No new products found. Check back soon!
+        </p>
         )}
       </section>
 
       {/* Call to Action */}
       <CtaSection
-        titleText={t.neverMissDeal}
-        descriptionText={t.joinCommunity}
-        buttonText={t.exploreAllDeals}
+        titleText="Never Miss a Deal"
+        descriptionText="Join our community to get notified about the best deals as soon as they're available."
+        buttonText="Explore All Deals"
       />
     </main>
   );

@@ -94,11 +94,15 @@ export default function RootLayout({
           src="https://cdn.jsdelivr.net/npm/focus-visible@5.2.0/dist/focus-visible.min.js"
           defer
         ></script>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5890310766382734"
-          crossOrigin="anonymous"
-        ></script>
+        {/* Google AdSense - only load in production with valid client ID */}
+        {process.env.NODE_ENV === "production" &&
+          process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && (
+            <script
+              async
+              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`}
+              crossOrigin="anonymous"
+            />
+          )}
       </body>
     </html>
   );
