@@ -11,7 +11,8 @@
     "start:4000": "next start -p 4000",
     "lint": "next lint",
     "deals:crawl": "tsx src/scripts/comprehensiveAmazonCrawler.ts",
-    "deals:api": "tsx src/scripts/amazonAPI.ts"
+    "deals:api": "tsx src/scripts/amazonAPI.ts",
+    "verify:ads": "node scripts/verify-ads-txt.js"
   },
   "dependencies": {
     "@types/mongoose": "^5.11.96",

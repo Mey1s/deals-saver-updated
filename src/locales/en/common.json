@@ -85,5 +85,28 @@
     "imageError": "Image not available",
     "reviews": "reviews",
     "expiresAt": "Expires"
+  },
+  "consent": {
+    "title": "Cookie Consent",
+    "description": "We use cookies and similar technologies to provide, protect, and improve our services. This includes analytics to understand how you use our website and personalized advertising.",
+    "legalNotice": "By clicking 'Accept All', you consent to our use of cookies. You can change your preferences at any time by clicking 'Manage Options'.",
+    "acceptAll": "Accept All",
+    "necessaryOnly": "Necessary Only",
+    "manageOptions": "Manage Options",
+    "close": "Close",
+    "customizePreferences": "Customize Your Preferences",
+    "savePreferences": "Save Preferences",
+    "necessary": {
+      "title": "Necessary Cookies",
+      "description": "These cookies are essential for the website to function properly and cannot be disabled. They do not store any personal information."
+    },
+    "analytics": {
+      "title": "Analytics Cookies",
+      "description": "These cookies help us understand how visitors interact with our website by collecting and reporting information anonymously."
+    },
+    "marketing": {
+      "title": "Marketing Cookies",
+      "description": "These cookies are used to deliver personalized advertisements and track the effectiveness of our marketing campaigns."
+    }
   }
 } 

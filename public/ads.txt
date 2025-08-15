@@ -1,0 +1,17 @@
+# ads.txt file for Deal Whisperer
+# This file helps prevent unauthorized inventory sales
+
+# Google AdSense
+google.com, ca-pub-5890310766382734 DIRECT, f08c47fec0942fa0
+
+# Example format for when you get your actual AdSense publisher ID:
+# google.com, ca-pub-5890310766382734, DIRECT, f08c47fec0942fa0
+
+# Additional ad networks can be added here as needed
+# Example:
+# example-adnetwork.com, 12345, DIRECT, abc123def456
+
+# Instructions:
+# 1. Replace pub-XXXXXXXXXXXXXXXX with your actual Google AdSense publisher ID
+# 2. Add other ad networks as needed
+# 3. Keep this file in the public directory so it's accessible at deal-whisperer.com/ads.txt

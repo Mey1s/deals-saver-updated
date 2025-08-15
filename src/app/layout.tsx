@@ -14,6 +14,7 @@ import AriaEnhancer from "@/components/AriaEnhancer";
 import { I18nProvider } from "@/components/I18nProvider";
 import { Suspense } from "react";
 import { HeaderAd, FooterAd } from "@/components/ads";
+import { GoogleCMP } from "@/components/consent";
 
 // Import translations to use in metadata
 import enCommon from "@/locales/en/common.json";
@@ -81,6 +82,8 @@ export default function RootLayout({
               </div>
               <FooterAd />
               <Footer />
+              {/* Google CMP - Cookie Consent Management */}
+              <GoogleCMP variant="3-choices" showManageOptions={true} />
               {/* A11yValidator is disabled in production mode via its internal logic */}
               {process.env.NODE_ENV !== "production" && <A11yValidator />}
             </ThemeProvider>

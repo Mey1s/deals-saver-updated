@@ -85,5 +85,28 @@
     "imageError": "Imagen no disponible",
     "reviews": "reseñas",
     "expiresAt": "Expira"
+  },
+  "consent": {
+    "title": "Consentimiento de Cookies",
+    "description": "Utilizamos cookies y tecnologías similares para proporcionar, proteger y mejorar nuestros servicios. Esto incluye análisis para entender cómo utiliza nuestro sitio web y publicidad personalizada.",
+    "legalNotice": "Al hacer clic en 'Aceptar Todo', usted consiente nuestro uso de cookies. Puede cambiar sus preferencias en cualquier momento haciendo clic en 'Gestionar Opciones'.",
+    "acceptAll": "Aceptar Todo",
+    "necessaryOnly": "Solo Necesarias",
+    "manageOptions": "Gestionar Opciones",
+    "close": "Cerrar",
+    "customizePreferences": "Personalizar Sus Preferencias",
+    "savePreferences": "Guardar Preferencias",
+    "necessary": {
+      "title": "Cookies Necesarias",
+      "description": "Estas cookies son esenciales para el funcionamiento correcto del sitio web y no se pueden desactivar. No almacenan información personal."
+    },
+    "analytics": {
+      "title": "Cookies de Análisis",
+      "description": "Estas cookies nos ayudan a entender cómo los visitantes interactúan con nuestro sitio web recopilando e informando información de forma anónima."
+    },
+    "marketing": {
+      "title": "Cookies de Marketing",
+      "description": "Estas cookies se utilizan para entregar anuncios personalizados y rastrear la efectividad de nuestras campañas de marketing."
+    }
   }
 } 

@@ -20,6 +20,13 @@ A modern, accessible, and monetized Amazon deals website built with Next.js, Typ
 - **Ad Performance Tracking**: Analytics and revenue monitoring
 - **Responsive Ad Units**: Optimized for all device sizes
 
+### Privacy & Compliance Features
+- **Google-Certified CMP**: Consent Management Platform for GDPR compliance
+- **Cookie Consent**: Granular consent options for analytics and marketing
+- **EEA Detection**: Automatic detection of European Economic Area users
+- **Consent Tracking**: Persistent user consent preferences
+- **Google Analytics Integration**: Privacy-compliant analytics tracking
+
 ## 🚀 Quick Start
 
 ### Prerequisites
@@ -96,6 +103,12 @@ A modern, accessible, and monetized Amazon deals website built with Next.js, Typ
    NEXT_PUBLIC_ADSENSE_CATEGORY_SLOT=1234567895
    ```
 
+4. **Configure ads.txt File**
+   Update `public/ads.txt` with your actual Google AdSense publisher ID:
+   ```
+   google.com, pub-YOUR_ACTUAL_PUBLISHER_ID, DIRECT, f08c47fec0942fa0
+   ```
+
 ### Amazon Affiliate Program
 
 1. **Join Amazon Associates**
@@ -106,6 +119,94 @@ A modern, accessible, and monetized Amazon deals website built with Next.js, Typ
 2. **Configure Affiliate Links**
    - Add your affiliate tag to environment variables
    - Links will automatically include your tag for commission tracking
+
+### ads.txt File Setup
+
+The `ads.txt` file is required by Google AdSense and other ad networks to verify authorized sellers of your ad inventory.
+
+1. **Get Your Publisher ID**
+   - Log into your Google AdSense account
+   - Find your publisher ID (format: pub-1234567890123456)
+
+2. **Update ads.txt**
+   - Replace `pub-XXXXXXXXXXXXXXXX` in `public/ads.txt` with your actual publisher ID
+   - The file should be accessible at `deal-whisperer.com/ads.txt`
+
+3. **Verify Setup**
+   - Visit `deal-whisperer.com/ads.txt` to ensure it's accessible
+   - Google will automatically crawl this file within 24-48 hours
+
+**Example ads.txt content:**
+```
+google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
+```
+
+## 🍪 Consent Management Platform (CMP)
+
+### Google-Certified CMP Implementation
+
+This website includes a Google-certified Consent Management Platform that ensures GDPR compliance and helps avoid ad revenue loss.
+
+#### Features
+
+- **Automatic EEA Detection**: Detects users from European Economic Area, UK, and Switzerland
+- **Granular Consent Options**: Separate controls for necessary, analytics, and marketing cookies
+- **Google Analytics Integration**: Privacy-compliant analytics tracking
+- **Persistent Preferences**: Remembers user consent choices
+- **Multi-language Support**: Consent messages in English, Hebrew, and Spanish
+
+#### Consent Variants
+
+1. **2-Choice Banner** (Accept All + Manage Options)
+   ```typescript
+   <GoogleCMP variant="2-choices" showManageOptions={true} />
+   ```
+
+2. **3-Choice Banner** (Accept All + Necessary Only + Manage Options)
+   ```typescript
+   <GoogleCMP variant="3-choices" showManageOptions={true} />
+   ```
+
+#### Consent Categories
+
+- **Necessary Cookies**: Essential for website functionality (always enabled)
+- **Analytics Cookies**: Help understand user behavior and improve the site
+- **Marketing Cookies**: Used for personalized advertising and tracking
+
+#### Implementation
+
+The CMP is automatically integrated into the main layout and will:
+
+1. **Detect EEA Users**: Automatically show consent banner to European users
+2. **Set Default Consent**: Initialize with denied consent for analytics and marketing
+3. **Update Google Services**: Automatically configure Google Analytics and AdSense
+4. **Track Consent Changes**: Log consent updates for compliance reporting
+
+#### Customization
+
+You can customize the CMP behavior:
+
+```typescript
+// Custom consent handler
+const handleConsentChange = (preferences) => {
+  console.log('User consent preferences:', preferences);
+  // Custom logic here
+};
+
+<GoogleCMP 
+  variant="3-choices" 
+  showManageOptions={true}
+  onConsentChange={handleConsentChange}
+/>
+```
+
+### Privacy Compliance
+
+- **GDPR Compliant**: Meets European privacy regulations
+- **CCPA Ready**: Compatible with California privacy laws
+- **Cookie Transparency**: Clear information about cookie usage
+- **User Control**: Easy access to change consent preferences
+- **Data Minimization**: Only collects necessary data
 
 ## 🏗️ Project Structure
 
@@ -120,6 +221,10 @@ src/
 │   │   ├── AdSense.tsx   # Google AdSense integration
 │   │   ├── AdManager.tsx # Ad placement management
 │   │   └── AffiliateAd.tsx # Affiliate marketing ads
+│   ├── consent/          # Consent management
+│   │   ├── ConsentManager.tsx # Main consent component
+│   │   ├── GoogleCMP.tsx # Google-certified CMP
+│   │   └── ConsentBanner.tsx # Reusable consent banners
 │   ├── products/         # Product-related components
 │   └── ui/               # Reusable UI components
 ├── lib/                   # Utility libraries
@@ -131,6 +236,8 @@ src/
 │   ├── he/               # Hebrew translations
 │   └── es/               # Spanish translations
 └── types/                # TypeScript type definitions
+    ├── ads.d.ts          # Ad system types
+    └── consent.d.ts      # Consent management types
 ```
 
 ## 🎨 Ad System Architecture
@@ -172,13 +279,13 @@ src/
 
 ## 🌐 Internationalization
 
-The site supports three languages with full ad system translation:
+The site supports three languages with full ad system and consent management translation:
 
 - **English** (`en`): Default language
 - **Hebrew** (`he`): Right-to-left support
 - **Spanish** (`es`): Latin American market
 
-Ad-related translations are included in all language files under the `ads` namespace.
+Ad-related and consent-related translations are included in all language files under the `ads` and `consent` namespaces.
 
 ## 🔧 Configuration
 
@@ -218,6 +325,21 @@ interface AdPerformance {
 }
 ```
 
+### Consent Management
+
+Configure consent behavior:
+
+```typescript
+// Custom consent configuration
+const consentConfig = {
+  variant: '3-choices', // or '2-choices'
+  showManageOptions: true,
+  onConsentChange: (preferences) => {
+    // Handle consent changes
+  }
+};
+```
+
 ## 📈 Revenue Optimization
 
 ### Best Practices
@@ -241,6 +363,11 @@ interface AdPerformance {
    - Regular CTR analysis
    - Revenue tracking
    - A/B testing of placements
+
+5. **Privacy Compliance**
+   - Proper consent management
+   - GDPR compliance
+   - Transparent data practices
 
 ### Revenue Streams
 
@@ -274,10 +401,14 @@ interface AdPerformance {
 - [ ] Google AdSense account approved
 - [ ] All ad slots configured
 - [ ] Environment variables set
+- [ ] ads.txt file configured with your publisher ID
 - [ ] Performance monitoring enabled
 - [ ] Analytics tracking configured
 - [ ] Mobile responsiveness tested
 - [ ] Accessibility compliance verified
+- [ ] GDPR compliance implemented
+- [ ] Consent management tested
+- [ ] Privacy policy updated
 
 ## 🤝 Contributing
 
@@ -305,12 +436,15 @@ For support and questions:
 - Click-through rates
 - Revenue monitoring
 - Performance metrics
+- Consent tracking
+- Privacy compliance reporting
 
 ### Recommended Tools
 - Google Analytics 4
 - Google Search Console
 - Vercel Analytics
 - Custom performance monitoring
+- Privacy compliance tools
 
 ---
 
