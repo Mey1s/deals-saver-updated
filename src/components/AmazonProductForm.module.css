@@ -107,6 +107,113 @@ html[data-theme="dark"] .darkForm,
   margin-top: 1rem;
 }
 
+/* Responsive design improvements */
+@media (max-width: 640px) {
+  .formContainer {
+    padding: 1rem;
+    margin: 0.5rem;
+  }
+  
+  .formTitle {
+    font-size: 1.125rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .formGrid {
+    gap: 1rem;
+  }
+  
+  .priceGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .input,
+  .textarea,
+  .select {
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 0.75rem;
+  }
+  
+  .affiliateLinkContainer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+  
+  .affiliateLinkButtons {
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  
+  .addLinkButton,
+  .removeLinkButton {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .formContainer {
+    padding: 0.75rem;
+    margin: 0.25rem;
+  }
+  
+  .formTitle {
+    font-size: 1rem;
+  }
+  
+  .formGrid {
+    gap: 0.75rem;
+  }
+  
+  .label {
+    font-size: 0.8rem;
+  }
+  
+  .helpText {
+    font-size: 0.7rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .formContainer {
+    padding: 2rem;
+  }
+  
+  .formGrid {
+    gap: 2rem;
+  }
+  
+  .priceGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .formContainer {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .formGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  
+  /* Make certain fields span full width */
+  .formGrid > div:nth-child(1), /* Title */
+  .formGrid > div:nth-child(2), /* Description */
+  .formGrid > div:nth-child(6), /* Image URLs */
+  .formGrid > div:nth-child(7), /* Video URLs */
+  .formGrid > div:nth-child(8), /* Affiliate Link */
+  .formGrid > div:nth-child(9)  /* Submit Button */ {
+    grid-column: 1 / -1;
+  }
+}
+
 /* Price grid layout */
 .priceGrid {
   display: grid;

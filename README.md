@@ -141,6 +141,32 @@ The `ads.txt` file is required by Google AdSense and other ad networks to verify
 google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
 ```
 
+## 📱 Responsive Design
+
+The website is fully responsive and optimized for all device types:
+
+### Mobile Optimizations
+- **Touch-Friendly**: 44px minimum touch targets
+- **iOS Zoom Prevention**: 16px font size for inputs
+- **Mobile Menu**: Slide-in navigation with proper z-index (1001)
+- **Responsive Typography**: Scalable font sizes across breakpoints
+
+### Breakpoints
+- **Extra Small**: 320px - 479px (Very small phones)
+- **Small**: 480px - 639px (Small phones)
+- **Medium**: 640px - 767px (Large phones/Small tablets)
+- **Large**: 768px - 1023px (Tablets)
+- **Extra Large**: 1024px+ (Desktop)
+
+### Key Features
+- **Mobile-First Design**: Progressive enhancement approach
+- **Flexible Grid System**: Responsive layouts for all components
+- **Touch Optimizations**: Enhanced mobile interaction
+- **Performance**: Optimized for mobile networks
+- **Internationalization**: Complete translation support (English, Hebrew, Spanish)
+
+For detailed responsive design documentation, see [RESPONSIVE_DESIGN.md](docs/RESPONSIVE_DESIGN.md).
+
 ## 🍪 Consent Management Platform (CMP)
 
 ### Google-Certified CMP Implementation

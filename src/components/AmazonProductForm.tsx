@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useId } from 'react';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'react-i18next';
 import { nanoid } from 'nanoid';
 import { useTheme } from '@/components/ThemeProvider';
 import styles from './AmazonProductForm.module.css';
@@ -159,7 +159,7 @@ export default function AmazonProductForm() {
       
       // Make sure we have a valid link
       if (!formattedLink) {
-        throw new Error(t('form.validAffiliateLink') || 'Please provide a valid affiliate link');
+        throw new Error(t('common.form.validAffiliateLink') || 'Please provide a valid affiliate link');
       }
       
       // Filter out empty video URLs
@@ -170,13 +170,13 @@ export default function AmazonProductForm() {
       
       // Make sure we have at least one image
       if (imageUrls.length === 0) {
-        throw new Error(t('form.validImageUrl') || 'Please provide at least one image URL');
+        throw new Error(t('common.form.validImageUrl') || 'Please provide at least one image URL');
       }
       
       // Extract ASIN from the link and calculate discount
       const asin = extractAsin(formattedLink);
       if (!asin) {
-        throw new Error(t('form.validAffiliateLink') || 'Please provide a valid affiliate link');
+        throw new Error(t('common.form.validAffiliateLink') || 'Please provide a valid affiliate link');
       }
       const discount = calculateDiscount(formData.price, formData.originalPrice);
       
@@ -202,7 +202,7 @@ export default function AmazonProductForm() {
       });
 
       if (response.ok) {
-        setMessage({ type: 'success', text: t('form.productAddedSuccess') || 'Product added successfully!' });
+        setMessage({ type: 'success', text: t('common.form.productAddedSuccess') || 'Product added successfully!' });
         // Reset form
         setFormData({
           title: '',
@@ -271,7 +271,7 @@ export default function AmazonProductForm() {
         className={`${styles.formTitle} ${isDark ? styles.darkFormTitle : styles.lightFormTitle}`}
         style={formTitleStyle}
       >
-        {t('form.addAmazonProduct')}
+        {t('common.form.addAmazonProduct')}
       </h2>
       
       {message.text && (
@@ -305,7 +305,7 @@ export default function AmazonProductForm() {
               style={labelStyle}
               htmlFor={titleId}
             >
-              {t('form.productTitle')}
+              {t('common.form.productTitle')}
             </label>
             <input
               id={titleId}
@@ -325,7 +325,7 @@ export default function AmazonProductForm() {
               style={labelStyle}
               htmlFor={descriptionId}
             >
-              {t('form.productDescription')}
+              {t('common.form.productDescription')}
             </label>
             <textarea
               id={descriptionId}
@@ -346,7 +346,7 @@ export default function AmazonProductForm() {
                 style={labelStyle}
                 htmlFor={priceId}
               >
-                {t('form.currentPrice')}
+                {t('common.form.currentPrice')}
               </label>
               <input
                 id={priceId}
@@ -368,7 +368,7 @@ export default function AmazonProductForm() {
                 style={labelStyle}
                 htmlFor={originalPriceId}
               >
-                {t('form.originalPrice')}
+                {t('common.form.originalPrice')}
               </label>
               <input
                 id={originalPriceId}
@@ -391,7 +391,7 @@ export default function AmazonProductForm() {
               id={categoryLabelId}
               htmlFor={categoryId}
             >
-              {t('form.category')}
+              {t('common.form.category')}
             </label>
             <CustomSelect
               options={CATEGORIES.map(cat => ({
@@ -415,7 +415,7 @@ export default function AmazonProductForm() {
               style={labelStyle}
               id={`image-urls-label-${reactId}`}
             >
-              {t('form.imageUrls')}
+              {t('common.form.imageUrls')}
             </label>
             
             {formData.imageUrls.map((url, index) => (
@@ -428,7 +428,7 @@ export default function AmazonProductForm() {
                   placeholder={t('common.placeholderImageUrl') || "https://example.com/image.jpg"}
                   className={`${styles.input} ${isDark ? styles.darkInput : styles.lightInput}`}
                   style={inputStyle}
-                  aria-label={`${t('form.imageUrl')} ${index + 1}`}
+                  aria-label={`${t('common.form.imageUrl')} ${index + 1}`}
                   aria-describedby={imageHelpId}
                 />
                 <div className={styles.affiliateLinkButtons}>
@@ -459,7 +459,7 @@ export default function AmazonProductForm() {
               style={helpTextStyle}
               id={imageHelpId}
             >
-              {t('form.imageUrlHelp') || "Add image URLs for the product (at least one is required)"}
+              {t('common.form.imageUrlHelp') || "Add image URLs for the product (at least one is required)"}
             </p>
           </div>
           
@@ -469,7 +469,7 @@ export default function AmazonProductForm() {
               style={labelStyle}
               id={`video-urls-label-${reactId}`}
             >
-              {t('form.videoUrls')}
+              {t('common.form.videoUrls')}
             </label>
             
             {formData.videoUrls.map((url, index) => (
@@ -481,7 +481,7 @@ export default function AmazonProductForm() {
                   placeholder={t('common.placeholderVideoUrl') || "https://example.com/video.mp4"}
                   className={`${styles.input} ${isDark ? styles.darkInput : styles.lightInput}`}
                   style={inputStyle}
-                  aria-label={`${t('form.videoUrls')} ${index + 1}`}
+                  aria-label={`${t('common.form.videoUrls')} ${index + 1}`}
                   aria-describedby={videoHelpId}
                 />
                 <div className={styles.affiliateLinkButtons}>
@@ -512,7 +512,7 @@ export default function AmazonProductForm() {
               style={helpTextStyle}
               id={videoHelpId}
             >
-              {t('form.videoUrlHelp') || "Optional: Add video URLs for product demonstrations"}
+              {t('common.form.videoUrlHelp') || "Optional: Add video URLs for product demonstrations"}
             </p>
           </div>
           
@@ -522,7 +522,7 @@ export default function AmazonProductForm() {
               style={labelStyle}
               htmlFor={affiliateId}
             >
-              {t('form.amazonAffiliateLink')}
+              {t('common.form.amazonAffiliateLink')}
             </label>
             
             <input
@@ -542,7 +542,7 @@ export default function AmazonProductForm() {
               style={helpTextStyle}
               id={affiliateHelpId}
             >
-              {t('form.affiliateLinkHelp')}
+              {t('common.form.affiliateLinkHelp')}
             </p>
           </div>
           
@@ -552,7 +552,7 @@ export default function AmazonProductForm() {
               disabled={isLoading}
               className={styles.submitButton}
             >
-              {isLoading ? t('form.adding') : t('form.addProduct')}
+              {isLoading ? t('common.form.adding') : t('common.form.addProduct')}
             </button>
           </div>
         </div>
