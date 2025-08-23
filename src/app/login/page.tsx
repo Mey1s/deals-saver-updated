@@ -24,6 +24,11 @@ export default function LoginPage() {
         const data = await res.json().catch(() => ({}));
         throw new Error(data.message || 'Login failed');
       }
+      
+      // Dispatch login event to update header admin status
+      const loginEvent = new CustomEvent('userLoggedIn');
+      window.dispatchEvent(loginEvent);
+      
       router.replace('/admin/add-product');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed');

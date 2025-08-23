@@ -105,6 +105,23 @@ function Header() {
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const [isAdmin, setIsAdmin] = useState(false);
 
+  // Function to check admin status
+  const checkAdminStatus = useCallback(() => {
+    fetch('/api/auth/session')
+      .then((r) => r.json())
+      .then((data) => {
+        // Only log in development
+        if (process.env.NODE_ENV === 'development') {
+          console.log('[Header] Session data:', data);
+        }
+        setIsAdmin(Boolean(data?.isAdmin));
+      })
+      .catch((error) => {
+        console.error('[Header] Session check failed:', error);
+        setIsAdmin(false);
+      });
+  }, []);
+
   // Only run client-side code after mount
   useEffect(() => {
     setMounted(true);
@@ -121,11 +138,18 @@ function Header() {
     const query = searchParams.get('search') || '';
     setSearchQuery(query);
 
-    // Check admin session
-    fetch('/api/auth/session')
-      .then((r) => r.json())
-      .then((d) => setIsAdmin(Boolean(d?.isAdmin)))
-      .catch(() => setIsAdmin(false));
+    // Check admin session on mount
+    checkAdminStatus();
+
+    // Listen for login events to refresh admin status
+    const handleLoginEvent = () => {
+      if (process.env.NODE_ENV === 'development') {
+        console.log('[Header] Login event detected, refreshing admin status');
+      }
+      checkAdminStatus();
+    };
+
+    window.addEventListener('userLoggedIn', handleLoginEvent);
     
     // Set up scroll handler with proper cleanup
     const handleScroll = () => {
@@ -187,6 +211,7 @@ function Header() {
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('languageChange', handleCustomLanguageChange);
+      window.removeEventListener('userLoggedIn', handleLoginEvent);
       document.removeEventListener('mousedown', handleClickOutside);
       window.removeEventListener('resize', handleResize);
       i18n.off('languageChanged', handleLanguageChanged);
