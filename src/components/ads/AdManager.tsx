@@ -2,6 +2,7 @@
 
 import { useTranslation } from 'react-i18next';
 import { AdSense } from './AdSense';
+import { shouldShowAds } from '@/lib/utils/adsConfig';
 import styles from './AdManager.module.css';
 
 interface AdManagerProps {
@@ -48,6 +49,11 @@ export function AdManager({ position, className = '', testMode = false }: AdMana
   };
 
   const config = adConfigs[position];
+
+  // Don't show ads if SHOW_ADS environment variable is set to false
+  if (!shouldShowAds()) {
+    return null;
+  }
 
   // Don't show ads in development unless test mode is enabled
   if (process.env.NODE_ENV === 'development' && !testMode) {

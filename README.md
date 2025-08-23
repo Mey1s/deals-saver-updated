@@ -53,6 +53,9 @@ A modern, accessible, and monetized Amazon deals website built with Next.js, Typ
    # Database
    MONGODB_URI=your_mongodb_connection_string
    
+   # Advertisement Configuration
+   NEXT_PUBLIC_SHOW_ADS=true  # Set to 'false' to hide all advertisements
+   
    # Google AdSense (for monetization)
    NEXT_PUBLIC_ADSENSE_CLIENT_ID=ca-pub-XXXXXXXXXXXXXXXX
    NEXT_PUBLIC_ADSENSE_HEADER_SLOT=1234567890
@@ -314,6 +317,28 @@ The site supports three languages with full ad system and consent management tra
 Ad-related and consent-related translations are included in all language files under the `ads` and `consent` namespaces.
 
 ## 🔧 Configuration
+
+### Advertisement Control
+
+You can globally enable or disable all advertisements on your website using the `NEXT_PUBLIC_SHOW_ADS` environment variable:
+
+```env
+# Show all advertisements (default)
+NEXT_PUBLIC_SHOW_ADS=true
+
+# Hide all advertisements
+NEXT_PUBLIC_SHOW_ADS=false
+```
+
+**How it works:**
+- When set to `false`, all ad components (Google AdSense, affiliate ads) will be hidden
+- The Google AdSense script will not be loaded
+- No ad-related network requests will be made
+- Useful for:
+  - Development/testing environments
+  - Temporarily disabling ads
+  - Creating ad-free versions of the site
+  - A/B testing with and without ads
 
 ### Ad Testing Mode
 

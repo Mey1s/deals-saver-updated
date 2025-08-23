@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ExternalLink, Star, Tag, Clock } from 'lucide-react';
+import { shouldShowAds } from '@/lib/utils/adsConfig';
 import styles from './AffiliateAd.module.css';
 
 interface AffiliateAdProps {
@@ -40,6 +41,11 @@ export function AffiliateAd({
 }: AffiliateAdProps) {
   const { t } = useTranslation('common');
   const [imageError, setImageError] = useState(false);
+
+  // Don't show affiliate ads if SHOW_ADS environment variable is set to false
+  if (!shouldShowAds()) {
+    return null;
+  }
 
   const handleImageError = () => {
     setImageError(true);

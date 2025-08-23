@@ -15,6 +15,7 @@ import { I18nProvider } from "@/components/I18nProvider";
 import { Suspense } from "react";
 import { HeaderAd, FooterAd } from "@/components/ads";
 import { GoogleCMP } from "@/components/consent";
+import { shouldShowAds } from "@/lib/utils/adsConfig";
 
 // Import translations to use in metadata
 import enCommon from "@/locales/en/common.json";
@@ -50,8 +51,7 @@ export default function RootLayout({
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* Google AdSense */}
-        {process.env.NODE_ENV === "production" &&
-          process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && (
+        {shouldShowAds() && (
             <script
               async
               src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`}
@@ -97,9 +97,8 @@ export default function RootLayout({
           src="https://cdn.jsdelivr.net/npm/focus-visible@5.2.0/dist/focus-visible.min.js"
           defer
         ></script>
-        {/* Google AdSense - only load in production with valid client ID */}
-        {process.env.NODE_ENV === "production" &&
-          process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && (
+        {/* Google AdSense - only load when ads are enabled */}
+        {shouldShowAds() && (
             <script
               async
               src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`}
