@@ -3,6 +3,9 @@
   flex-shrink: 0;
   z-index: 30;
   transition: all 0.3s ease;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: hidden; /* Prevent horizontal overflow */
 }
 
 /* Mobile filter toggle button - hidden by default */
@@ -45,6 +48,10 @@
   margin-bottom: 1.5rem;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   transition: background-color 0.2s, border-color 0.2s;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden; /* Prevent horizontal overflow */
 }
 
 .filterContainer.dark {
@@ -216,9 +223,11 @@
   max-width: 350px;
   height: 100%;
   overflow-y: auto;
+  overflow-x: hidden; /* Prevent horizontal overflow */
   padding: 1rem;
   transform: translateX(-100%);
   transition: transform 0.3s ease, background-color 0.2s;
+  box-sizing: border-box;
 }
 
 .mobileSidebarContent.dark {
@@ -367,8 +376,8 @@
 }
 
 /* Mobile-first approach - default state for small screens */
-/* Very small screens (320px and up) */
-@media (min-width: 320px) {
+/* Base mobile styles - up to 767px */
+@media (max-width: 767px) {
   /* Show mobile components */
   .mobileSidebar {
     display: flex;
@@ -378,22 +387,71 @@
   .filtersToggle {
     display: flex;
     padding: 0.75rem;
-    margin-bottom: 0.75rem;
-  }
-  
-  .filtersToggleText {
-    font-size: 0.875rem;
+    margin: 0 0 0.75rem 0; /* Remove horizontal margins */
+    width: 100%;
+    box-sizing: border-box;
   }
   
   /* Hide desktop sidebar */
   .sidebar {
     display: none;
   }
+}
+
+/* Very small screens (320px and up) */
+@media (min-width: 320px) and (max-width: 374px) {
+  .filtersToggle {
+    padding: 0.625rem;
+    margin-bottom: 0.625rem;
+  }
+  
+  .filtersToggleText {
+    font-size: 0.8rem;
+  }
+  
+  .mobileSidebarContent {
+    width: 95%;
+    max-width: 280px;
+    padding: 0.625rem;
+  }
+  
+  .mobileSidebarTitle {
+    font-size: 0.95rem;
+  }
+  
+  .filterContainer {
+    padding: 0.875rem;
+    margin-bottom: 0.875rem;
+  }
+  
+  .filterHeading {
+    font-size: 0.85rem;
+    margin-bottom: 0.625rem;
+  }
+  
+  .filterLabel {
+    font-size: 0.75rem;
+    padding: 0.15rem 0;
+  }
+}
+
+/* Small mobile devices (375px to 639px) */
+@media (min-width: 375px) and (max-width: 639px) {
+  .filtersToggle {
+    padding: 0.75rem;
+    margin: 0 0 0.75rem 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .filtersToggleText {
+    font-size: 0.875rem;
+  }
   
   .mobileSidebarContent {
     width: 90%;
-    max-width: 300px;
-    padding: 0.75rem;
+    max-width: 320px;
+    padding: 0.875rem;
   }
   
   .mobileSidebarTitle {
@@ -416,40 +474,13 @@
   }
 }
 
-/* Small mobile devices (375px and up) */
-@media (min-width: 375px) {
+/* Large mobile devices and small tablets (640px to 767px) */
+@media (min-width: 640px) and (max-width: 767px) {
   .filtersToggle {
     padding: 0.875rem;
-    margin-bottom: 0.875rem;
-  }
-  
-  .mobileSidebarContent {
-    width: 88%;
-    max-width: 320px;
-    padding: 0.875rem;
-  }
-  
-  .filterContainer {
-    padding: 1.25rem;
-    margin-bottom: 1.25rem;
-  }
-  
-  .filterHeading {
-    font-size: 0.95rem;
-    margin-bottom: 0.875rem;
-  }
-  
-  .filterLabel {
-    font-size: 0.825rem;
-    padding: 0.25rem 0;
-  }
-}
-
-/* Standard mobile devices (640px and up) */
-@media (min-width: 640px) {
-  .filtersToggle {
-    padding: 1rem;
-    margin-bottom: 1rem;
+    margin: 0 0 0.875rem 0;
+    width: 100%;
+    box-sizing: border-box;
   }
   
   .filtersToggleText {
@@ -467,18 +498,18 @@
   }
   
   .filterContainer {
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
   }
   
   .filterHeading {
-    font-size: 1rem;
-    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    margin-bottom: 0.875rem;
   }
   
   .filterLabel {
-    font-size: 0.875rem;
-    padding: 0.25rem 0;
+    font-size: 0.825rem;
+    padding: 0.225rem 0;
   }
 }
 

@@ -159,14 +159,14 @@ export function ClientFilters({
   // Create Filter Sections
   const createFilterSection = (title: string, sectionKey: string, content: React.ReactNode) => (
     <div className={filterContainerClass}>
-      <h3 className={filterHeadingClass}>
+      <h2 className={filterHeadingClass}>
         {t(title)}
         <ChevronDownIcon 
           className={`${styles.collapseIcon} ${theme === 'dark' ? styles.dark : ''} ${collapsedSections[sectionKey] ? styles.collapsed : ''}`} 
           collapsed={collapsedSections[sectionKey]} 
           onClick={() => toggleSection(sectionKey)} 
         />
-      </h3>
+      </h2>
       {!collapsedSections[sectionKey] && content}
     </div>
   );
@@ -183,6 +183,7 @@ export function ClientFilters({
             color: !initialCategory ? (theme === 'dark' ? '#60a5fa' : '#3b82f6') : ''
           }}
           onClick={() => setMobileFiltersOpen(false)}
+          aria-label={`Filter by ${t('common.allCategories')}`}
         >
           {t('common.allCategories')}
         </Link>
@@ -197,6 +198,7 @@ export function ClientFilters({
               color: initialCategory === cat ? (theme === 'dark' ? '#60a5fa' : '#3b82f6') : ''
             }}
             onClick={() => setMobileFiltersOpen(false)}
+            aria-label={`Filter by category: ${decodeHtmlEntities(t(`common.${cat.toLowerCase()}`, cat))}`}
           >
             {decodeHtmlEntities(t(`common.${cat.toLowerCase()}`, cat))}
           </Link>
@@ -218,6 +220,7 @@ export function ClientFilters({
               color: initialDiscount === discount.toString() ? (theme === 'dark' ? '#60a5fa' : '#3b82f6') : ''
             }}
             onClick={() => setMobileFiltersOpen(false)}
+            aria-label={`Filter by discount: ${discount > 0 ? `${discount}% or more` : t('common.any')}`}
           >
             {discount > 0 ? `${discount}%+` : t('common.any')}
           </Link>
@@ -244,6 +247,7 @@ export function ClientFilters({
               color: initialSortBy === sort.value ? (theme === 'dark' ? '#60a5fa' : '#3b82f6') : ''
             }}
             onClick={() => setMobileFiltersOpen(false)}
+            aria-label={`Sort by: ${sort.label}`}
           >
             {sort.label}
           </Link>
@@ -284,7 +288,7 @@ export function ClientFilters({
             <button 
               className={closeButtonClass}
               onClick={() => setMobileFiltersOpen(false)}
-              aria-label="Close filters"
+              aria-label={t('common.closeFilters')}
             >
               <CloseIcon className={`${styles.closeIcon} ${theme === 'dark' ? styles.dark : ''}`} />
             </button>

@@ -5,6 +5,9 @@
   padding: 0 1rem;
   max-width: 1280px;
   margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden; /* Prevent horizontal overflow */
 }
 
 .productsContent {
@@ -120,12 +123,46 @@
 @media (min-width: 1280px) {
   .container {
     padding: 0;
-    max-width: 1280px;
+  }
+}
+
+/* Additional responsive layout styles */
+.mainContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sidebar {
+  width: 100%;
+  order: 1;
+}
+
+.productsSection {
+  width: 100%;
+  order: 2;
+}
+
+/* Tablet and desktop layout adjustments */
+@media (min-width: 768px) {
+  .mainContent {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
   }
   
-  .productsGrid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    order: 1;
+  }
+  
+  .productsSection {
+    flex: 1;
+    order: 2;
+    min-width: 0; /* Prevent flex item from overflowing */
   }
 }
 

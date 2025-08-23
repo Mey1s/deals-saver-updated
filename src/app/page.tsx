@@ -67,9 +67,9 @@ export default async function Home() {
     <main className={styles.container}>
       {/* Hero Section */}
       <HeroSection 
-        title="Find Amazing Deals"
+        title={t.findAmazingDeals}
         description={t.discoverDiscounts}
-        buttonText="Browse All Deals"
+        buttonText={t.browseAllDeals}
       />
 
       {/* Featured Products */}
@@ -140,9 +140,9 @@ export default async function Home() {
 
       {/* Call to Action */}
       <CtaSection
-        titleText="Never Miss a Deal"
+        titleText={t.neverMissADeal}
         descriptionText="Join our community to get notified about the best deals as soon as they're available."
-        buttonText="Explore All Deals"
+        buttonText={t.exploreAllDeals}
       />
     </main>
   );
