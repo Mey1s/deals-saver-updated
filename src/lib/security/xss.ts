@@ -156,8 +156,17 @@ export function safeUrl(url: string): string {
     return '';
   }
   
+  // Allow relative URLs (starting with / or no protocol)
+  if (url.startsWith('/') || !url.includes('://')) {
+    // For relative URLs, just check for dangerous patterns
+    if (containsXss(url)) {
+      return '';
+    }
+    return url;
+  }
+  
   try {
-    // Validate URL format
+    // Validate URL format for absolute URLs
     const parsedUrl = new URL(url);
     // Only allow http and https protocols
     if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
