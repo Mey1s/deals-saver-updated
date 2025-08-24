@@ -7,6 +7,7 @@ interface ThemeWrapperProps {
   children: ReactNode;
 }
 
+
 export default function ThemeWrapper({ children }: ThemeWrapperProps) {
   const { theme } = useTheme();
   const [mounted, setMounted] = useState(false);
