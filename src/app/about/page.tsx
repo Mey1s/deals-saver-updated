@@ -170,112 +170,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team Section */}
-      <section style={{ padding: '4rem 1rem' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <h2 className={styles.sectionTitle}>Our Leadership Team</h2>
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-            gap: '2rem',
-            marginTop: '2rem'
-          }}>
-            <div style={{ 
-              display: 'flex', 
-              flexDirection: 'column', 
-              alignItems: 'center',
-              textAlign: 'center',
-              padding: '2rem', 
-              borderRadius: '0.5rem', 
-              backgroundColor: 'var(--color-card-background)',
-              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
-            }}>
-              <div style={{ marginBottom: '1rem', position: 'relative' }}>
-                <div style={{ 
-                  width: '120px', 
-                  height: '120px', 
-                  borderRadius: '50%', 
-                  overflow: 'hidden',
-                  backgroundColor: 'var(--color-primary)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: 'var(--color-text)',
-                  fontSize: '3rem',
-                  fontWeight: '700'
-                }}>
-                  SJ
-                </div>
-              </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '0.25rem', color: 'var(--color-heading)' }}>Sarah Johnson</h3>
-              <p style={{ color: 'var(--color-primary)', marginBottom: '1rem', fontWeight: '600' }}>CEO & Founder</p>
-              <p style={{ color: 'var(--color-text-secondary)' }}>Former e-commerce executive with 15+ years of experience in the retail industry.</p>
-            </div>
-            <div style={{ 
-              display: 'flex', 
-              flexDirection: 'column', 
-              alignItems: 'center',
-              textAlign: 'center',
-              padding: '2rem', 
-              borderRadius: '0.5rem', 
-              backgroundColor: 'var(--color-card-background)',
-              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
-            }}>
-              <div style={{ marginBottom: '1rem', position: 'relative' }}>
-                <div style={{ 
-                  width: '120px', 
-                  height: '120px', 
-                  borderRadius: '50%', 
-                  overflow: 'hidden',
-                  backgroundColor: 'var(--color-primary)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: 'var(--color-text)',
-                  fontSize: '3rem',
-                  fontWeight: '700'
-                }}>
-                  MC
-                </div>
-              </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '0.25rem', color: 'var(--color-heading)' }}>Michael Chen</h3>
-              <p style={{ color: 'var(--color-primary)', marginBottom: '1rem', fontWeight: '600' }}>CTO</p>
-              <p style={{ color: 'var(--color-text-secondary)' }}>Tech innovator with expertise in developing scalable platforms and AI-driven solutions.</p>
-            </div>
-            <div style={{ 
-              display: 'flex', 
-              flexDirection: 'column', 
-              alignItems: 'center',
-              textAlign: 'center',
-              padding: '2rem', 
-              borderRadius: '0.5rem', 
-              backgroundColor: 'var(--color-card-background)',
-              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
-            }}>
-              <div style={{ marginBottom: '1rem', position: 'relative' }}>
-                <div style={{ 
-                  width: '120px', 
-                  height: '120px', 
-                  borderRadius: '50%', 
-                  overflow: 'hidden',
-                  backgroundColor: 'var(--color-primary)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: 'var(--color-text)',
-                  fontSize: '3rem',
-                  fontWeight: '700'
-                }}>
-                  DR
-                </div>
-              </div>
-              <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '0.25rem', color: 'var(--color-heading)' }}>David Rodriguez</h3>
-              <p style={{ color: 'var(--color-primary)', marginBottom: '1rem', fontWeight: '600' }}>Chief Deal Officer</p>
-              <p style={{ color: 'var(--color-text-secondary)' }}>Retail partnerships expert who ensures we bring you only the most valuable deals.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+
 
       {/* Trust Indicators */}
       <section style={{ 
@@ -364,7 +259,7 @@ export default function AboutPage() {
               <p style={{ 
                 color: 'var(--color-text-secondary)', 
                 fontWeight: '600'
-              }}>- Emma S., Premium Member</p>
+              }}>- Emma S.</p>
             </div>
             <div style={{ 
               padding: '2rem', 
@@ -389,7 +284,7 @@ export default function AboutPage() {
               <p style={{ 
                 color: 'var(--color-text-secondary)', 
                 fontWeight: '600'
-              }}>- James T., Regular User</p>
+              }}>- James T.</p>
             </div>
             <div style={{ 
               padding: '2rem', 
@@ -414,7 +309,7 @@ export default function AboutPage() {
               <p style={{ 
                 color: 'var(--color-text-secondary)', 
                 fontWeight: '600'
-              }}>- Maria L., New Member</p>
+              }}>- Maria L.</p>
             </div>
           </div>
         </div>
@@ -427,7 +322,7 @@ export default function AboutPage() {
           Never miss a deal again. Sign up for our newsletter to receive personalized deal alerts and exclusive offers.
         </p>
         <div className={styles.buttonContainer}>
-          <Link href="/" className={styles.button}>
+          <Link href="/" className={styles.button} style={{ color: 'black' }}>
             Start Saving Today
           </Link>
         </div>

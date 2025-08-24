@@ -64,7 +64,8 @@
   align-items: center;
   justify-content: space-between;
   flex: 1;
-  margin-left: 2rem;
+  margin-left: 1rem;
+  min-width: 0; /* Allow flex items to shrink */
 }
 
 .navContent {
@@ -75,23 +76,27 @@
 .navigation {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
 }
 
 .spacer {
-  margin: 0 0.75rem;
+  margin: 0 0.25rem;
 }
 
 .spacerRtl {
-  margin: 0 0.75rem;
+  margin: 0 0.25rem;
 }
 
 .navLink {
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.375rem;
+  padding: 0.25rem 0.375rem;
+  border-radius: 0.25rem;
   transition: all 0.2s ease;
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .navLinkActive {
@@ -124,9 +129,10 @@
 }
 
 .searchForm {
-  margin: 0 1.5rem;
+  margin: 0 1rem;
   width: 100%;
-  max-width: 300px;
+  max-width: 250px;
+  flex-shrink: 1;
 }
 
 .searchContainer {

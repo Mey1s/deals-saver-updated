@@ -121,14 +121,38 @@ export default function Footer() {
           
           <nav className={styles.footerNav} aria-label="Footer navigation">
             <ul className={styles.footerNavList}>
-              {/* <li>
+              <li>
                 <Link 
                   href="/about" 
                   className={`${styles.footerNavLink} ${theme === 'dark' ? styles.dark : ''}`}
                 >
                   {t('common.about')}
                 </Link>
-              </li> */}
+              </li>
+              <li>
+                <Link 
+                  href="/guides" 
+                  className={`${styles.footerNavLink} ${theme === 'dark' ? styles.dark : ''}`}
+                >
+                  Shopping Guides
+                </Link>
+              </li>
+              <li>
+                <Link 
+                  href="/how-it-works" 
+                  className={`${styles.footerNavLink} ${theme === 'dark' ? styles.dark : ''}`}
+                >
+                  How It Works
+                </Link>
+              </li>
+              <li>
+                <Link 
+                  href="/faq" 
+                  className={`${styles.footerNavLink} ${theme === 'dark' ? styles.dark : ''}`}
+                >
+                  FAQ
+                </Link>
+              </li>
               <li>
                 <Link 
                   href="/accessibility" 

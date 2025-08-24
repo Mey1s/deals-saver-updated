@@ -368,19 +368,42 @@ function Header() {
   }, [searchQuery, pathname, router, createQueryString, mounted]);
 
   // Memoize the navigation links to prevent unnecessary re-renders
-  const navLinks = useMemo(() => [
+  // Desktop navigation - essential links only
+  const desktopNavLinks = useMemo(() => [
     { href: '/', label: 'common.home' },
     { href: '/products', label: 'common.products' },
     { href: '/categories', label: 'common.categories' },
+    { href: '/guides', label: 'Guides' },
+    { href: '/how-it-works', label: 'How It Works' },
+    { href: '/faq', label: 'FAQ' },
+    { href: '/about', label: 'common.about' },
+  ], []);
+  
+  // Mobile navigation - all links
+  const mobileNavLinks = useMemo(() => [
+    { href: '/', label: 'common.home' },
+    { href: '/products', label: 'common.products' },
+    { href: '/categories', label: 'common.categories' },
+    { href: '/guides', label: 'Guides' },
+    { href: '/how-it-works', label: 'How It Works' },
+    { href: '/faq', label: 'FAQ' },
+    { href: '/about', label: 'common.about' },
     // admin link is appended conditionally below
   ], []);
 
-  const fullNavLinks = useMemo(() => {
+  const fullDesktopNavLinks = useMemo(() => {
     if (isAdmin) {
-      return [...navLinks, { href: '/admin/add-product', label: 'common.admin' }];
+      return [...desktopNavLinks, { href: '/admin/add-product', label: 'common.admin' }];
     }
-    return navLinks;
-  }, [isAdmin, navLinks]);
+    return desktopNavLinks;
+  }, [isAdmin, desktopNavLinks]);
+  
+  const fullMobileNavLinks = useMemo(() => {
+    if (isAdmin) {
+      return [...mobileNavLinks, { href: '/admin/add-product', label: 'common.admin' }];
+    }
+    return mobileNavLinks;
+  }, [isAdmin, mobileNavLinks]);
 
   const headerClasses = useMemo(() => {
     const classes = [styles.header];
@@ -481,7 +504,7 @@ function Header() {
         {/* Desktop navigation */}
         <div className={styles.navContainer}>
           <nav className={`${styles.navigation} ${styles.desktopNav}`}>
-            {fullNavLinks.map((link, index) => (
+            {fullDesktopNavLinks.map((link, index) => (
               <React.Fragment key={link.href}>
                 {index > 0 && <span className={isRtl ? styles.spacerRtl : styles.spacer} />}
                 <Link
@@ -598,7 +621,7 @@ function Header() {
         {/* Mobile menu */}
         <div className={mobileMenuClass} ref={mobileMenuRef}>
           <nav className={styles.mobileNavigation} aria-label="Main navigation">
-            {fullNavLinks.map((link) => (
+            {fullMobileNavLinks.map((link) => (
               <AccessibleLink
                 key={link.href}
                 href={link.href}
