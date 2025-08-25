@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
         const response = NextResponse.json({ message: 'Logged in', role: user.role }, { status: 200 });
         response.cookies.set('admin_session', token, {
           httpOnly: true,
-          secure: true,
+          secure: process.env.NODE_ENV === 'production',
           sameSite: 'strict',
           path: '/',
           maxAge: maxAgeSeconds,

@@ -229,10 +229,10 @@ export default function AmazonProductForm() {
     }
   };
 
-  // Prevent hydration mismatch
-  if (!mounted) {
-    return null;
-  }
+  // Remove hydration prevention that was causing empty page
+  // if (!mounted) {
+  //   return null;
+  // }
 
   // Check if dark mode is active
   const isDark = theme === 'dark';
