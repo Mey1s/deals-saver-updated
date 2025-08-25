@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
         response.cookies.set('admin_session', token, {
           httpOnly: true,
           secure: process.env.NODE_ENV === 'production',
-          sameSite: 'strict',
+          sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax',
           path: '/',
           maxAge: maxAgeSeconds,
         });
