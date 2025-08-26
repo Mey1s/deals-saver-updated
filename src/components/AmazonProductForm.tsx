@@ -21,7 +21,12 @@ interface ProductFormData {
   affiliateLink: string;
 }
 
-export default function AmazonProductForm() {
+interface AmazonProductFormProps {
+  onFormChange?: () => void;
+  onFormSubmitSuccess?: () => void;
+}
+
+export default function AmazonProductForm({ onFormChange, onFormSubmitSuccess }: AmazonProductFormProps) {
   const { t } = useTranslation('common');
   const { theme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -60,6 +65,7 @@ export default function AmazonProductForm() {
       ...prev,
       [name]: name === 'price' || name === 'originalPrice' ? parseFloat(value) || 0 : value
     }));
+    onFormChange?.();
   };
 
   // Handle change to affiliate link
@@ -68,6 +74,7 @@ export default function AmazonProductForm() {
       ...prev,
       affiliateLink: value
     }));
+    onFormChange?.();
   };
 
   // Handle changes to image URLs
@@ -78,6 +85,7 @@ export default function AmazonProductForm() {
       ...prev,
       imageUrls: updatedImages
     }));
+    onFormChange?.();
   };
 
   // Add new image URL field
@@ -86,6 +94,7 @@ export default function AmazonProductForm() {
       ...prev,
       imageUrls: [...prev.imageUrls, '']
     }));
+    onFormChange?.();
   };
 
   // Remove image URL field
@@ -96,6 +105,7 @@ export default function AmazonProductForm() {
       ...prev,
       imageUrls: updatedImages.length ? updatedImages : ['']
     }));
+    onFormChange?.();
   };
 
   // Handle changes to video URLs
@@ -106,6 +116,7 @@ export default function AmazonProductForm() {
       ...prev,
       videoUrls: updatedVideos
     }));
+    onFormChange?.();
   };
 
   // Add new video URL field
@@ -114,6 +125,7 @@ export default function AmazonProductForm() {
       ...prev,
       videoUrls: [...prev.videoUrls, '']
     }));
+    onFormChange?.();
   };
 
   // Remove video URL field
@@ -124,6 +136,7 @@ export default function AmazonProductForm() {
       ...prev,
       videoUrls: updatedVideos.length ? updatedVideos : ['']
     }));
+    onFormChange?.();
   };
 
   const extractAsin = (url: string): string | null => {
@@ -214,6 +227,8 @@ export default function AmazonProductForm() {
           videoUrls: [''],
           affiliateLink: '',
         });
+        // Notify parent that form was successfully submitted
+        onFormSubmitSuccess?.();
       } else {
         const error = await response.json();
         throw new Error(error.message || 'Failed to add product');
@@ -400,7 +415,10 @@ export default function AmazonProductForm() {
                 iconComponent: <CategoryIcon iconName={cat.icon || 'TagIcon'} className={styles.categoryIcon} />
               }))}
               value={formData.category}
-              onChange={(value) => setFormData(prev => ({ ...prev, category: value }))}
+              onChange={(value) => {
+                setFormData(prev => ({ ...prev, category: value }));
+                onFormChange?.();
+              }}
               isDark={isDark}
               className={`${styles.select} ${isDark ? styles.darkSelect : styles.lightSelect}`}
               style={inputStyle}

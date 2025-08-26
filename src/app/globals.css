@@ -62,7 +62,11 @@ body {
   /* Prevent horizontal overflow on mobile */
   overflow-x: hidden;
   width: 100%;
+  max-width: 100%;
+  min-width: 320px;
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 /* Allow text selection for better UX */
@@ -80,6 +84,11 @@ html {
   /* Improve scrolling on mobile */
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+  /* Prevent horizontal overflow at the root level */
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 /* Responsive design improvements */

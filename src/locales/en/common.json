@@ -195,5 +195,6 @@
       "title": "Marketing Cookies",
       "description": "These cookies are used to deliver personalized advertisements and track the effectiveness of our marketing campaigns."
     }
-  }
+  },
+  "unsavedChangesWarning": "Are you sure you want to exit? You have unsaved changes."
 } 

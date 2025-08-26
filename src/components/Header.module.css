@@ -51,6 +51,8 @@
 .logo {
   height: auto;
   width: 180px; /* Increased logo size */
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .logoLink {
@@ -66,6 +68,9 @@
   flex: 1;
   margin-left: 1rem;
   min-width: 0; /* Allow flex items to shrink */
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .navContent {
@@ -716,6 +721,7 @@
   
   .logo {
     width: 100px;
+    max-width: 40%;
   }
   
   .mobileMenu {
@@ -726,5 +732,39 @@
   .mobileNavLink {
     padding: 0.5rem 1rem;
     font-size: 0.875rem;
+  }
+  
+  .navContainer {
+    margin-left: 0.5rem;
+  }
+}
+
+/* Force responsive behavior for all header elements */
+@media (max-width: 767px) {
+  .header {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  
+  .container {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+  
+  .logoContainer {
+    flex-shrink: 0;
+    max-width: 50%;
+  }
+  
+  .logo {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  .navContainer {
+    flex: 1;
+    min-width: 0;
+    max-width: 50%;
   }
 } 

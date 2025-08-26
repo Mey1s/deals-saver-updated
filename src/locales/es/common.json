@@ -195,5 +195,6 @@
       "title": "Cookies de Marketing",
       "description": "Estas cookies se utilizan para entregar anuncios personalizados y rastrear la efectividad de nuestras campañas de marketing."
     }
-  }
+  },
+  "unsavedChangesWarning": "¿Estás seguro de que quieres salir? Tienes cambios sin guardar."
 } 

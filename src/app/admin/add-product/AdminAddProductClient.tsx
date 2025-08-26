@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/components/ThemeProvider';
@@ -16,12 +16,27 @@ export default function AdminAddProductClient({ adminEmail }: AdminAddProductCli
   const { theme } = useTheme();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(true);
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [userInfo, setUserInfo] = useState<{
     isAuthenticated: boolean;
     isAdmin: boolean;
     email?: string;
     role?: string;
   } | null>(null);
+
+  // Handle beforeunload event to warn about unsaved changes
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (hasUnsavedChanges) {
+        e.preventDefault();
+        e.returnValue = t('common.unsavedChangesWarning') || 'Are you sure you want to exit? You have unsaved changes.';
+        return e.returnValue;
+      }
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [hasUnsavedChanges, t]);
 
   useEffect(() => {
     // Verify admin session on client side
@@ -32,11 +47,27 @@ export default function AdminAddProductClient({ adminEmail }: AdminAddProductCli
         setUserInfo(data);
         
         if (!data.isAuthenticated || !data.isAdmin) {
+          if (hasUnsavedChanges) {
+            const confirmLeave = window.confirm(
+              t('common.unsavedChangesWarning') || 'Are you sure you want to exit? You have unsaved changes.'
+            );
+            if (!confirmLeave) {
+              return;
+            }
+          }
           router.push('/login?redirect=/admin/add-product');
           return;
         }
       } catch (error) {
         console.error('Error checking admin status:', error);
+        if (hasUnsavedChanges) {
+          const confirmLeave = window.confirm(
+            t('common.unsavedChangesWarning') || 'Are you sure you want to exit? You have unsaved changes.'
+          );
+          if (!confirmLeave) {
+            return;
+          }
+        }
         router.push('/login?redirect=/admin/add-product');
         return;
       } finally {
@@ -45,9 +76,18 @@ export default function AdminAddProductClient({ adminEmail }: AdminAddProductCli
     };
 
     checkAdminStatus();
-  }, [router]);
+  }, [router, hasUnsavedChanges, t]);
 
   const handleLogout = async () => {
+    if (hasUnsavedChanges) {
+      const confirmLeave = window.confirm(
+        t('common.unsavedChangesWarning') || 'Are you sure you want to exit? You have unsaved changes.'
+      );
+      if (!confirmLeave) {
+        return;
+      }
+    }
+    
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
       router.push('/login');
@@ -55,6 +95,27 @@ export default function AdminAddProductClient({ adminEmail }: AdminAddProductCli
       console.error('Error logging out:', error);
     }
   };
+
+  const handleNavigation = useCallback((url: string) => {
+    if (hasUnsavedChanges) {
+      const confirmLeave = window.confirm(
+        t('common.unsavedChangesWarning') || 'Are you sure you want to exit? You have unsaved changes.'
+      );
+      if (!confirmLeave) {
+        return;
+      }
+    }
+    router.push(url);
+  }, [hasUnsavedChanges, router, t]);
+
+  // Callback functions to pass to the form component
+  const handleFormChange = useCallback(() => {
+    setHasUnsavedChanges(true);
+  }, []);
+
+  const handleFormSubmitSuccess = useCallback(() => {
+    setHasUnsavedChanges(false);
+  }, []);
 
   if (isLoading) {
     return (
@@ -98,24 +159,24 @@ export default function AdminAddProductClient({ adminEmail }: AdminAddProductCli
             </div>
             
             <nav className={styles.adminNav}>
-              <a 
-                href="/admin/debug" 
+              <button 
+                onClick={() => handleNavigation('/admin/debug')}
                 className={styles.navLink}
               >
                 {t('common.debug') || 'Debug'}
-              </a>
-              <a 
-                href="/products" 
+              </button>
+              <button 
+                onClick={() => handleNavigation('/products')}
                 className={styles.navLink}
               >
                 {t('common.viewProducts') || 'View Products'}
-              </a>
-              <a 
-                href="/" 
+              </button>
+              <button 
+                onClick={() => handleNavigation('/')}
                 className={styles.navLink}
               >
                 {t('common.home') || 'Home'}
-              </a>
+              </button>
               <button 
                 onClick={handleLogout}
                 className={styles.logoutButton}
@@ -129,7 +190,10 @@ export default function AdminAddProductClient({ adminEmail }: AdminAddProductCli
 
       <main className={styles.adminMain}>
         <div className={styles.formWrapper}>
-          <AmazonProductForm />
+          <AmazonProductForm 
+            onFormChange={handleFormChange}
+            onFormSubmitSuccess={handleFormSubmitSuccess}
+          />
         </div>
       </main>
 

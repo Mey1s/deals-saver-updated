@@ -124,9 +124,17 @@
   transition: background-color 0.2s, transform 0.2s;
   cursor: pointer;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   white-space: nowrap;
   flex-shrink: 0;
+  min-height: 32px;
+  min-width: 60px;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 
 .buyButton:hover {
@@ -160,8 +168,11 @@
   }
   
   .buyButton {
-    padding: 0.25rem 0.5rem;
+    padding: 0.375rem 0.625rem;
     font-size: 0.7rem;
+    min-height: 36px;
+    min-width: 70px;
+    border-radius: 6px;
   }
   
   .discountBadge {
@@ -186,8 +197,11 @@
   }
   
   .buyButton {
-    padding: 0.3rem 0.6rem;
+    padding: 0.375rem 0.75rem;
     font-size: 0.725rem;
+    min-height: 38px;
+    min-width: 75px;
+    border-radius: 8px;
   }
 }
 
@@ -209,6 +223,9 @@
   .buyButton {
     padding: 0.375rem 0.75rem;
     font-size: 0.75rem;
+    min-height: 40px;
+    min-width: 80px;
+    border-radius: 9999px;
   }
   
   .discountBadge {
@@ -230,6 +247,8 @@
   .buyButton {
     padding: 0.4rem 0.8rem;
     font-size: 0.775rem;
+    min-height: 42px;
+    min-width: 85px;
   }
 }
 
