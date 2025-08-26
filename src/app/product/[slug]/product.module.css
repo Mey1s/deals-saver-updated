@@ -426,17 +426,84 @@
 
 .buyNowButton {
   border-radius: 9999px;
-  background-color: var(--color-primary);
+  background-color: #3b82f6;
   padding: 0.375rem 0.75rem;
   font-size: 0.75rem;
   font-weight: 600;
   color: white;
-  box-shadow: var(--shadow-sm);
-  transition: background-color 0.2s;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: background-color 0.2s, transform 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 32px;
+  min-width: 60px;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 
 .buyNowButton:hover {
-  background-color: var(--color-primary-dark);
+  background-color: #2563eb;
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .buyNowButton {
+  background-color: #4f46e5;
+  box-shadow: 0 0 8px rgba(79, 70, 229, 0.5);
+}
+
+[data-theme="dark"] .buyNowButton:hover {
+  background-color: #6366f1;
+}
+
+/* Responsive Buy Now Button for Related Products */
+/* Very small screens (320px and up) */
+@media (min-width: 320px) {
+  .buyNowButton {
+    padding: 0.375rem 0.625rem;
+    font-size: 0.7rem;
+    min-height: 36px;
+    min-width: 70px;
+    border-radius: 6px;
+  }
+}
+
+/* Small mobile devices (375px and up) */
+@media (min-width: 375px) {
+  .buyNowButton {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.725rem;
+    min-height: 38px;
+    min-width: 75px;
+    border-radius: 8px;
+  }
+}
+
+/* Standard mobile devices (640px and up) */
+@media (min-width: 640px) {
+  .buyNowButton {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    min-height: 40px;
+    min-width: 80px;
+    border-radius: 9999px;
+  }
+}
+
+/* Medium tablets (768px and up) */
+@media (min-width: 768px) {
+  .buyNowButton {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.775rem;
+    min-height: 42px;
+    min-width: 85px;
+  }
 }
 
 .videosContainer {

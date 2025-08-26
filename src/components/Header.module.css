@@ -3,7 +3,7 @@
 .header {
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 9997;
   width: 100%;
   transition: box-shadow 0.2s ease;
   backdrop-filter: blur(4px);
@@ -426,7 +426,7 @@
   bottom: 0;
   background-color: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(2px);
-  z-index: 999;
+  z-index: 9998;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -445,7 +445,7 @@
   width: 80%;
   max-width: 300px;
   background-color: white;
-  z-index: 1001;
+  z-index: 9999;
   padding: 5rem 1.5rem 1.5rem;
   transform: translateX(100%);
   transition: transform 0.3s ease, visibility 0.3s ease;
@@ -468,7 +468,7 @@
 .mobileMenu.open {
   transform: translateX(0);
   visibility: visible;
-  z-index: 1001;
+  z-index: 9999;
 }
 
 .mobileNavigation {

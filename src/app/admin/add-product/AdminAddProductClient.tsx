@@ -17,6 +17,11 @@ export default function AdminAddProductClient({ adminEmail }: AdminAddProductCli
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(true);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+  
+  // Debug logging for unsaved changes state
+  useEffect(() => {
+    console.log('hasUnsavedChanges state changed to:', hasUnsavedChanges);
+  }, [hasUnsavedChanges]);
   const [userInfo, setUserInfo] = useState<{
     isAuthenticated: boolean;
     isAdmin: boolean;
@@ -96,26 +101,31 @@ export default function AdminAddProductClient({ adminEmail }: AdminAddProductCli
     }
   };
 
-  const handleNavigation = useCallback((url: string) => {
+  const handleNavigation = (url: string) => {
+    console.log('Navigation attempted, hasUnsavedChanges:', hasUnsavedChanges);
     if (hasUnsavedChanges) {
       const confirmLeave = window.confirm(
         t('common.unsavedChangesWarning') || 'Are you sure you want to exit? You have unsaved changes.'
       );
       if (!confirmLeave) {
+        console.log('User cancelled navigation');
         return;
       }
     }
+    console.log('Navigating to:', url);
     router.push(url);
-  }, [hasUnsavedChanges, router, t]);
+  };
 
   // Callback functions to pass to the form component
-  const handleFormChange = useCallback(() => {
+  const handleFormChange = () => {
+    console.log('Form changed - setting hasUnsavedChanges to true');
     setHasUnsavedChanges(true);
-  }, []);
+  };
 
-  const handleFormSubmitSuccess = useCallback(() => {
+  const handleFormSubmitSuccess = () => {
+    console.log('Form submitted successfully - clearing hasUnsavedChanges');
     setHasUnsavedChanges(false);
-  }, []);
+  };
 
   if (isLoading) {
     return (
@@ -189,6 +199,17 @@ export default function AdminAddProductClient({ adminEmail }: AdminAddProductCli
       </header>
 
       <main className={styles.adminMain}>
+        {/* Debug indicator */}
+        <div style={{ 
+          background: hasUnsavedChanges ? '#ef4444' : '#10b981', 
+          color: 'white', 
+          padding: '0.5rem', 
+          marginBottom: '1rem',
+          borderRadius: '0.375rem',
+          fontSize: '0.875rem'
+        }}>
+          {hasUnsavedChanges ? '⚠️ UNSAVED CHANGES' : '✅ NO UNSAVED CHANGES'}
+        </div>
         <div className={styles.formWrapper}>
           <AmazonProductForm 
             onFormChange={handleFormChange}
