@@ -31,6 +31,13 @@ const VALID_METHODS: Record<string, string[]> = {
   '/api/products/create': ['POST'],
   '/api/products/autocomplete': ['GET'],
   '/api/newsletter/subscribe': ['POST'],
+  '/api/auth/login': ['POST', 'GET'],
+  '/api/auth/logout': ['POST'],
+  '/api/auth/session': ['GET'],
+  '/api/admin': ['GET', 'POST'],
+  '/api/admin/setup': ['POST'],
+  '/api/categories': ['GET'],
+  '/api/debug/auth-status': ['GET'],
 };
 
 export function withSecurity(handler: (req: NextRequest) => Promise<NextResponse>) {
@@ -46,7 +53,18 @@ export function withSecurity(handler: (req: NextRequest) => Promise<NextResponse
         .filter(route => path.startsWith(route))
         .sort((a, b) => b.length - a.length)[0]; // Get the most specific match
       
-      if (matchingRoute && !VALID_METHODS[matchingRoute].includes(method)) {
+      // Special handling for dynamic routes
+      let allowedMethods: string[] = [];
+      if (matchingRoute) {
+        allowedMethods = VALID_METHODS[matchingRoute];
+      } else {
+        // Handle dynamic routes like /api/products/[asin]
+        if (path.match(/^\/api\/products\/[^\/]+$/)) {
+          allowedMethods = ['GET'];
+        }
+      }
+      
+      if (allowedMethods.length > 0 && !allowedMethods.includes(method)) {
         return new Response(
           JSON.stringify({ error: 'Method not allowed' }),
           { status: 405, headers: { 'Content-Type': 'application/json' } }
