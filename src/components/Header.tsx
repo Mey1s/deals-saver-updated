@@ -466,7 +466,8 @@ function Header() {
   const overlayClass = `${styles.overlay} ${mobileMenuOpen ? styles.visible : ''}`;
 
   return (
-    <header className={headerClasses}>
+    <React.Fragment>
+      <header className={headerClasses}>
       <div className={containerClass}>
         <div className={styles.logoContainer}>
           <AccessibleLink 
@@ -615,72 +616,57 @@ function Header() {
           </div> */}
         </div>
         
-        {/* Mobile menu overlay */}
-        <div className={overlayClass} onClick={() => setMobileMenuOpen(false)}></div>
-
-        {/* Mobile menu */}
-        <div className={mobileMenuClass} ref={mobileMenuRef}>
-          <nav className={styles.mobileNavigation} aria-label="Main navigation">
-            {fullMobileNavLinks.map((link) => (
-              <AccessibleLink
-                key={link.href}
-                href={link.href}
-                className={`${styles.mobileNavLink} ${
-                  pathname === link.href 
-                    ? `${styles.mobileNavLinkActive} ${theme === 'dark' ? styles.dark : ''}` 
-                    : `${styles.mobileNavLinkNormal} ${theme === 'dark' ? styles.dark : ''}`
-                }`}
-                onClick={handleNavLinkClick}
-                aria-current={pathname === link.href ? 'page' : undefined}
-                ariaLabel={t(link.label)}
-              >
-                {t(link.label)}
-              </AccessibleLink>
-            ))}
-          </nav>
-          
-          <form onSubmit={handleSearchSubmit} className={styles.mobileSearchForm}>
-            <div className={styles.searchContainer}>
-              <label htmlFor="mobile-search" className="sr-only">
-                {t('common.search')}
-              </label>
-              <input
-                id="mobile-search"
-                type="text"
-                placeholder={t('common.search')}
-                value={searchQuery}
-                onChange={handleSearchChange}
-                className={searchInputClass}
-              />
-              <button
-                type="submit"
-                className={searchButtonClass}
-                aria-label={t('common.search')}
-              >
-                <SearchIcon className={`${styles.searchIcon} ${theme === 'dark' ? styles.dark : ''}`} />
-              </button>
-            </div>
-          </form>
-          
-          {/* <div className={`${styles.mobileThemeSwitcherContainer} ${theme === 'dark' ? styles.dark : ''}`}>
-            <span className={`${styles.mobileSettingLabel} ${theme === 'dark' ? styles.dark : ''}`}>{t('common.theme')}</span>
-            <MemoizedThemeSwitcher />
-          </div>
-           */}
-          {/* <div className={`${styles.mobileLanguageSwitcherContainer} ${theme === 'dark' ? styles.dark : ''}`}>
-            <span className={`${styles.mobileSettingLabel} ${theme === 'dark' ? styles.dark : ''}`}>{t('common.language')}</span>
-            <MemoizedLanguageSwitcher />
-          </div> */}
-          
-          {/* We'll keep this div for backward compatibility but it's now hidden */}
-          {/* <div className={styles.mobileIconsContainer} style={{ display: 'none' }}>
-            <MemoizedThemeSwitcher />
-            <span className={iconSpacerClass} />
-            <MemoizedLanguageSwitcher />
-          </div> */}
-        </div>
       </div>
     </header>
+    
+    {/* Mobile menu overlay - positioned outside header */}
+    <div className={overlayClass} onClick={() => setMobileMenuOpen(false)}></div>
+
+         {/* Mobile menu - positioned outside header */}
+     <div className={mobileMenuClass} ref={mobileMenuRef}>
+       <nav className={styles.mobileNavigation} aria-label="Main navigation">
+         {fullMobileNavLinks.map((link) => (
+           <AccessibleLink
+             key={link.href}
+             href={link.href}
+             className={`${styles.mobileNavLink} ${
+               pathname === link.href 
+                 ? `${styles.mobileNavLinkActive} ${theme === 'dark' ? styles.dark : ''}` 
+                 : `${styles.mobileNavLinkNormal} ${theme === 'dark' ? styles.dark : ''}`
+             }`}
+             onClick={handleNavLinkClick}
+             aria-current={pathname === link.href ? 'page' : undefined}
+             ariaLabel={t(link.label)}
+           >
+             {t(link.label)}
+           </AccessibleLink>
+         ))}
+       </nav>
+       
+       <form onSubmit={handleSearchSubmit} className={styles.mobileSearchForm}>
+         <div className={styles.searchContainer}>
+           <label htmlFor="mobile-search" className="sr-only">
+             {t('common.search')}
+           </label>
+           <input
+             id="mobile-search"
+             type="text"
+             placeholder={t('common.search')}
+             value={searchQuery}
+             onChange={handleSearchChange}
+             className={searchInputClass}
+           />
+           <button
+             type="submit"
+             className={searchButtonClass}
+             aria-label={t('common.search')}
+           >
+             <SearchIcon className={`${styles.searchIcon} ${theme === 'dark' ? styles.dark : ''}`} />
+           </button>
+         </div>
+       </form>
+     </div>
+    </React.Fragment>
   );
 }
 

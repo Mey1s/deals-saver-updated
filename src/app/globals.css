@@ -91,6 +91,34 @@ html {
   box-sizing: border-box;
 }
 
+/* Global container for centering content */
+.pageContainer {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* Responsive padding for page container */
+@media (min-width: 640px) {
+  .pageContainer {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .pageContainer {
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pageContainer {
+    padding: 0 2.5rem;
+  }
+}
+
 /* Responsive design improvements */
 @media (max-width: 640px) {
   html {

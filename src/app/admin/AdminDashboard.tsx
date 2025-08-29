@@ -107,6 +107,7 @@ export default function AdminDashboard({ adminEmail }: AdminDashboardProps) {
             <button 
               onClick={handleLogout}
               className={styles.logoutButton}
+              aria-label={t('common.logout') || 'Logout'}
             >
               {t('common.logout') || 'Logout'}
             </button>

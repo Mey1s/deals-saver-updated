@@ -166,14 +166,19 @@ export default async function ProductsPage({
   
   return (
     <div className={styles.container}>
-      <ClientProductsHeader 
+      {/* <ClientProductsHeader 
         totalProducts={products.length} 
         searchParams={searchParams}
       />
-      
+       */}
       <div className={styles.mainContent}>
         <aside className={styles.sidebar}>
-          <ClientFilters searchParams={searchParams} />
+          <ClientFilters 
+            category={category as string}
+            minDiscount={minDiscount as string}
+            search={search as string}
+            sortBy={sortBy as string}
+          />
           <SidebarAd />
         </aside>
         

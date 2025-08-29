@@ -78,7 +78,7 @@ export default function RootLayout({
               <SkipToContent contentId="main-content" />
               <Header />
               <HeaderAd />
-              <div id="main-content" tabIndex={-1}>
+              <div id="main-content" tabIndex={-1} className="pageContainer">
                 {children}
               </div>
               <FooterAd />
