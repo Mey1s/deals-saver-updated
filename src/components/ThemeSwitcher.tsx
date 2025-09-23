@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useTheme } from './ThemeProvider';
 import styles from './ThemeSwitcher.module.css';
+import { trackThemeChange } from '@/lib/analytics';
 
 interface IconProps {
   className?: string;
@@ -77,6 +78,7 @@ function ThemeSwitcher() {
     
     // Update theme in provider
     setTheme(newTheme);
+    try { trackThemeChange(newTheme as 'light' | 'dark'); } catch {}
   };
 
   // If not mounted, render placeholder to avoid hydration issues

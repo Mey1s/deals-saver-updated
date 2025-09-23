@@ -1,6 +1,7 @@
 'use client';
 
 import { ReactNode } from 'react';
+import { trackAffiliateClick } from '@/lib/analytics';
 
 interface RelatedProductBuyButtonProps {
   href: string;
@@ -15,9 +16,12 @@ export default function RelatedProductBuyButton({ href, className, children }: R
       target="_blank"
       rel="noopener noreferrer"
       className={className}
-      onClick={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        e.stopPropagation();
+        try { trackAffiliateClick(href, { from: 'related_product_buy_button' }); } catch {}
+      }}
     >
       {children}
     </a>
   );
-} 
+}

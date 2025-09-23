@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./layout.css";
@@ -17,6 +18,7 @@ import { Suspense } from "react";
 import { HeaderAd, FooterAd } from "@/components/ads";
 import { GoogleCMP } from "@/components/consent";
 import { shouldShowAds } from "@/lib/utils/adsConfig";
+import AnalyticsProvider from "@/components/AnalyticsProvider";
 
 // Import translations to use in metadata
 import enCommon from "@/locales/en/common.json";
@@ -59,6 +61,32 @@ export default function RootLayout({
               crossOrigin="anonymous"
             />
           )}
+        {/* Google Analytics (GA4) */}
+        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                // Default consent: denied until user grants via CMP
+                gtag('consent', 'default', {
+                  'analytics_storage': 'denied',
+                  'ad_storage': 'denied',
+                  'functionality_storage': 'granted',
+                  'personalization_storage': 'denied',
+                  'security_storage': 'granted'
+                });
+                // Disable automatic page view; we'll send manually on route changes
+                gtag('config', '${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}', { send_page_view: false });
+              `}
+            </Script>
+          </>
+        )}
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable}`}
@@ -90,6 +118,8 @@ export default function RootLayout({
             </ThemeProvider>
           </Suspense>
         </I18nProvider>
+        {/* Analytics provider for client-side pageviews */}
+        <AnalyticsProvider />
         {process.env.NODE_ENV === "production" && process.env.VERCEL && (
           <SpeedInsights />
         )}

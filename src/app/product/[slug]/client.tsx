@@ -11,6 +11,7 @@ import BuyButton from "@/components/ui/BuyButton";
 import RelatedProductBuyButton from "@/components/ui/RelatedProductBuyButton";
 import ProductGallery from "@/components/ProductGallery";
 import styles from "./product.module.css";
+import { trackProductClick, trackEvent } from "@/lib/analytics";
 
 interface ProductContentProps {
   product: IProduct;
@@ -29,6 +30,18 @@ export default function ClientProductContent({
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  // Track product detail view
+  useEffect(() => {
+    try {
+      trackEvent('view_item', {
+        item_id: product.asin,
+        item_name: product.title,
+        price: product.price,
+        category: product.category,
+      });
+    } catch {}
+  }, [product.asin]);
 
   return (
     <div className={styles.container} data-theme={theme}>
@@ -69,7 +82,7 @@ export default function ClientProductContent({
               className={styles.buyButton}
               iconClassName={styles.buyIcon}
             >
-              {enCommon.common.buyOnAmazon}
+              {enCommon.common.buyNow}
             </BuyButton>
           </div>
 
@@ -120,7 +133,7 @@ export default function ClientProductContent({
               
               return (
                 <div key={relProduct._id} className={styles.productCard}>
-                  <Link href={`/product/${relProductSlug}`}>
+                  <Link href={`/product/${relProductSlug}`} onClick={() => trackProductClick(relProduct.asin, relProduct.title, relProduct.price)}>
                     <div className={styles.productImageContainer}>
                       <Image
                         src={
@@ -142,7 +155,7 @@ export default function ClientProductContent({
                   </Link>
 
                   <div className={styles.cardContent}>
-                    <Link href={`/product/${relProductSlug}`}>
+                    <Link href={`/product/${relProductSlug}`} onClick={() => trackProductClick(relProduct.asin, relProduct.title, relProduct.price)}>
                       <h3 className={styles.productCardTitle}>
                         {relProduct.title}
                       </h3>

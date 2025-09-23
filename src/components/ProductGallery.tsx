@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { FiChevronLeft, FiChevronRight, FiX, FiZoomIn } from 'react-icons/fi';
 import styles from './ProductGallery.module.css';
+import { trackEvent } from '@/lib/analytics';
 
 interface ProductGalleryProps {
   images: string[];
@@ -60,22 +61,35 @@ export default function ProductGallery({ images, productTitle, discount }: Produ
   }, [isFullscreen]);
   
   const navigateNext = () => {
-    setCurrentIndex((prev) => (prev === displayImages.length - 1 ? 0 : prev + 1));
+    setCurrentIndex((prev) => {
+      const next = prev === displayImages.length - 1 ? 0 : prev + 1;
+      try { trackEvent('gallery_navigate', { direction: 'next', index: next }); } catch {}
+      return next;
+    });
     setIsZoomed(false);
   };
   
   const navigatePrev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? displayImages.length - 1 : prev - 1));
+    setCurrentIndex((prev) => {
+      const next = prev === 0 ? displayImages.length - 1 : prev - 1;
+      try { trackEvent('gallery_navigate', { direction: 'prev', index: next }); } catch {}
+      return next;
+    });
     setIsZoomed(false);
   };
   
   const handleThumbnailClick = (index: number) => {
     setCurrentIndex(index);
     setIsZoomed(false);
+    try { trackEvent('gallery_thumbnail_click', { index }); } catch {}
   };
   
   const toggleFullscreen = () => {
-    setIsFullscreen((prev) => !prev);
+    setIsFullscreen((prev) => {
+      const next = !prev;
+      try { trackEvent('gallery_fullscreen', { action: next ? 'open' : 'close', index: currentIndex }); } catch {}
+      return next;
+    });
     setIsZoomed(false);
   };
   
@@ -95,10 +109,16 @@ export default function ProductGallery({ images, productTitle, discount }: Produ
   
   const toggleZoom = () => {
     if (isFullscreen) {
-      setIsZoomed((prev) => !prev);
+      setIsZoomed((prev) => {
+        const next = !prev;
+        try { trackEvent('gallery_zoom', { state: next ? 'on' : 'off', index: currentIndex }); } catch {}
+        return next;
+      });
     } else {
       setIsFullscreen(true);
       setIsZoomed(true);
+      try { trackEvent('gallery_fullscreen', { action: 'open', index: currentIndex }); } catch {}
+      try { trackEvent('gallery_zoom', { state: 'on', index: currentIndex }); } catch {}
     }
   };
   
@@ -113,6 +133,7 @@ export default function ProductGallery({ images, productTitle, discount }: Produ
           onClick={() => {
             setIsFullscreen(false);
             setIsZoomed(false);
+            try { trackEvent('gallery_fullscreen', { action: 'close', index: currentIndex }); } catch {}
           }}
           aria-label="Close fullscreen"
         >

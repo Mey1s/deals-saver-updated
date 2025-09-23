@@ -7,6 +7,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { useTheme } from '../ThemeProvider';
 import { CATEGORY_NAMES } from '@/constants/categories';
 import styles from './ClientFilters.module.css';
+import { trackFilterSelect, trackEvent } from '@/lib/analytics';
 
 interface ClientFiltersProps {
   category?: string;
@@ -121,10 +122,13 @@ export function ClientFilters({
 
   // Toggle collapsed state for a section
   const toggleSection = (section: string) => {
-    setCollapsedSections(prev => ({
-      ...prev,
-      [section]: !prev[section]
-    }));
+    setCollapsedSections(prev => {
+      const nextState = { ...prev, [section]: !prev[section] };
+      try {
+        trackEvent('filter_section_toggle', { section, collapsed: nextState[section] });
+      } catch {}
+      return nextState;
+    });
   };
   
   useEffect(() => {
@@ -182,7 +186,10 @@ export function ClientFilters({
             fontWeight: !initialCategory ? '600' : 'normal',
             color: !initialCategory ? (theme === 'dark' ? '#60a5fa' : '#3b82f6') : ''
           }}
-          onClick={() => setMobileFiltersOpen(false)}
+          onClick={() => {
+            setMobileFiltersOpen(false);
+            trackFilterSelect('category', 'all');
+          }}
           aria-label={`Filter by ${t('common.allCategories')}`}
         >
           {t('common.allCategories')}
@@ -197,7 +204,10 @@ export function ClientFilters({
               fontWeight: initialCategory === cat ? '600' : 'normal',
               color: initialCategory === cat ? (theme === 'dark' ? '#60a5fa' : '#3b82f6') : ''
             }}
-            onClick={() => setMobileFiltersOpen(false)}
+            onClick={() => {
+              setMobileFiltersOpen(false);
+              trackFilterSelect('category', cat);
+            }}
             aria-label={`Filter by category: ${decodeHtmlEntities(t(`common.${cat.toLowerCase()}`, cat))}`}
           >
             {decodeHtmlEntities(t(`common.${cat.toLowerCase()}`, cat))}
@@ -219,7 +229,10 @@ export function ClientFilters({
               fontWeight: initialDiscount === discount.toString() ? '600' : 'normal',
               color: initialDiscount === discount.toString() ? (theme === 'dark' ? '#60a5fa' : '#3b82f6') : ''
             }}
-            onClick={() => setMobileFiltersOpen(false)}
+            onClick={() => {
+              setMobileFiltersOpen(false);
+              trackFilterSelect('discount', discount.toString());
+            }}
             aria-label={`Filter by discount: ${discount > 0 ? `${discount}% or more` : t('common.any')}`}
           >
             {discount > 0 ? `${discount}%+` : t('common.any')}
@@ -246,7 +259,10 @@ export function ClientFilters({
               fontWeight: initialSortBy === sort.value ? '600' : 'normal',
               color: initialSortBy === sort.value ? (theme === 'dark' ? '#60a5fa' : '#3b82f6') : ''
             }}
-            onClick={() => setMobileFiltersOpen(false)}
+            onClick={() => {
+              setMobileFiltersOpen(false);
+              trackFilterSelect('sort', sort.value);
+            }}
             aria-label={`Sort by: ${sort.label}`}
           >
             {sort.label}
@@ -261,7 +277,10 @@ export function ClientFilters({
       {/* Mobile filters toggle button (shown only on smaller screens via CSS) */}
       <div 
         className={`${styles.filtersToggle} ${theme === 'dark' ? styles.dark : ''}`}
-        onClick={() => setMobileFiltersOpen(true)}
+        onClick={() => {
+          setMobileFiltersOpen(true);
+          trackEvent('filters_open', { source: 'mobile' });
+        }}
         aria-label={t('common.filter')}
         role="button"
         tabIndex={0}
@@ -287,7 +306,10 @@ export function ClientFilters({
             <h2 className={mobileSidebarTitleClass}>{t('common.filter')}</h2>
             <button 
               className={closeButtonClass}
-              onClick={() => setMobileFiltersOpen(false)}
+              onClick={() => {
+                setMobileFiltersOpen(false);
+                trackEvent('filters_close', { source: 'mobile' });
+              }}
               aria-label={t('common.closeFilters')}
             >
               <CloseIcon className={`${styles.closeIcon} ${theme === 'dark' ? styles.dark : ''}`} />

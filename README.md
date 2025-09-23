@@ -1,3 +1,35 @@
+## 📈 Google Analytics 4 (GA4)
+
+The app includes built-in GA4 instrumentation that respects user consent and tracks page views and key interactions.
+
+### Setup
+
+1. Create a GA4 property at Google Analytics and obtain your Measurement ID (format: `G-XXXXXXXXXX`).
+2. Add the ID to your environment:
+
+   ```env
+   NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+   ```
+
+3. Redeploy/restart the app. GA will only load when the variable is present.
+
+### Privacy & Consent
+
+- Default consent is set to denied for analytics and marketing until the user consents (GDPR-friendly).
+- Our Consent Manager updates GA consent via `gtag('consent','update', ...)` when users change preferences.
+
+### What is tracked
+
+- Page views on route changes.
+- Header interactions: navigation clicks, search submissions, and autocomplete suggestion clicks.
+- Product grid: product card clicks (select item), affiliate link clicks.
+- Product detail page: `view_item`, related product clicks, affiliate clicks.
+- Filters: category/discount/sort selections, mobile filters open/close, section toggles.
+- Product gallery: fullscreen open/close, next/prev, thumbnail clicks, zoom toggle.
+- Theme changes: light/dark.
+
+You can extend tracking via `src/lib/analytics.ts` helpers (`trackEvent`, `trackPageview`, etc.).
+
 # Deal Whisperer - Amazon Deals & Discounts
 
 A modern, accessible, and monetized Amazon deals website built with Next.js, TypeScript, and AWS services.
@@ -64,6 +96,10 @@ A modern, accessible, and monetized Amazon deals website built with Next.js, Typ
    NEXT_PUBLIC_ADSENSE_FOOTER_SLOT=1234567893
    NEXT_PUBLIC_ADSENSE_PRODUCT_SLOT=1234567894
    NEXT_PUBLIC_ADSENSE_CATEGORY_SLOT=1234567895
+
+   # Google Analytics 4 (analytics)
+   # IMPORTANT: Add your GA4 Measurement ID (format: G-XXXXXXXXXX)
+   NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
    
    # Amazon Affiliate (optional)
    AMAZON_AFFILIATE_TAG=your-affiliate-tag-20

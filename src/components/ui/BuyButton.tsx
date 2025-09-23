@@ -1,6 +1,7 @@
 'use client';
 
 import { ReactNode } from 'react';
+import { trackAffiliateClick } from '@/lib/analytics';
 
 interface BuyButtonProps {
   href: string;
@@ -16,7 +17,10 @@ export default function BuyButton({ href, className, iconClassName, children }: 
       target="_blank"
       rel="noopener noreferrer"
       className={className}
-      onClick={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        e.stopPropagation();
+        try { trackAffiliateClick(href, { from: 'buy_button' }); } catch {}
+      }}
     >
       {children}
       <svg

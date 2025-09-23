@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { IProduct } from '@/lib/db/models/product';
 import { useTheme } from './ThemeProvider';
 import styles from './ProductCard.module.css';
+import { trackProductClick, trackAffiliateClick } from '@/lib/analytics';
 
 interface ProductCardProps {
   product: IProduct;
@@ -33,6 +34,7 @@ const ProductBuyButton = ({
       onClick={(e) => {
         // Prevent the event from bubbling
         e.stopPropagation();
+        try { trackAffiliateClick(href, { product_title: productTitle }); } catch {}
       }}
       aria-label={`Buy ${productTitle}`}
     >
@@ -55,7 +57,7 @@ const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
       tabIndex={0}
       aria-label={`${product.title}: $${product.price.toFixed(2)}`}>
 
-      <Link href={`/product/${slug}`} aria-label={`View details of ${product.title}`}>
+      <Link href={`/product/${slug}`} aria-label={`View details of ${product.title}`} onClick={() => trackProductClick(product.asin, product.title, product.price)}>
         <div className={`${styles.imageContainer} ${theme === 'dark' ? styles.dark : ''}`}>
           <Image
             src={product.imageUrls[0] || '/placeholder-product.jpg'}
@@ -80,7 +82,7 @@ const ProductCard = memo(function ProductCard({ product }: ProductCardProps) {
       </Link>
       
       <div className={styles.contentContainer}>
-        <Link href={`/product/${slug}`} aria-hidden="true" tabIndex={-1}>
+        <Link href={`/product/${slug}`} aria-hidden="true" tabIndex={-1} onClick={() => trackProductClick(product.asin, product.title, product.price)}>
           <h3 className={`${styles.title} ${theme === 'dark' ? styles.dark : ''}`}>
             {product.title}
           </h3>

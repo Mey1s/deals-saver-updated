@@ -10,6 +10,7 @@ import styles from './Header.module.css';
 import ThemeAwareImage from './ThemeAwareImage';
 import AccessibleLink from './AccessibleLink';
 import xss from '@/lib/security/xss';
+import { trackSearch, trackEvent, trackMenuToggle } from '@/lib/analytics';
 // import LanguageSwitcher from './LanguageSwitcher';
 
 // Product suggestion type
@@ -302,6 +303,8 @@ function Header() {
     setShowSuggestions(false);
     if (searchQuery.trim()) {
       router.push(`/products?${createQueryString('search', searchQuery)}`);
+      // Track search submit
+      trackSearch(searchQuery.trim());
     } else {
       router.push('/products');
     }
@@ -312,6 +315,8 @@ function Header() {
   // Handle suggestion click
   const handleSuggestionClick = (suggestion: ProductSuggestion) => {
     setShowSuggestions(false);
+    // Track suggestion click
+    trackEvent('search_suggestion_click', { asin: suggestion.asin, name: suggestion.name });
     router.push(`/products/${suggestion.asin}`);
     // Close mobile menu if open
     setMobileMenuOpen(false);
@@ -326,6 +331,8 @@ function Header() {
   const toggleMobileMenu = () => {
     const newMenuState = !mobileMenuOpen;
     setMobileMenuOpen(newMenuState);
+    // Track menu toggle
+    trackMenuToggle(newMenuState ? 'open' : 'close');
     
     // Set focus appropriately when menu opens/closes
     if (newMenuState && mobileMenuRef.current) {
@@ -515,6 +522,7 @@ function Header() {
                       ? `${styles.navLinkActive} ${theme === 'dark' ? styles.dark : ''}` 
                       : `${styles.navLinkNormal} ${theme === 'dark' ? styles.dark : ''}`
                   }`}
+                  onClick={() => trackEvent('nav_click', { href: link.href, label: link.label })}
                 >
                   {t(link.label)}
                 </Link>
@@ -634,7 +642,10 @@ function Header() {
                  ? `${styles.mobileNavLinkActive} ${theme === 'dark' ? styles.dark : ''}` 
                  : `${styles.mobileNavLinkNormal} ${theme === 'dark' ? styles.dark : ''}`
              }`}
-             onClick={handleNavLinkClick}
+             onClick={(e) => {
+               handleNavLinkClick();
+               trackEvent('nav_click', { href: link.href, label: link.label });
+             }}
              aria-current={pathname === link.href ? 'page' : undefined}
              ariaLabel={t(link.label)}
            >
