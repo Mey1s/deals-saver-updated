@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { trackPageview } from '@/lib/analytics';
 
-export default function AnalyticsProvider() {
+function AnalyticsProviderContent() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -40,4 +40,12 @@ export default function AnalyticsProvider() {
   }, [pathname, searchParams]);
 
   return null;
+}
+
+export default function AnalyticsProvider() {
+  return (
+    <Suspense fallback={null}>
+      <AnalyticsProviderContent />
+    </Suspense>
+  );
 }

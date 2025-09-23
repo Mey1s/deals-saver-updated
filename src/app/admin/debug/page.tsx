@@ -1,5 +1,7 @@
+import { Suspense } from 'react';
+
 // Simple debug page without complex dependencies
-export default function AdminDebugPage() {
+function AdminDebugContent() {
 	return (
 		<main style={{ padding: '2rem', maxWidth: 960, margin: '0 auto' }}>
 			<h1>Admin Debug - Simple Version</h1>
@@ -64,5 +66,13 @@ export default function AdminDebugPage() {
 				</div>
 			</div>
 		</main>
+	);
+}
+
+export default function AdminDebugPage() {
+	return (
+		<Suspense fallback={<div>Loading...</div>}>
+			<AdminDebugContent />
+		</Suspense>
 	);
 }

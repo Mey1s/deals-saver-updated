@@ -4,6 +4,7 @@ import React, { memo, useCallback, useEffect, useState, useMemo, useRef } from '
 import { useTranslation } from 'react-i18next';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 import ThemeSwitcher from './ThemeSwitcher';
 import { useTheme } from './ThemeProvider';
 import styles from './Header.module.css';
@@ -87,8 +88,8 @@ function CloseIcon({ className = styles.svgIcon, onClick }: { className?: string
   );
 }
 
-// Main Header component with optimization
-function Header() {
+// Component that uses search params - needs to be wrapped in Suspense
+function HeaderWithSearchParams() {
   const { t, i18n } = useTranslation('common');
   const router = useRouter();
   const pathname = usePathname();
@@ -678,6 +679,15 @@ function Header() {
        </form>
      </div>
     </React.Fragment>
+  );
+}
+
+// Main Header component that wraps the search params component in Suspense
+function Header() {
+  return (
+    <Suspense fallback={<div>Loading header...</div>}>
+      <HeaderWithSearchParams />
+    </Suspense>
   );
 }
 
