@@ -1,0 +1,46 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.mark {
+  width: 36px;
+  height: 36px;
+  transform: rotate(-8deg);
+  transition: transform 0.3s var(--ease);
+}
+
+.logo:hover .mark {
+  transform: rotate(6deg) scale(1.05);
+}
+
+.tag {
+  fill: var(--tag);
+}
+
+.hole {
+  fill: var(--paper);
+}
+
+.glyph {
+  fill: var(--tag-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.accent {
+  color: var(--tag);
+}

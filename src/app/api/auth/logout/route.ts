@@ -1,15 +1,13 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
+import { SESSION_COOKIE, sessionCookieOptions } from '@/lib/auth/session';
+import { getSession } from '@/lib/auth/guards';
+import { audit } from '@/lib/admin/audit';
+import { clientIp } from '@/lib/rateLimit';
 
-export async function POST() {
-  const response = NextResponse.json({ message: 'Logged out' }, { status: 200 });
-  response.cookies.set('admin_session', '', {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax',
-    path: '/',
-    maxAge: 0,
-  });
+export async function POST(request: NextRequest) {
+  const session = await getSession();
+  if (session?.role === 'admin') await audit({ actor: session.email, action: 'auth.logout', ip: clientIp(request) });
+  const response = NextResponse.json({ message: 'Logged out' });
+  response.cookies.set(SESSION_COOKIE, '', sessionCookieOptions(0));
   return response;
 }
-
-

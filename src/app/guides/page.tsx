@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import styles from '../page.module.css';
+import styles from '../content.module.css';
 
 export const metadata = {
-  title: 'Smart Shopping Guides | Deals-Saver - Expert Tips & Strategies',
+  title: 'Shopping guides',
   description: 'Discover expert shopping guides, money-saving strategies, and insider tips to maximize your savings. Learn how to find the best deals and make smarter purchasing decisions.',
   keywords: 'shopping tips, money saving, deal hunting, smart shopping, discount strategies, price comparison',
 };
@@ -17,7 +17,8 @@ export default function GuidesPage() {
       readTime: '8 min read',
       category: 'Beginner',
       image: '/guides/deal-hunting-basics.svg',
-      slug: 'deal-hunting-basics'
+      slug: 'deal-hunting-basics',
+      available: true
     },
     {
       id: 'seasonal-shopping',
@@ -69,7 +70,7 @@ export default function GuidesPage() {
   const categories = ['All', 'Beginner', 'Strategy', 'Tools', 'Advanced', 'Budget', 'Holiday'];
 
   return (
-    <main className={styles.container}>
+    <div className={styles.container}>
       {/* Hero Section */}
       <section className={styles.heroSection}>
         <div className={styles.heroContainer}>
@@ -195,7 +196,7 @@ export default function GuidesPage() {
                     padding: '0.25rem 0.75rem',
                     borderRadius: '1rem',
                     backgroundColor: 'var(--color-primary)',
-                    color: 'white',
+                    color: 'var(--tag-ink)',
                     fontSize: '0.875rem',
                     fontWeight: '600'
                   }}>
@@ -229,20 +230,24 @@ export default function GuidesPage() {
                     }}>
                       {guide.readTime}
                     </span>
+                    {'available' in guide ? (
                     <Link 
-                      href={`/guides/${guide.slug}`}
-                      style={{
-                        color: 'var(--color-primary)',
-                        fontWeight: '600',
-                        textDecoration: 'none',
-                        padding: '0.5rem 1rem',
-                        borderRadius: '0.25rem',
-                        border: '2px solid var(--color-primary)',
-                        transition: 'all 0.3s ease'
-                      }}
-                    >
-                      Read Guide →
-                    </Link>
+                        href={`/guides/${guide.slug}`}
+                        style={{
+                          color: 'var(--color-primary)',
+                          fontWeight: '600',
+                          textDecoration: 'none',
+                          padding: '0.5rem 1rem',
+                          borderRadius: '0.25rem',
+                          border: '2px solid var(--color-primary)',
+                          transition: 'all 0.3s ease'
+                        }}
+                      >
+                        Read Guide →
+                      </Link>
+                    ) : (
+                      <span style={{ color: 'var(--ink-3)', fontWeight: 600, fontSize: '0.875rem' }}>Coming soon</span>
+                    )}
                   </div>
                 </div>
               </article>
@@ -332,6 +337,6 @@ export default function GuidesPage() {
           Back to Home
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

@@ -1,15 +1,25 @@
-import { redirect } from 'next/navigation';
-import { requireAdmin } from '@/lib/auth/guards';
-import AdminAddProductClient from './AdminAddProductClient';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import ProductForm from '@/components/admin/ProductForm';
+import ui from '@/components/admin/admin-ui.module.css';
 
-export default async function AddProductPage() {
-  // Check admin authentication
-  const adminAuth = await requireAdmin();
-  
-  if (!adminAuth.ok) {
-    redirect('/login?redirect=/admin/add-product');
-  }
+export const metadata: Metadata = { title: 'Add product' };
+export const dynamic = 'force-dynamic';
 
-  return <AdminAddProductClient adminEmail={adminAuth.email} />;
+export default function AddProductPage() {
+  return (
+    <>
+      <header className={ui.pageHead}>
+        <div>
+          <p className={ui.eyebrow}>Catalog</p>
+          <h1>Add a product</h1>
+          <p className={ui.mutedText}>
+            Paste the affiliate link, fill in the details, and check the preview before publishing. Have Amazon API access?{' '}
+            <Link href="/admin/import">Import by ASIN</Link> fills everything in for you.
+          </p>
+        </div>
+      </header>
+      <ProductForm />
+    </>
+  );
 }
-

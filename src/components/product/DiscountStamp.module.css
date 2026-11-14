@@ -1,0 +1,62 @@
+.stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--tag);
+  color: var(--tag-ink);
+  transform: rotate(-12deg);
+  box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--tag);
+  line-height: 1;
+  position: relative;
+}
+
+/* Inner dashed ring — the rubber-stamp edge */
+.stamp::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1.5px dashed color-mix(in srgb, var(--tag-ink) 70%, transparent);
+  border-radius: 50%;
+}
+
+.value {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-top: 2px;
+}
+
+.sm {
+  width: 62px;
+  height: 62px;
+}
+
+.sm .value {
+  font-size: 1.05rem;
+}
+
+.sm .label {
+  font-size: 0.55rem;
+}
+
+.lg {
+  width: 104px;
+  height: 104px;
+}
+
+.lg .value {
+  font-size: 1.75rem;
+}
+
+.lg .label {
+  font-size: 0.7rem;
+}

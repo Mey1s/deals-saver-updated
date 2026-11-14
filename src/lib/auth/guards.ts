@@ -1,53 +1,38 @@
+import { cache } from 'react';
 import { cookies } from 'next/headers';
-import { verifyAdminSession } from './session';
+import connectDB from '@/lib/db/connect';
+import UserModel from '@/lib/db/models/user';
+import { SESSION_COOKIE, verifySession, type SessionPayload } from './session';
 
-export async function requireAdmin(): Promise<{ ok: true; email: string } | { ok: false }> {
-  try {
-    const debug = process.env.DEBUG_ADMIN === 'true';
-    
-    if (debug) {
-      console.log('[requireAdmin] Starting admin check');
-      console.log('[requireAdmin] Environment:', process.env.NODE_ENV);
-      console.log('[requireAdmin] Has AUTH_SECRET:', Boolean(process.env.AUTH_SECRET));
-    }
-    
-    const cookieStore = await cookies();
-    if (debug) console.log('[requireAdmin] Got cookie store');
-    
-    const token = cookieStore.get('admin_session')?.value;
-    if (debug) console.log('[requireAdmin] Has token:', Boolean(token));
-    
-    const payload = verifyAdminSession(token);
-    if (debug) console.log('[requireAdmin] Token verification result:', payload ? 'valid' : 'invalid');
-    
-    if (payload && payload.role === 'admin') {
-      if (debug) console.log('[requireAdmin] Admin verified successfully');
-      return { ok: true, email: payload.email };
-    }
-    
-    if (debug) console.log('[requireAdmin] Admin verification failed');
-    return { ok: false };
-  } catch (error) {
-    console.error('[requireAdmin] Error:', error);
-    console.error('[requireAdmin] Error stack:', (error as Error)?.stack);
-    return { ok: false };
-  }
+export async function getSession(): Promise<SessionPayload | null> {
+  const cookieStore = await cookies();
+  return verifySession(cookieStore.get(SESSION_COOKIE)?.value);
 }
 
-export async function getCurrentUser(): Promise<
-  | { isAuthenticated: true; email: string; role: 'admin' | 'regular' }
-  | { isAuthenticated: false }
-> {
+export type AdminCheck = { ok: true; email: string; id: string; name: string } | { ok: false };
+
+/**
+ * Verify the signed session AND re-check the account in the database, so that
+ * removing an admin, changing a password or "sign out everywhere" takes effect
+ * immediately instead of when the 7-day token expires. Fails closed when the
+ * database is unreachable. Cached per request.
+ */
+export const requireAdmin = cache(async (): Promise<AdminCheck> => {
+  const session = await getSession();
+  if (session?.role !== 'admin') return { ok: false };
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('admin_session')?.value;
-    const payload = verifyAdminSession(token);
-    if (payload) return { isAuthenticated: true, email: payload.email, role: payload.role };
-    return { isAuthenticated: false };
+    await connectDB();
+    const user = await UserModel.findOne({ email: session.email }).select('role name sessionVersion').lean();
+    if (!user || user.role !== 'admin' || (user.sessionVersion ?? 0) !== session.sv) return { ok: false };
+    return { ok: true, email: session.email, id: String(user._id), name: user.name };
   } catch (error) {
-    console.error('Error in getCurrentUser:', error);
-    return { isAuthenticated: false };
+    console.error('[auth] admin check failed:', error instanceof Error ? error.message : error);
+    return { ok: false };
   }
+});
+
+/** Only allow same-site relative redirects (blocks `//evil.com` and absolute URLs). */
+export function safeRedirectPath(value: string | null | undefined, fallback = '/admin'): string {
+  if (!value || !value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\')) return fallback;
+  return value;
 }
-
-

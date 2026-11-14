@@ -1,8 +1,7 @@
-import mongoose, { Schema, Document, Types } from 'mongoose';
+import mongoose, { Schema, type Model } from 'mongoose';
 
-// Define an interface for a serialized Product (not extended from Document)
-export interface IProduct {
-  _id?: string; // String representation of MongoDB ObjectId
+/** Product as stored in MongoDB. */
+interface ProductRecord {
   uniqueId: string;
   asin: string;
   title: string;
@@ -14,28 +13,32 @@ export interface IProduct {
   imageUrls: string[];
   videoUrls: string[];
   affiliateLink: string;
+  /** 'manual' = added in the admin form; 'amazon' = imported by the Creators API sync. */
+  source: 'manual' | 'amazon';
+  /** Hidden from the store when false (offer ended, deal expired, item unavailable). */
+  isActive: boolean;
+  /** When price/availability were last confirmed with Amazon. */
+  priceUpdatedAt?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
 
-// Define the MongoDB document type (not exported)
-interface ProductDocument extends Document {
-  uniqueId: string;
-  asin: string;
-  title: string;
-  description: string;
-  price: number;
-  originalPrice?: number;
-  discount: number;
-  category: string;
-  imageUrls: string[];
-  videoUrls: string[];
-  affiliateLink: string;
-  createdAt: Date;
-  updatedAt: Date;
+/**
+ * Product after serialization for React components: plain JSON,
+ * `_id` as string and dates as ISO strings.
+ */
+export interface IProduct
+  extends Omit<ProductRecord, 'createdAt' | 'updatedAt' | 'priceUpdatedAt' | 'uniqueId' | 'description' | 'source' | 'isActive'> {
+  _id: string;
+  description?: string;
+  source?: ProductRecord['source'];
+  isActive?: boolean;
+  priceUpdatedAt?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
-const ProductSchema: Schema = new Schema(
+const ProductSchema = new Schema<ProductRecord>(
   {
     uniqueId: { type: String, required: true, unique: true },
     asin: { type: String, required: true, unique: true },
@@ -48,11 +51,23 @@ const ProductSchema: Schema = new Schema(
     imageUrls: { type: [String], required: true },
     videoUrls: { type: [String], default: [] },
     affiliateLink: { type: String, required: true },
+    source: { type: String, enum: ['manual', 'amazon'], default: 'manual' },
+    isActive: { type: Boolean, default: true },
+    priceUpdatedAt: { type: Date },
   },
   { timestamps: true }
 );
 
-// Create a text index for search functionality
 ProductSchema.index({ title: 'text', description: 'text' });
+ProductSchema.index({ category: 1, createdAt: -1 });
+ProductSchema.index({ discount: -1 });
+ProductSchema.index({ createdAt: -1 });
+ProductSchema.index({ priceUpdatedAt: 1 });
 
-export default mongoose.models.Product || mongoose.model<ProductDocument>('Product', ProductSchema, 'products'); 
+export type { ProductRecord };
+
+const ProductModel: Model<ProductRecord> =
+  (mongoose.models.Product as Model<ProductRecord>) ||
+  mongoose.model<ProductRecord>('Product', ProductSchema, 'products');
+
+export default ProductModel;

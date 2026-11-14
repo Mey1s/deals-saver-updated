@@ -1,0 +1,77 @@
+.wrap {
+  display: grid;
+  place-items: center;
+  padding: 72px var(--gutter) 0;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  border: 2px dashed var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: 10px 10px 0 var(--marker);
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tag);
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input {
+  height: 46px;
+  padding: 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.field input:focus {
+  outline: none;
+  box-shadow: 3px 3px 0 var(--tag);
+}
+
+.error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--tag-soft);
+  color: var(--tag);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form button {
+  margin-top: 8px;
+}
+
+.form button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}

@@ -1,21 +1,21 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import styles from '../page.module.css';
+import styles from '../content.module.css';
 
 export const metadata = {
-  title: 'How Deals-Saver Works | Our Deal Verification Process & Technology',
-  description: 'Discover how Deals-Saver finds, verifies, and curates the best deals. Learn about our proprietary technology and expert verification process.',
+  title: 'How it works',
+  description: 'Discover how Deals Saver finds, verifies, and curates the best deals. Learn about our proprietary technology and expert verification process.',
   keywords: 'deal verification, price tracking, deal curation, savings technology',
 };
 
 export default function HowItWorksPage() {
   return (
-    <main className={styles.container}>
+    <div className={styles.container}>
       {/* Hero Section */}
       <section className={styles.heroSection}>
         <div className={styles.heroContainer}>
           <div className={styles.heroContent}>
-            <h1 className={styles.heroTitle}>How Deals-Saver Works</h1>
+            <h1 className={styles.heroTitle}>How Deals Saver Works</h1>
             <p className={styles.heroDescription}>
               Behind the scenes of finding, verifying, and delivering the best deals to smart shoppers worldwide.
             </p>
@@ -48,7 +48,7 @@ export default function HowItWorksPage() {
                 height: '4rem',
                 borderRadius: '50%',
                 backgroundColor: 'var(--color-primary)',
-                color: 'white',
+                color: 'var(--tag-ink)',
                 fontSize: '1.5rem',
                 fontWeight: '700',
                 flexShrink: 0
@@ -87,7 +87,7 @@ export default function HowItWorksPage() {
                 height: '4rem',
                 borderRadius: '50%',
                 backgroundColor: 'var(--color-primary)',
-                color: 'white',
+                color: 'var(--tag-ink)',
                 fontSize: '1.5rem',
                 fontWeight: '700',
                 flexShrink: 0
@@ -126,7 +126,7 @@ export default function HowItWorksPage() {
                 height: '4rem',
                 borderRadius: '50%',
                 backgroundColor: 'var(--color-primary)',
-                color: 'white',
+                color: 'var(--tag-ink)',
                 fontSize: '1.5rem',
                 fontWeight: '700',
                 flexShrink: 0
@@ -165,7 +165,7 @@ export default function HowItWorksPage() {
                 height: '4rem',
                 borderRadius: '50%',
                 backgroundColor: 'var(--color-primary)',
-                color: 'white',
+                color: 'var(--tag-ink)',
                 fontSize: '1.5rem',
                 fontWeight: '700',
                 flexShrink: 0
@@ -204,7 +204,7 @@ export default function HowItWorksPage() {
                 height: '4rem',
                 borderRadius: '50%',
                 backgroundColor: 'var(--color-primary)',
-                color: 'white',
+                color: 'var(--tag-ink)',
                 fontSize: '1.5rem',
                 fontWeight: '700',
                 flexShrink: 0
@@ -456,7 +456,7 @@ export default function HowItWorksPage() {
               backgroundColor: 'var(--color-card-background)',
               borderRadius: '0.5rem'
             }}>
-              <h3 style={{ color: 'var(--color-primary)', marginBottom: '1rem' }}>Is Deals-Saver really free?</h3>
+              <h3 style={{ color: 'var(--color-primary)', marginBottom: '1rem' }}>Is Deals Saver really free?</h3>
               <p style={{ lineHeight: '1.7' }}>
                 Yes, our service is completely free for users. We're supported by affiliate commissions from retailers, 
                 which allows us to provide our deal-finding service at no cost to you.
@@ -470,7 +470,7 @@ export default function HowItWorksPage() {
       <section className={styles.ctaSection}>
         <h2 className={styles.ctaTitle}>Experience the Difference</h2>
         <p className={styles.ctaDescription}>
-          Join thousands of smart shoppers who trust Deals-Saver for genuine, verified deals that save real money.
+          Join thousands of smart shoppers who trust Deals Saver for genuine, verified deals that save real money.
         </p>
         <div className={styles.buttonContainer}>
           <Link href="/products" className={styles.button}>
@@ -502,6 +502,6 @@ export default function HowItWorksPage() {
           Back to Home
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

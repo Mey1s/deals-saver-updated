@@ -1,20 +1,20 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import styles from '../page.module.css';
+import styles from '../content.module.css';
 
 export const metadata = {
-  title: 'About Deals-Saver | Your Trusted Deals Platform',
-  description: 'Learn about Deals-Saver, our mission, values, and the team dedicated to bringing you the best deals online.',
+  title: 'About us',
+  description: 'Learn about Deals Saver, our mission, values, and the team dedicated to bringing you the best deals online.',
 };
 
 export default function AboutPage() {
   return (
-    <main className={styles.container}>
+    <div className={styles.container}>
       {/* Hero Section */}
       <section className={styles.heroSection}>
         <div className={styles.heroContainer}>
           <div className={styles.heroContent}>
-            <h1 className={styles.heroTitle}>About Deals-Saver</h1>
+            <h1 className={styles.heroTitle}>About Deals Saver</h1>
             <p className={styles.heroDescription}>
               Your trusted platform for discovering the best deals online, bringing value to your shopping experience every day.
             </p>
@@ -31,10 +31,10 @@ export default function AboutPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
               <div>
                 <p style={{ fontSize: '1.125rem', lineHeight: '1.75', marginBottom: '1.5rem' }}>
-                  At Deals-Saver, our mission is simple: to connect shoppers with the best deals available online. We believe that everyone deserves access to quality products at affordable prices, and we work tirelessly to make that a reality.
+                  At Deals Saver, our mission is simple: to connect shoppers with the best deals available online. We believe that everyone deserves access to quality products at affordable prices, and we work tirelessly to make that a reality.
                 </p>
                 <p style={{ fontSize: '1.125rem', lineHeight: '1.75', marginBottom: '1.5rem' }}>
-                  Founded in 2022, Deals-Saver has quickly grown from a small startup to a trusted deals platform used by thousands of savvy shoppers daily. Our team of dedicated deal hunters scours the internet to bring you verified deals that offer genuine value.
+                  Founded in 2022, Deals Saver has quickly grown from a small startup to a trusted deals platform used by thousands of savvy shoppers daily. Our team of dedicated deal hunters scours the internet to bring you verified deals that offer genuine value.
                 </p>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem' }}>
@@ -81,7 +81,7 @@ export default function AboutPage() {
         transition: 'background-color 0.3s ease'
       }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <h2 className={styles.sectionTitle}>How Deals-Saver Works</h2>
+          <h2 className={styles.sectionTitle}>How Deals Saver Works</h2>
           <div style={{ 
             display: 'grid', 
             gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
@@ -179,7 +179,7 @@ export default function AboutPage() {
         transition: 'background-color 0.3s ease'
       }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <h2 className={styles.sectionTitle}>Why Choose Deals-Saver?</h2>
+          <h2 className={styles.sectionTitle}>Why Choose Deals Saver?</h2>
           <div style={{ 
             display: 'grid', 
             gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', 
@@ -254,7 +254,7 @@ export default function AboutPage() {
                 marginBottom: '1.5rem',
                 lineHeight: '1.75'
               }}>
-                "Deals-Saver has saved me hundreds of dollars on essential purchases. The deals are always legitimate and the site is so easy to use!"
+                "Deals Saver has saved me hundreds of dollars on essential purchases. The deals are always legitimate and the site is so easy to use!"
               </p>
               <p style={{ 
                 color: 'var(--color-text-secondary)', 
@@ -279,7 +279,7 @@ export default function AboutPage() {
                 marginBottom: '1.5rem',
                 lineHeight: '1.75'
               }}>
-                "I love how Deals-Saver filters out the noise and only shows deals that are actually worth my time. Trustworthy and reliable!"
+                "I love how Deals Saver filters out the noise and only shows deals that are actually worth my time. Trustworthy and reliable!"
               </p>
               <p style={{ 
                 color: 'var(--color-text-secondary)', 
@@ -304,7 +304,7 @@ export default function AboutPage() {
                 marginBottom: '1.5rem',
                 lineHeight: '1.75'
               }}>
-                "As someone who shops online frequently, Deals-Saver has become my go-to platform for finding quality deals. Their verification process gives me peace of mind."
+                "As someone who shops online frequently, Deals Saver has become my go-to platform for finding quality deals. Their verification process gives me peace of mind."
               </p>
               <p style={{ 
                 color: 'var(--color-text-secondary)', 
@@ -343,6 +343,6 @@ export default function AboutPage() {
           Back to Home
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

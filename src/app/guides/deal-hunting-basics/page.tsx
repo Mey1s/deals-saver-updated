@@ -1,16 +1,16 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import styles from '../../page.module.css';
+import styles from '../../content.module.css';
 
 export const metadata = {
-  title: 'The Complete Guide to Deal Hunting | Expert Tips for Finding Real Deals',
+  title: 'The complete guide to deal hunting',
   description: 'Master the art of finding genuine deals and avoiding fake discounts. Learn the insider secrets that professional deal hunters use to save thousands.',
   keywords: 'deal hunting, fake deals, genuine discounts, price comparison, shopping tips',
 };
 
 export default function DealHuntingBasicsPage() {
   return (
-    <main className={styles.container}>
+    <div className={styles.container}>
       {/* Hero Section */}
       <section className={styles.heroSection}>
         <div className={styles.heroContainer}>
@@ -93,11 +93,11 @@ export default function DealHuntingBasicsPage() {
 
               <div style={{ 
                 padding: '1.5rem', 
-                backgroundColor: '#ffebee', 
+                backgroundColor: 'var(--tag-soft)', 
                 borderRadius: '0.5rem',
                 marginBottom: '2rem'
               }}>
-                <h4 style={{ color: '#d32f2f', marginBottom: '0.5rem' }}>🚩 Red Flag Example</h4>
+                <h4 style={{ color: 'var(--tag)', marginBottom: '0.5rem' }}>🚩 Red Flag Example</h4>
                 <p style={{ margin: 0 }}>
                   A product shows "90% OFF - WAS $500, NOW $50" but checking price history reveals it's been $50 for months. 
                   The $500 price never existed.
@@ -295,41 +295,41 @@ export default function DealHuntingBasicsPage() {
               }}>
                 <div style={{ 
                   padding: '1.5rem', 
-                  backgroundColor: '#ffebee',
+                  backgroundColor: 'var(--tag-soft)',
                   borderRadius: '0.5rem',
                   borderLeft: '4px solid #d32f2f'
                 }}>
-                  <h4 style={{ color: '#d32f2f', marginBottom: '0.5rem' }}>🚩 Fake Urgency</h4>
+                  <h4 style={{ color: 'var(--tag)', marginBottom: '0.5rem' }}>🚩 Fake Urgency</h4>
                   <p>"Only 3 left in stock!" that never changes, or countdown timers that reset when you refresh the page.</p>
                 </div>
                 
                 <div style={{ 
                   padding: '1.5rem', 
-                  backgroundColor: '#ffebee',
+                  backgroundColor: 'var(--tag-soft)',
                   borderRadius: '0.5rem',
                   borderLeft: '4px solid #d32f2f'
                 }}>
-                  <h4 style={{ color: '#d32f2f', marginBottom: '0.5rem' }}>🚩 Impossible Discounts</h4>
+                  <h4 style={{ color: 'var(--tag)', marginBottom: '0.5rem' }}>🚩 Impossible Discounts</h4>
                   <p>90%+ discounts on name-brand items are almost always fake or indicate counterfeit products.</p>
                 </div>
                 
                 <div style={{ 
                   padding: '1.5rem', 
-                  backgroundColor: '#ffebee',
+                  backgroundColor: 'var(--tag-soft)',
                   borderRadius: '0.5rem',
                   borderLeft: '4px solid #d32f2f'
                 }}>
-                  <h4 style={{ color: '#d32f2f', marginBottom: '0.5rem' }}>🚩 No Return Policy</h4>
+                  <h4 style={{ color: 'var(--tag)', marginBottom: '0.5rem' }}>🚩 No Return Policy</h4>
                   <p>Legitimate deals still come with reasonable return policies. "All sales final" on big discounts is suspicious.</p>
                 </div>
                 
                 <div style={{ 
                   padding: '1.5rem', 
-                  backgroundColor: '#ffebee',
+                  backgroundColor: 'var(--tag-soft)',
                   borderRadius: '0.5rem',
                   borderLeft: '4px solid #d32f2f'
                 }}>
-                  <h4 style={{ color: '#d32f2f', marginBottom: '0.5rem' }}>🚩 Poor Website Quality</h4>
+                  <h4 style={{ color: 'var(--tag)', marginBottom: '0.5rem' }}>🚩 Poor Website Quality</h4>
                   <p>Typos, broken links, and unprofessional design often indicate scam sites offering fake deals.</p>
                 </div>
               </div>
@@ -366,11 +366,11 @@ export default function DealHuntingBasicsPage() {
 
               <div style={{ 
                 padding: '1.5rem', 
-                backgroundColor: '#e8f5e8',
+                backgroundColor: 'var(--save-soft)',
                 borderRadius: '0.5rem',
                 marginBottom: '2rem'
               }}>
-                <h4 style={{ color: '#2e7d32', marginBottom: '0.5rem' }}>✅ Real Example</h4>
+                <h4 style={{ color: 'var(--save)', marginBottom: '0.5rem' }}>✅ Real Example</h4>
                 <p style={{ margin: 0 }}>
                   Buying a $100 item: 2% cashback credit card ($2) + 5% Rakuten ($5) + 10% store coupon ($10) + $2 Ibotta cashback = $19 in savings for a final cost of $81.
                 </p>
@@ -402,7 +402,7 @@ export default function DealHuntingBasicsPage() {
                     display: 'inline-block',
                     padding: '1rem 2rem',
                     backgroundColor: 'var(--color-primary)',
-                    color: 'white',
+                    color: 'var(--tag-ink)',
                     borderRadius: '0.5rem',
                     textDecoration: 'none',
                     fontWeight: '600',
@@ -427,15 +427,15 @@ export default function DealHuntingBasicsPage() {
           }}>
             ← All Guides
           </Link>
-          <Link href="/guides/seasonal-shopping-calendar" style={{ 
+          <Link href="/products?sortBy=discount-desc" style={{ 
             color: 'var(--color-primary)', 
             textDecoration: 'none',
             fontWeight: '600'
           }}>
-            Next: Seasonal Shopping →
+            Browse today's biggest deals →
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

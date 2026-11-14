@@ -1,356 +1,252 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import ProductCard from '@/components/ProductCard';
-import connectDB from '@/lib/db/connect';
-import ProductModel, { IProduct } from '@/lib/db/models/product';
+import CategoryIcon from '@/components/icons/CategoryIcon';
+import DiscountStamp from '@/components/product/DiscountStamp';
+import ProductGrid from '@/components/product/ProductGrid';
+import SectionHeader from '@/components/ui/SectionHeader';
+import { CATEGORIES } from '@/constants/categories';
+import { buildProductsHref } from '@/lib/products/filters';
+import { formatPrice, primaryImage, productHref, savingsAmount } from '@/lib/products/format';
+import { getCategoryStats, getNewestProducts, getStoreStats, getTopDeals } from '@/lib/products/queries';
 import styles from './page.module.css';
-import HeroSection from '@/components/HeroSection';
-import CtaSection from '@/components/CtaSection';
 
-// Import translations directly
-import enCommon from '@/locales/en/common.json';
-import heCommon from '@/locales/he/common.json';
-import esCommon from '@/locales/es/common.json';
+export const revalidate = 60;
 
-// Simple server-side translation without relying on cookies
-// Just using default English translations
-const t = enCommon.common;
+const STEPS = [
+  {
+    title: 'We watch the prices',
+    text: 'We track Amazon listings and flag the ones that genuinely drop below their usual price.',
+  },
+  {
+    title: 'We check the markdown',
+    text: 'A “70% off” sticker is only useful if the original price was real. Inflated list prices get skipped.',
+  },
+  {
+    title: 'You clip the deal',
+    text: 'Open the tag, compare the numbers, and buy on Amazon. No accounts, no fees, no coupons to print.',
+  },
+];
 
-// Set revalidation period - adjust as needed based on your data update frequency
-export const revalidate = 60; // revalidate this page every 60 seconds
-
-// Function to properly serialize MongoDB documents
-const serializeDocument = (doc: any): IProduct => {
-  const plainDoc = JSON.parse(JSON.stringify(doc));
-  
-  // Ensure _id is a string
-  if (plainDoc._id) {
-    plainDoc._id = plainDoc._id.toString();
-  }
-  
-  return plainDoc as IProduct;
-};
-
-// Data fetching functions with built-in Next.js revalidation
-async function getFeaturedProducts() {
-  await connectDB();
-  // Get products with highest discounts (max 6)
-  const products = await ProductModel.find({})
-    .select('title price originalPrice discount imageUrls videoUrls asin category affiliateLink') // Select only needed fields
-    .sort({ discount: -1 })
-    .limit(8)
-    .lean();
-    
-  // Serialize products to plain objects
-  return products.map(serializeDocument);
-}
-
-async function getNewProducts() {
-  await connectDB();
-  // Get newest products (max 8)
-  const products = await ProductModel.find({})
-    .select('title price originalPrice discount imageUrls videoUrls asin category affiliateLink') // Select only needed fields
-    .sort({ createdAt: -1 })
-    .limit(8)
-    .lean();
-    
-  // Serialize products to plain objects
-  return products.map(serializeDocument);
-}
-
-export default async function Home() {
-  const [featuredProducts, newProducts] = await Promise.all([
-    getFeaturedProducts(),
-    getNewProducts(),
+export default async function HomePage() {
+  const [topDeals, newest, categories, stats] = await Promise.all([
+    getTopDeals(9),
+    getNewestProducts(8),
+    getCategoryStats(),
+    getStoreStats(),
   ]);
 
+  const [spotlight, ...markdowns] = topDeals;
+  const aisles =
+    categories.length > 0
+      ? categories.slice(0, 10)
+      : CATEGORIES.slice(0, 10).map((c) => ({ name: c.name, icon: c.icon, count: 0, maxDiscount: 0 }));
+  const today = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date());
+
   return (
-    <main className={styles.container}>
-      {/* Hero Section */}
-      <HeroSection 
-        title={t.findAmazingDeals}
-        description={t.discoverDiscounts}
-        buttonText={t.browseAllDeals}
-      />
-
-      {/* Featured Products */}
-      {/* <section aria-labelledby="featured-items-title">
-        <div className={styles.sectionHeader}>
-          <h2 id="featured-items-title" className={styles.sectionTitle}>{t.featured}</h2>
-          <Link 
-            href="/products?sortBy=discount-desc" 
-            className={styles.viewAllLink}
-            aria-label={`${t.viewAll} ${t.featured.toLowerCase()}`}
-          >
-            {t.viewAll}
-          </Link>
-        </div>
-        
-        {featuredProducts.length > 0 ? (
-          <div 
-            className={styles.productsGrid}
-            role="region"
-            aria-label="Featured products grid"
-          >
-            {featuredProducts.map((product) => (
-              <ProductCard key={product._id} product={product} />
-            ))}
-          </div>
-        ) : (
-          <p 
-            className={styles.noProductsMessage}
-            role="status"
-          >
-            {t.noFeaturedProducts}
+    <>
+      {/* ---------------------------------------------------------- Hero */}
+      <section className={styles.hero}>
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>
+            <span>Today’s clippings</span>
+            <span aria-hidden="true">·</span>
+            <time>{today}</time>
           </p>
-        )}
-      </section> */}
+          <h1 className={styles.headline}>
+            Prices, <span className="marker">slashed.</span>
+            <br />
+            Deals, <em className={styles.scribble}>clipped.</em>
+          </h1>
+          <p className={styles.lede}>
+            Real Amazon price drops, checked daily and sorted by how much you actually save. Skip the
+            scroll — grab the tag and go.
+          </p>
+          <div className={styles.heroActions}>
+            <Link href="/products" className="btn btn-primary">
+              Browse all deals
+            </Link>
+            <Link href={buildProductsHref({}, { sortBy: 'discount-desc' })} className="btn btn-ghost">
+              Biggest markdowns
+            </Link>
+          </div>
 
-      {/* New Products */}
-      <section aria-labelledby="new-items-title">
-        <div className={styles.sectionHeader}>
-          <h2 id="new-items-title" className={styles.sectionTitle}>New Products</h2>
-          <Link 
-            href="/products?sortBy=newest" 
-            className={styles.viewAllLink}
-            aria-label={`${t.viewAll} new products`}
-          >
-            {t.viewAll}
-          </Link>
+          {stats.totalDeals > 0 && (
+            <dl className={styles.receipt}>
+              <div>
+                <dt>Live deals</dt>
+                <dd>{stats.totalDeals.toLocaleString('en-US')}</dd>
+              </div>
+              <div>
+                <dt>Avg. discount</dt>
+                <dd>−{stats.averageDiscount}%</dd>
+              </div>
+              <div>
+                <dt>Deepest cut</dt>
+                <dd className={styles.hot}>−{stats.maxDiscount}%</dd>
+              </div>
+            </dl>
+          )}
         </div>
-        
-        {newProducts.length > 0 ? (
-          <div 
-            className={styles.productsGrid}
-            role="region"
-            aria-label="New products grid"
-          >
-            {newProducts.map((product) => (
-              <ProductCard key={product._id} product={product} />
+
+        {spotlight ? (
+          <article className={styles.coupon}>
+            <div className={styles.couponCut} aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="6" cy="6" r="3" />
+                <circle cx="6" cy="18" r="3" />
+                <path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12" />
+              </svg>
+            </div>
+            <p className={styles.couponLabel}>Deal of the day</p>
+            <div className={styles.couponMedia}>
+              <Image
+                src={primaryImage(spotlight)}
+                alt=""
+                fill
+                sizes="(max-width: 900px) 80vw, 380px"
+                className={styles.couponImage}
+                priority
+              />
+              <DiscountStamp discount={spotlight.discount} size="lg" className={styles.couponStamp} />
+            </div>
+            <h2 className={styles.couponTitle}>
+              <Link href={productHref(spotlight)}>{spotlight.title}</Link>
+            </h2>
+            <div className={styles.couponPrice}>
+              <span>{formatPrice(spotlight.price)}</span>
+              {savingsAmount(spotlight) > 0 && <s>{formatPrice(spotlight.originalPrice!)}</s>}
+            </div>
+            <Link href={productHref(spotlight)} className={`btn btn-ink ${styles.couponCta}`}>
+              Open this tag →
+            </Link>
+          </article>
+        ) : (
+          <div className={styles.emptyCoupon}>
+            <p className={styles.couponLabel}>Deal of the day</p>
+            <p>Fresh deals are on their way. Check back soon — or browse the guides while you wait.</p>
+            <Link href="/guides" className="btn btn-ghost">
+              Read the guides
+            </Link>
+          </div>
+        )}
+      </section>
+
+      {/* ------------------------------------------------------- Ticker */}
+      {topDeals.length > 2 && (
+        <div className={styles.ticker} aria-label="Top deals right now">
+          <div className={styles.tickerTrack}>
+            {[0, 1].map((copy) => (
+              <ul key={copy} className={styles.tickerList} aria-hidden={copy === 1}>
+                {topDeals.map((product) => (
+                  <li key={product._id}>
+                    <Link href={productHref(product)} tabIndex={copy === 1 ? -1 : undefined}>
+                      <strong>−{product.discount}%</strong> {product.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             ))}
           </div>
-        ) : (
-                  <p 
-          className={styles.noProductsMessage}
-          role="status"
-        >
-          No new products found. Check back soon!
-        </p>
+        </div>
+      )}
+
+      <div className={styles.page}>
+        {/* ---------------------------------------------------- Aisles */}
+        <section aria-labelledby="aisles-title">
+          <SectionHeader id="aisles-title" kicker="Shop by aisle" title="Where are we headed?" href="/categories" linkLabel="All categories" />
+          <ul className={styles.aisles}>
+            {aisles.map((aisle) => (
+              <li key={aisle.name}>
+                <Link href={buildProductsHref({}, { category: aisle.name })} className={styles.aisle}>
+                  <span className={styles.aisleIcon}>
+                    <CategoryIcon iconName={aisle.icon} />
+                  </span>
+                  <span className={styles.aisleName}>{aisle.name}</span>
+                  {aisle.count > 0 && (
+                    <span className={styles.aisleMeta}>
+                      {aisle.count} {aisle.count === 1 ? 'deal' : 'deals'}
+                      {aisle.maxDiscount > 0 && <> · up to −{aisle.maxDiscount}%</>}
+                    </span>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* ------------------------------------------------- Markdowns */}
+        {markdowns.length > 0 && (
+          <section aria-labelledby="markdowns-title">
+            <SectionHeader
+              id="markdowns-title"
+              kicker="Biggest markdowns"
+              title="The deepest cuts right now"
+              href={buildProductsHref({}, { sortBy: 'discount-desc' })}
+              linkLabel="See all"
+            />
+            <ProductGrid products={markdowns} />
+          </section>
         )}
-      </section>
 
-      {/* How It Works Section */}
-      <section style={{ 
-        padding: '4rem 1rem', 
-        backgroundColor: 'var(--color-background-secondary)'
-      }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <h2 className={styles.sectionTitle}>How Deals-Saver Works</h2>
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-            gap: '2rem',
-            marginTop: '2rem'
-          }}>
-            <div style={{ 
-              padding: '2rem', 
-              backgroundColor: 'var(--color-card-background)',
-              borderRadius: '0.5rem',
-              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-              textAlign: 'center'
-            }}>
-              <div style={{ 
-                fontSize: '3rem', 
-                marginBottom: '1rem',
-                color: 'var(--color-primary)'
-              }}>🔍</div>
-              <h3 style={{ marginBottom: '1rem', color: 'var(--color-heading)' }}>We Find Deals</h3>
-              <p>Our advanced algorithms scan thousands of retailers 24/7 to discover the best deals and price drops.</p>
+        {/* ---------------------------------------------------- Newest */}
+        <section aria-labelledby="newest-title">
+          <SectionHeader id="newest-title" kicker="Fresh off the shelf" title="Just clipped" href="/products" linkLabel="All deals" />
+          {newest.length > 0 ? (
+            <ProductGrid products={newest} />
+          ) : (
+            <div className={styles.empty}>
+              <p className={styles.emptyTitle}>The shelves are being restocked.</p>
+              <p>No deals are live at the moment. New price drops are added regularly — check back soon.</p>
             </div>
-            
-            <div style={{ 
-              padding: '2rem', 
-              backgroundColor: 'var(--color-card-background)',
-              borderRadius: '0.5rem',
-              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-              textAlign: 'center'
-            }}>
-              <div style={{ 
-                fontSize: '3rem', 
-                marginBottom: '1rem',
-                color: 'var(--color-primary)'
-              }}>✅</div>
-              <h3 style={{ marginBottom: '1rem', color: 'var(--color-heading)' }}>We Verify Quality</h3>
-              <p>Every deal is manually reviewed by our expert team to ensure it offers genuine value and comes from reputable retailers.</p>
-            </div>
-            
-            <div style={{ 
-              padding: '2rem', 
-              backgroundColor: 'var(--color-card-background)',
-              borderRadius: '0.5rem',
-              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-              textAlign: 'center'
-            }}>
-              <div style={{ 
-                fontSize: '3rem', 
-                marginBottom: '1rem',
-                color: 'var(--color-primary)'
-              }}>💰</div>
-              <h3 style={{ marginBottom: '1rem', color: 'var(--color-heading)' }}>You Save Money</h3>
-              <p>Browse our curated selection of verified deals and save hundreds of dollars on your favorite products.</p>
-            </div>
-          </div>
-          
-          <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-            <Link 
-              href="/how-it-works"
-              style={{
-                padding: '1rem 2rem',
-                backgroundColor: 'transparent',
-                color: 'var(--color-primary)',
-                border: '2px solid var(--color-primary)',
-                borderRadius: '0.5rem',
-                textDecoration: 'none',
-                fontWeight: '600',
-                transition: 'all 0.3s ease'
-              }}
-            >
-              Learn More About Our Process →
+          )}
+        </section>
+
+        {/* ------------------------------------------------ How it works */}
+        <section className={styles.how} aria-labelledby="how-title">
+          <div className={styles.howIntro}>
+            <p className={styles.kicker}>How we clip deals</p>
+            <h2 id="how-title" className={styles.howTitle}>
+              Three steps.
+              <br />
+              Zero fake discounts.
+            </h2>
+            <Link href="/how-it-works" className="btn btn-ghost">
+              The full process
             </Link>
           </div>
-        </div>
-      </section>
+          <ol className={styles.steps}>
+            {STEPS.map((step, index) => (
+              <li key={step.title} className={styles.step}>
+                <span className={styles.stepNo}>{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-      {/* Why Choose Us Section */}
-      <section style={{ padding: '4rem 1rem' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <h2 className={styles.sectionTitle}>Why Smart Shoppers Choose Deals-Saver</h2>
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', 
-            gap: '2rem',
-            marginTop: '2rem'
-          }}>
-            <div style={{ 
-              padding: '2rem', 
-              backgroundColor: 'var(--color-card-background)',
-              borderRadius: '0.5rem',
-              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-            }}>
-              <h3 style={{ color: 'var(--color-primary)', marginBottom: '1rem' }}>100% Verified Deals</h3>
-              <p>Every deal is manually checked for authenticity. No fake discounts or inflated "original" prices.</p>
-            </div>
-            
-            <div style={{ 
-              padding: '2rem', 
-              backgroundColor: 'var(--color-card-background)',
-              borderRadius: '0.5rem',
-              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-            }}>
-              <h3 style={{ color: 'var(--color-primary)', marginBottom: '1rem' }}>Expert Curation</h3>
-              <p>Our team of shopping experts curates only the most valuable deals worth your time and money.</p>
-            </div>
-            
-            <div style={{ 
-              padding: '2rem', 
-              backgroundColor: 'var(--color-card-background)',
-              borderRadius: '0.5rem',
-              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-            }}>
-              <h3 style={{ color: 'var(--color-primary)', marginBottom: '1rem' }}>Real-Time Updates</h3>
-              <p>Deals are updated continuously. Expired offers are removed immediately so you never miss out.</p>
-            </div>
-            
-            <div style={{ 
-              padding: '2rem', 
-              backgroundColor: 'var(--color-card-background)',
-              borderRadius: '0.5rem',
-              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-            }}>
-              <h3 style={{ color: 'var(--color-primary)', marginBottom: '1rem' }}>Free Forever</h3>
-              <p>No fees, no subscriptions, no hidden costs. Our service is completely free and always will be.</p>
-            </div>
+        {/* ---------------------------------------------------- Guides */}
+        <section className={styles.guide}>
+          <div>
+            <p className={styles.kicker}>From the guides</p>
+            <h2 className={styles.guideTitle}>Spot a fake “was” price in ten seconds.</h2>
+            <p>
+              Our deal-hunting basics guide covers price history, list-price tricks and when to wait for
+              a better drop.
+            </p>
           </div>
-        </div>
-      </section>
-
-      {/* Shopping Tips Section */}
-      <section style={{ 
-        padding: '4rem 1rem', 
-        backgroundColor: 'var(--color-background-secondary)'
-      }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <h2 className={styles.sectionTitle}>Smart Shopping Tips</h2>
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', 
-            gap: '2rem',
-            marginTop: '2rem'
-          }}>
-            <div style={{ 
-              padding: '2rem', 
-              backgroundColor: 'var(--color-card-background)',
-              borderRadius: '0.5rem',
-              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-            }}>
-              <h3 style={{ color: 'var(--color-primary)', marginBottom: '1rem' }}>🕒 Time Your Purchases</h3>
-              <p style={{ marginBottom: '1rem' }}>Major sales happen predictably. Electronics are cheapest during Black Friday, clothing at season ends, and appliances during holiday weekends.</p>
-              <Link href="/guides/seasonal-shopping-calendar" style={{ color: 'var(--color-primary)', fontWeight: '600' }}>
-                View Seasonal Calendar →
-              </Link>
-            </div>
-            
-            <div style={{ 
-              padding: '2rem', 
-              backgroundColor: 'var(--color-card-background)',
-              borderRadius: '0.5rem',
-              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-            }}>
-              <h3 style={{ color: 'var(--color-primary)', marginBottom: '1rem' }}>🔍 Check Price History</h3>
-              <p style={{ marginBottom: '1rem' }}>Before buying, verify that the "sale" price is actually a good deal. Many retailers inflate original prices to make discounts look better.</p>
-              <Link href="/guides/deal-hunting-basics" style={{ color: 'var(--color-primary)', fontWeight: '600' }}>
-                Learn How →
-              </Link>
-            </div>
-            
-            <div style={{ 
-              padding: '2rem', 
-              backgroundColor: 'var(--color-card-background)',
-              borderRadius: '0.5rem',
-              boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-            }}>
-              <h3 style={{ color: 'var(--color-primary)', marginBottom: '1rem' }}>💳 Stack Your Savings</h3>
-              <p style={{ marginBottom: '1rem' }}>Combine store sales with cashback credit cards, coupon codes, and loyalty rewards for maximum savings of 40%+.</p>
-              <Link href="/guides/coupon-stacking-techniques" style={{ color: 'var(--color-primary)', fontWeight: '600' }}>
-                Master Stacking →
-              </Link>
-            </div>
-          </div>
-          
-          <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-            <Link 
-              href="/guides"
-              style={{
-                padding: '1rem 2rem',
-                backgroundColor: 'var(--color-primary)',
-                color: 'white',
-                borderRadius: '0.5rem',
-                textDecoration: 'none',
-                fontWeight: '600',
-                transition: 'transform 0.3s ease'
-              }}
-            >
-              Explore All Shopping Guides →
+          <div className={styles.guideActions}>
+            <Link href="/guides/deal-hunting-basics" className="btn btn-primary">
+              Read the guide
+            </Link>
+            <Link href="/guides" className="btn btn-ghost">
+              All guides
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <CtaSection
-        titleText={t.neverMissADeal}
-        descriptionText="Join our community to get notified about the best deals as soon as they're available."
-        buttonText={t.exploreAllDeals}
-      />
-    </main>
+        </section>
+      </div>
+    </>
   );
 }

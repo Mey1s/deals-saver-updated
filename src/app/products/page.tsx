@@ -1,211 +1,123 @@
-import { Metadata } from 'next';
-import { cache } from 'react';
-import ProductCard from '@/components/ProductCard';
-import connectDB from '@/lib/db/connect';
-import ProductModel, { IProduct } from '@/lib/db/models/product';
-import { serializeDocuments } from '@/lib/utils/mongodb';
-import enCommon from '@/locales/en/common.json';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import ProductGrid from '@/components/product/ProductGrid';
+import Filters from '@/components/products/Filters';
+import Pagination from '@/components/products/Pagination';
+import { CategoryAd, ContentAd } from '@/components/ads';
+import { buildProductsHref, parseProductFilters, type ProductFilters, type SortOption } from '@/lib/products/filters';
+import { getCategoryStats, listProducts } from '@/lib/products/queries';
 import styles from './page.module.css';
-// Import client components
-import { ClientFilters } from '@/components/products/ClientFilters';
-import { ClientProductsHeader } from '@/components/products/ClientProductsHeader';
-import { ClientPagination } from '@/components/products/ClientPagination';
-import { ContentAd, CategoryAd, SidebarAd } from "@/components/ads";
 
-export const metadata: Metadata = {
-  title: `${enCommon.common.title} - ${enCommon.common.products}`,
-  description: enCommon.common.discoverDiscounts,
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+const SORT_LABELS: Record<SortOption, string> = {
+  newest: 'Newest',
+  'discount-desc': 'Biggest discount',
+  'price-asc': 'Price: low → high',
+  'price-desc': 'Price: high → low',
 };
 
-interface ProductsPageProps {
-  searchParams: {
-    page?: string;
-    category?: string;
-    minDiscount?: string;
-    search?: string;
-    sortBy?: string;
+function heading(filters: ProductFilters): string {
+  if (filters.search) return `Results for “${filters.search}”`;
+  if (filters.category) return filters.category;
+  return 'All deals';
+}
+
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
+  const filters = parseProductFilters(await searchParams);
+  const hasFilters = Boolean(filters.search || filters.minDiscount || filters.page > 1);
+  return {
+    title: heading(filters),
+    description: filters.category
+      ? `The best ${filters.category} deals on Amazon, sorted by real savings.`
+      : 'Browse every live Amazon deal. Filter by category and minimum discount.',
+    // Keep filtered/paged variations out of the index; category pages stay indexable.
+    robots: hasFilters ? { index: false, follow: true } : undefined,
+    alternates: { canonical: buildProductsHref({ category: filters.category }) },
   };
 }
 
-interface PaginationInfo {
-  page: number;
-  limit: number;
-  total: number;
-  totalPages: number;
-  hasNextPage: boolean;
-  hasPrevPage: boolean;
-}
+export default async function ProductsPage({ searchParams }: { searchParams: SearchParams }) {
+  const filters = parseProductFilters(await searchParams);
+  const [{ products, pagination }, categories] = await Promise.all([listProducts(filters), getCategoryStats()]);
 
-interface ProductsData {
-  products: IProduct[];
-  pagination: PaginationInfo;
-}
+  const first = (pagination.page - 1) * pagination.limit + 1;
+  const last = first + products.length - 1;
+  const activeChips = [
+    filters.search && { label: `“${filters.search}”`, href: buildProductsHref(filters, { search: undefined }) },
+    filters.category && { label: filters.category, href: buildProductsHref(filters, { category: undefined }) },
+    filters.minDiscount > 0 && {
+      label: `${filters.minDiscount}%+ off`,
+      href: buildProductsHref(filters, { minDiscount: 0 }),
+    },
+  ].filter(Boolean) as { label: string; href: string }[];
 
-// Cache product data fetching
-const getCachedProducts = cache(
-  async (searchParams: ProductsPageProps['searchParams']): Promise<ProductsData> => {
-    try {
-      await connectDB();
-      
-      const resolvedParams = await Promise.resolve(searchParams);
-      
-      const query: Record<string, any> = {};
-      
-      // Apply filters
-      if (resolvedParams?.category) {
-        query.category = resolvedParams.category;
-      }
-      
-      if (resolvedParams?.minDiscount) {
-        query.discount = { $gte: parseInt(resolvedParams.minDiscount) };
-      }
-      
-      if (resolvedParams?.search) {
-        query.$text = { $search: resolvedParams.search };
-      }
-      
-      // Parse pagination parameters
-      const pageNum = parseInt(resolvedParams?.page || '1');
-      const limit = 12; // Products per page
-      const skip = (pageNum - 1) * limit;
-      
-      // Determine sort order
-      let sort: { [key: string]: 1 | -1 } = { createdAt: -1 }; // Default sort: newest first
-      
-      if (resolvedParams?.sortBy === 'price-asc') {
-        sort = { price: 1 };
-      } else if (resolvedParams?.sortBy === 'price-desc') {
-        sort = { price: -1 };
-      } else if (resolvedParams?.sortBy === 'discount-desc') {
-        sort = { discount: -1 };
-      }
-      
-      // Use Promise.all to run queries in parallel
-      const [total, products] = await Promise.all([
-        ProductModel.countDocuments(query),
-        ProductModel.find(query)
-          .select('title price originalPrice discount imageUrls videoUrls asin category affiliateLink')
-          .sort(sort)
-          .skip(skip)
-          .limit(limit)
-          .lean()
-      ]);
-      
-      // Calculate pagination info
-      const totalPages = Math.ceil(total / limit);
-      const hasNextPage = pageNum < totalPages;
-      const hasPrevPage = pageNum > 1;
-      
-      return {
-        products: serializeDocuments<IProduct>(products),
-        pagination: {
-          page: pageNum,
-          limit,
-          total,
-          totalPages,
-          hasNextPage,
-          hasPrevPage
-        }
-      };
-    } catch (error) {
-      console.error('Error fetching products:', error);
-      return {
-        products: [],
-        pagination: {
-          page: 1,
-          limit: 12,
-          total: 0,
-          totalPages: 0,
-          hasNextPage: false,
-          hasPrevPage: false
-        }
-      };
-    }
-  }
-);
-
-// Cache categories data fetching
-const getCachedCategories = cache(
-  async (): Promise<string[]> => {
-    try {
-      await connectDB();
-      
-      // Get all unique categories from products collection
-      const categories = await ProductModel.aggregate([
-        { $group: { _id: '$category' } },
-        { $sort: { _id: 1 } }
-      ]);
-      
-      // Return an array of simple strings to avoid passing MongoDB ObjectId
-      return categories.map((item: { _id: string }) => item._id);
-    } catch (error) {
-      console.error('Error fetching categories:', error);
-      return [];
-    }
-  }
-);
-
-export default async function ProductsPage({
-  searchParams,
-}: {
-  searchParams: { [key: string]: string | string[] | undefined };
-}) {
-  // Await searchParams before accessing it
-  const resolvedParams = await Promise.resolve(searchParams);
-  
-  // Destructure search parameters
-  const { category, minDiscount, search, sortBy, page } = resolvedParams;
-  
-  // Fetch data in parallel
-  const [productsData, categories] = await Promise.all([
-    getCachedProducts(resolvedParams),
-    getCachedCategories()
-  ]);
-  
-  const { products, pagination } = productsData;
-  
   return (
-    <div className={styles.container}>
-      {/* <ClientProductsHeader 
-        totalProducts={products.length} 
-        searchParams={searchParams}
-      />
-       */}
-      <div className={styles.mainContent}>
-        <aside className={styles.sidebar}>
-          <ClientFilters 
-            category={category as string}
-            minDiscount={minDiscount as string}
-            search={search as string}
-            sortBy={sortBy as string}
-          />
-          <SidebarAd />
-        </aside>
-        
-        <main className={styles.productsSection}>
-          <CategoryAd />
-          
-          <div className={styles.productsGrid}>
-            {products.map((product) => (
-              <ProductCard key={product._id} product={product} />
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <p className={styles.kicker}>The deal shelf</p>
+        <h1 className={styles.title}>{heading(filters)}</h1>
+        <p className={styles.count} aria-live="polite">
+          {pagination.total > 0
+            ? `Showing ${first}–${last} of ${pagination.total.toLocaleString('en-US')} deals`
+            : 'No deals match right now'}
+        </p>
+        {activeChips.length > 0 && (
+          <ul className={styles.active} aria-label="Active filters">
+            {activeChips.map((chip) => (
+              <li key={chip.label}>
+                <Link href={chip.href} className={styles.activeChip} aria-label={`Remove filter ${chip.label}`}>
+                  {chip.label} <span aria-hidden="true">×</span>
+                </Link>
+              </li>
             ))}
-          </div>
-          
-          {products.length > 0 && (
+            <li>
+              <Link href="/products" className={styles.clear}>
+                Clear all
+              </Link>
+            </li>
+          </ul>
+        )}
+      </header>
+
+      <div className={styles.layout}>
+        <Filters filters={filters} categories={categories} />
+
+        <section className={styles.results} aria-label="Products">
+          <nav className={styles.sortBar} aria-label="Sort">
+            <span className={styles.sortLabel}>Sort</span>
+            {(Object.keys(SORT_LABELS) as SortOption[]).map((sort) => (
+              <Link
+                key={sort}
+                href={buildProductsHref(filters, { sortBy: sort })}
+                className={styles.sort}
+                aria-current={filters.sortBy === sort ? 'true' : undefined}
+                scroll={false}
+              >
+                {SORT_LABELS[sort]}
+              </Link>
+            ))}
+          </nav>
+
+          <CategoryAd />
+
+          {products.length > 0 ? (
             <>
+              <ProductGrid products={products} priorityCount={4} dense />
               <ContentAd />
-              <ClientPagination pagination={pagination} searchParams={searchParams} />
+              <Pagination pagination={pagination} filters={filters} />
             </>
-          )}
-          
-          {products.length === 0 && (
-            <div className={styles.noProducts}>
-              <h2>No products found</h2>
-              <p>Try adjusting your filters or search terms</p>
+          ) : (
+            <div className={styles.empty}>
+              <p className={styles.emptyTitle}>Nothing on this shelf.</p>
+              <p>Try a lower minimum discount, another category, or a broader search.</p>
+              <Link href="/products" className="btn btn-primary">
+                See all deals
+              </Link>
             </div>
           )}
-        </main>
+        </section>
       </div>
     </div>
   );
-} 
+}

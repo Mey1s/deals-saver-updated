@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import styles from '../page.module.css';
+import styles from '../content.module.css';
 
 export const metadata = {
-  title: 'Frequently Asked Questions | Deals-Saver Help Center',
-  description: 'Find answers to common questions about Deals-Saver, our deal verification process, how to save money, and shopping tips.',
+  title: 'FAQ',
+  description: 'Find answers to common questions about Deals Saver, our deal verification process, how to save money, and shopping tips.',
   keywords: 'FAQ, help, deals, shopping questions, savings tips, deal verification',
 };
 
@@ -13,20 +13,20 @@ export default function FAQPage() {
       title: "Getting Started",
       questions: [
         {
-          question: "What is Deals-Saver and how does it work?",
-          answer: "Deals-Saver is a free platform that finds, verifies, and curates the best deals from thousands of retailers. Our team of experts and advanced algorithms work 24/7 to discover genuine savings opportunities and present them in an easy-to-browse format. We earn small commissions from retailers when you make purchases through our links, which keeps our service free for you."
+          question: "What is Deals Saver and how does it work?",
+          answer: "Deals Saver is a free platform that finds, verifies, and curates the best deals from thousands of retailers. Our team of experts and advanced algorithms work 24/7 to discover genuine savings opportunities and present them in an easy-to-browse format. We earn small commissions from retailers when you make purchases through our links, which keeps our service free for you."
         },
         {
-          question: "Is Deals-Saver really free to use?",
-          answer: "Yes, absolutely! Deals-Saver is completely free for all users. We don't charge any membership fees, subscription costs, or hidden charges. Our revenue comes from affiliate commissions paid by retailers when you make purchases through our verified links."
+          question: "Is Deals Saver really free to use?",
+          answer: "Yes, absolutely! Deals Saver is completely free for all users. We don't charge any membership fees, subscription costs, or hidden charges. Our revenue comes from affiliate commissions paid by retailers when you make purchases through our verified links."
         },
         {
-          question: "How do I find deals on Deals-Saver?",
+          question: "How do I find deals on Deals Saver?",
           answer: "You can browse deals in several ways: visit our homepage for featured deals, use the search bar to find specific products, browse by category, or use our filters to narrow down results by discount percentage, price range, or retailer. You can also sign up for our newsletter to receive personalized deal alerts."
         },
         {
-          question: "Do I need to create an account to use Deals-Saver?",
-          answer: "No account is required to browse and use deals on Deals-Saver. However, creating a free account allows you to save favorite deals, set up personalized alerts, and receive tailored recommendations based on your shopping preferences."
+          question: "Do I need to create an account to use Deals Saver?",
+          answer: "No account is required to browse and use deals on Deals Saver. However, creating a free account allows you to save favorite deals, set up personalized alerts, and receive tailored recommendations based on your shopping preferences."
         }
       ]
     },
@@ -55,7 +55,7 @@ export default function FAQPage() {
       title: "Shopping & Savings",
       questions: [
         {
-          question: "How much money can I really save using Deals-Saver?",
+          question: "How much money can I really save using Deals Saver?",
           answer: "Savings vary depending on your shopping habits, but our users report average annual savings of $1,200-$2,500. Some of our most active users save even more by combining our deals with cashback offers, loyalty programs, and strategic timing of purchases during seasonal sales."
         },
         {
@@ -67,7 +67,7 @@ export default function FAQPage() {
           answer: "No, there are never any additional costs when you shop through our links. You pay the same price you would pay if you went directly to the retailer. In fact, sometimes our links provide exclusive discounts or coupon codes that aren't available elsewhere."
         },
         {
-          question: "Can I return items I buy through Deals-Saver links?",
+          question: "Can I return items I buy through Deals Saver links?",
           answer: "Yes, all standard return policies apply to purchases made through our links. You have the same return rights and customer service access as any direct customer of the retailer. We recommend checking the specific return policy of each retailer before making large purchases."
         }
       ]
@@ -84,7 +84,7 @@ export default function FAQPage() {
           answer: "You can set up deal alerts by: 1) Creating a free account, 2) Going to your account settings, 3) Setting your preferences for categories, price ranges, and discount thresholds, 4) Choosing how often you want to receive emails (daily, weekly, or instant), and 5) Selecting specific brands or keywords to watch."
         },
         {
-          question: "Is my personal information safe with Deals-Saver?",
+          question: "Is my personal information safe with Deals Saver?",
           answer: "Yes, we take privacy and security very seriously. We use enterprise-grade encryption, never sell your personal data, and comply with all major privacy regulations including GDPR and CCPA. We only collect information necessary to provide our service and improve your experience. See our Privacy Policy for complete details."
         },
         {
@@ -97,7 +97,7 @@ export default function FAQPage() {
       title: "Business & Partnerships",
       questions: [
         {
-          question: "How does Deals-Saver make money?",
+          question: "How does Deals Saver make money?",
           answer: "We earn small affiliate commissions from retailers when you make purchases through our links. This commission comes from the retailer's marketing budget and doesn't add any cost to your purchase. This model allows us to keep our service completely free while maintaining editorial independence in our deal selection."
         },
         {
@@ -109,8 +109,8 @@ export default function FAQPage() {
           answer: "Retailers can suggest deals for consideration, but all submissions go through the same rigorous verification process as our automatically discovered deals. Being a partner doesn't guarantee deal placement - everything is evaluated based on genuine value to our users."
         },
         {
-          question: "How can I contact Deals-Saver for business inquiries?",
-          answer: "For business inquiries, partnership opportunities, or media requests, please email us at business@deals-saver.com. For general customer support, use support@deals-saver.com. We typically respond to business inquiries within 2-3 business days."
+          question: "How can I contact Deals Saver for business inquiries?",
+          answer: "For business inquiries, partnership opportunities, or media requests, please email us at deal.whisperer.support@gmail.com (the same address handles general support). We typically respond to business inquiries within 2-3 business days."
         }
       ]
     },
@@ -138,14 +138,14 @@ export default function FAQPage() {
   ];
 
   return (
-    <main className={styles.container}>
+    <div className={styles.container}>
       {/* Hero Section */}
       <section className={styles.heroSection}>
         <div className={styles.heroContainer}>
           <div className={styles.heroContent}>
             <h1 className={styles.heroTitle}>Frequently Asked Questions</h1>
             <p className={styles.heroDescription}>
-              Find answers to common questions about Deals-Saver, saving money, and smart shopping strategies.
+              Find answers to common questions about Deals Saver, saving money, and smart shopping strategies.
             </p>
           </div>
         </div>
@@ -244,8 +244,8 @@ export default function FAQPage() {
                 Black Friday, Cyber Monday, and right before new model releases offer the best electronics deals. 
                 Spring and fall also see major sales events.
               </p>
-              <Link href="/guides/seasonal-shopping-calendar" style={{ color: 'var(--color-primary)', fontWeight: '600' }}>
-                View seasonal calendar →
+              <Link href="/guides" style={{ color: 'var(--color-primary)', fontWeight: '600' }}>
+                Browse shopping guides →
               </Link>
             </div>
             
@@ -298,30 +298,30 @@ export default function FAQPage() {
           }}>
             <div>
               <h3 style={{ color: 'var(--color-primary)', marginBottom: '0.5rem' }}>📧 Email Support</h3>
-              <p style={{ fontSize: '0.9rem' }}>support@deals-saver.com</p>
+              <p style={{ fontSize: '0.9rem' }}>deal.whisperer.support@gmail.com</p>
               <p style={{ fontSize: '0.8rem', color: 'var(--color-text-secondary)' }}>Response within 24 hours</p>
             </div>
             
             <div>
               <h3 style={{ color: 'var(--color-primary)', marginBottom: '0.5rem' }}>💼 Business Inquiries</h3>
-              <p style={{ fontSize: '0.9rem' }}>business@deals-saver.com</p>
+              <p style={{ fontSize: '0.9rem' }}>deal.whisperer.support@gmail.com</p>
               <p style={{ fontSize: '0.8rem', color: 'var(--color-text-secondary)' }}>Partnerships & media</p>
             </div>
             
             <div>
               <h3 style={{ color: 'var(--color-primary)', marginBottom: '0.5rem' }}>🔒 Privacy Questions</h3>
-              <p style={{ fontSize: '0.9rem' }}>privacy@deals-saver.com</p>
+              <p style={{ fontSize: '0.9rem' }}>deal.whisperer.support@gmail.com</p>
               <p style={{ fontSize: '0.8rem', color: 'var(--color-text-secondary)' }}>Data & privacy concerns</p>
             </div>
           </div>
           
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link 
-              href="/contact" 
+            <a 
+              href="mailto:deal.whisperer.support@gmail.com" 
               style={{
                 padding: '1rem 2rem',
                 backgroundColor: 'var(--color-primary)',
-                color: 'white',
+                color: 'var(--tag-ink)',
                 borderRadius: '0.5rem',
                 textDecoration: 'none',
                 fontWeight: '600',
@@ -329,7 +329,7 @@ export default function FAQPage() {
               }}
             >
               Contact Support
-            </Link>
+            </a>
             
             <Link 
               href="/guides" 
@@ -365,6 +365,6 @@ export default function FAQPage() {
           Back to Home
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

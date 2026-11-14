@@ -1,69 +1,56 @@
 import jwt from 'jsonwebtoken';
 
-export interface AdminSessionPayload {
-  role: 'admin' | 'regular';
+export type UserRole = 'admin' | 'regular';
+
+export interface SessionPayload {
+  role: UserRole;
   email: string;
+  /** Session version. Bumping the user's `sessionVersion` revokes every token issued before. */
+  sv: number;
 }
 
-const AUTH_SECRET = process.env.AUTH_SECRET;
+export const SESSION_COOKIE = 'admin_session';
+export const SESSION_MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
 
-if (!AUTH_SECRET || AUTH_SECRET === 'change-me-in-env') {
-  throw new Error('AUTH_SECRET environment variable must be set to a secure random string');
-}
-
-export function createAdminSession(email: string, role: 'admin' | 'regular' = 'admin'): { token: string; maxAgeSeconds: number } {
-  const payload: AdminSessionPayload = { role, email };
-  const token = jwt.sign(payload, AUTH_SECRET!, { algorithm: 'HS256', expiresIn: '7d' });
-  return { token, maxAgeSeconds: 7 * 24 * 60 * 60 };
-}
-
-export function verifyAdminSession(token: string | undefined | null): AdminSessionPayload | null {
-  const debug = process.env.DEBUG_ADMIN === 'true';
-  
-  if (debug) {
-    console.log('[verifyAdminSession] Starting verification');
-    console.log('[verifyAdminSession] Has token:', Boolean(token));
-  }
-  
-  if (!token) {
-    if (debug) console.log('[verifyAdminSession] No token provided');
+function getSecret(): string | null {
+  const secret = process.env.AUTH_SECRET;
+  if (!secret || secret === 'change-me-in-env' || secret.length < 32) {
+    console.error('[auth] AUTH_SECRET must be set to a random string of at least 32 characters.');
     return null;
   }
-  
-  // Ensure AUTH_SECRET is available
-  if (debug) {
-    console.log('[verifyAdminSession] AUTH_SECRET configured:', Boolean(AUTH_SECRET && AUTH_SECRET !== 'change-me-in-env'));
-  }
-  if (!AUTH_SECRET || AUTH_SECRET === 'change-me-in-env') {
-    console.error('[verifyAdminSession] AUTH_SECRET is not properly configured');
-    return null;
-  }
-  
+  return secret;
+}
+
+export function createSession(email: string, role: UserRole, sv = 0): string {
+  const secret = getSecret();
+  if (!secret) throw new Error('AUTH_SECRET is not configured');
+  return jwt.sign({ role, email, sv } satisfies SessionPayload, secret, {
+    algorithm: 'HS256',
+    expiresIn: SESSION_MAX_AGE_SECONDS,
+  });
+}
+
+export function verifySession(token: string | undefined | null): SessionPayload | null {
+  if (!token) return null;
+  const secret = getSecret();
+  if (!secret) return null;
   try {
-    if (debug) console.log('[verifyAdminSession] Attempting JWT verification');
-    const decoded = jwt.verify(token, AUTH_SECRET!) as AdminSessionPayload;
-    
-    if (debug) {
-      console.log('[verifyAdminSession] JWT decoded successfully');
-      console.log('[verifyAdminSession] Decoded role:', decoded?.role);
-      console.log('[verifyAdminSession] Decoded email present:', Boolean(decoded?.email));
-    }
-    
-    if (decoded && (decoded.role === 'admin' || decoded.role === 'regular') && typeof decoded.email === 'string') {
-      if (debug) console.log('[verifyAdminSession] Session verification successful');
-      return decoded;
-    }
-    
-    if (debug) console.log('[verifyAdminSession] Invalid session payload structure');
-    return null;
-  } catch (error) {
-    console.error('[verifyAdminSession] JWT verification failed:', error);
-    if (debug) {
-      console.error('[verifyAdminSession] Error type:', (error as Error)?.name);
-      console.error('[verifyAdminSession] Error message:', (error as Error)?.message);
+    const decoded = jwt.verify(token, secret, { algorithms: ['HS256'] }) as Partial<SessionPayload>;
+    if ((decoded.role === 'admin' || decoded.role === 'regular') && typeof decoded.email === 'string') {
+      return { role: decoded.role, email: decoded.email, sv: typeof decoded.sv === 'number' ? decoded.sv : 0 };
     }
     return null;
+  } catch {
+    return null; // expired or tampered token
   }
 }
 
-
+export function sessionCookieOptions(maxAge: number = SESSION_MAX_AGE_SECONDS) {
+  return {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'strict' as const,
+    path: '/',
+    maxAge,
+  };
+}

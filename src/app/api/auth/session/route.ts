@@ -1,34 +1,12 @@
 import { NextResponse } from 'next/server';
-import { requireAdmin, getCurrentUser } from '@/lib/auth/guards';
+import { getSession } from '@/lib/auth/guards';
 
 export async function GET() {
-  try {
-    // Get current user information
-    const user = await getCurrentUser();
-    
-    if (!user.isAuthenticated) {
-      return NextResponse.json({ 
-        isAuthenticated: false, 
-        isAdmin: false 
-      });
-    }
-
-    // Check if user is admin specifically
-    const admin = await requireAdmin();
-    
-    return NextResponse.json({ 
-      isAuthenticated: true,
-      isAdmin: admin.ok,
-      role: user.role,
-      email: user.email
-    });
-  } catch (error) {
-    console.error('Session API error:', error);
-    return NextResponse.json({ 
-      isAuthenticated: false, 
-      isAdmin: false 
-    });
-  }
+  const session = await getSession();
+  return NextResponse.json(
+    session
+      ? { isAuthenticated: true, isAdmin: session.role === 'admin', role: session.role, email: session.email }
+      : { isAuthenticated: false, isAdmin: false },
+    { headers: { 'Cache-Control': 'no-store, private' } }
+  );
 }
-
-

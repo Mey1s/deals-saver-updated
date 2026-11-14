@@ -1,540 +1,118 @@
-## 📈 Google Analytics 4 (GA4)
+# Deals Saver
 
-The app includes built-in GA4 instrumentation that respects user consent and tracks page views and key interactions.
+An Amazon-affiliate deals storefront built with Next.js 15 (App Router), React 19, MongoDB/Mongoose and CSS Modules.
+Visitors browse Amazon deals; every "Get deal" button is an Amazon affiliate link. Deals are imported and re-priced
+daily from the Amazon Creators API, and admins can also add products by hand.
 
-### Setup
+## Quick start
 
-1. Create a GA4 property at Google Analytics and obtain your Measurement ID (format: `G-XXXXXXXXXX`).
-2. Add the ID to your environment:
-
-   ```env
-   NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
-   ```
-
-3. Redeploy/restart the app. GA will only load when the variable is present.
-
-### Privacy & Consent
-
-- Default consent is set to denied for analytics and marketing until the user consents (GDPR-friendly).
-- Our Consent Manager updates GA consent via `gtag('consent','update', ...)` when users change preferences.
-
-### What is tracked
-
-- Page views on route changes.
-- Header interactions: navigation clicks, search submissions, and autocomplete suggestion clicks.
-- Product grid: product card clicks (select item), affiliate link clicks.
-- Product detail page: `view_item`, related product clicks, affiliate clicks.
-- Filters: category/discount/sort selections, mobile filters open/close, section toggles.
-- Product gallery: fullscreen open/close, next/prev, thumbnail clicks, zoom toggle.
-- Theme changes: light/dark.
-
-You can extend tracking via `src/lib/analytics.ts` helpers (`trackEvent`, `trackPageview`, etc.).
-
-# Deal Whisperer - Amazon Deals & Discounts
-
-A modern, accessible, and monetized Amazon deals website built with Next.js, TypeScript, and AWS services.
-
-## 🌟 Features
-
-### Core Features
-- **Amazon Deal Discovery**: Curated selection of Amazon deals and discounts
-- **Advanced Filtering**: Filter by category, discount percentage, price range
-- **Search Functionality**: Full-text search across all products
-- **Responsive Design**: Optimized for desktop, tablet, and mobile devices
-- **Multi-language Support**: English, Hebrew, and Spanish
-- **Dark/Light Mode**: Theme switching with system preference detection
-- **Accessibility**: WCAG 2.1 AA compliant with screen reader support
-
-### Monetization Features
-- **Google AdSense Integration**: Multiple ad placements throughout the site
-- **Affiliate Marketing**: Amazon affiliate links with tracking
-- **Sponsored Content**: Dedicated sponsored deals section
-- **Ad Performance Tracking**: Analytics and revenue monitoring
-- **Responsive Ad Units**: Optimized for all device sizes
-
-### Privacy & Compliance Features
-- **Google-Certified CMP**: Consent Management Platform for GDPR compliance
-- **Cookie Consent**: Granular consent options for analytics and marketing
-- **EEA Detection**: Automatic detection of European Economic Area users
-- **Consent Tracking**: Persistent user consent preferences
-- **Google Analytics Integration**: Privacy-compliant analytics tracking
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js 18+ 
-- MongoDB database
-- Google AdSense account (for monetization)
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/deal-whisperer.git
-   cd deal-whisperer
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Environment Setup**
-   Create a `.env.local` file:
-   ```env
-   # Database
-   MONGODB_URI=your_mongodb_connection_string
-   
-   # Advertisement Configuration
-   NEXT_PUBLIC_SHOW_ADS=true  # Set to 'false' to hide all advertisements
-   
-   # Google AdSense (for monetization)
-   NEXT_PUBLIC_ADSENSE_CLIENT_ID=ca-pub-XXXXXXXXXXXXXXXX
-   NEXT_PUBLIC_ADSENSE_HEADER_SLOT=1234567890
-   NEXT_PUBLIC_ADSENSE_SIDEBAR_SLOT=1234567891
-   NEXT_PUBLIC_ADSENSE_CONTENT_SLOT=1234567892
-   NEXT_PUBLIC_ADSENSE_FOOTER_SLOT=1234567893
-   NEXT_PUBLIC_ADSENSE_PRODUCT_SLOT=1234567894
-   NEXT_PUBLIC_ADSENSE_CATEGORY_SLOT=1234567895
-
-   # Google Analytics 4 (analytics)
-   # IMPORTANT: Add your GA4 Measurement ID (format: G-XXXXXXXXXX)
-   NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
-   
-   # Amazon Affiliate (optional)
-   AMAZON_AFFILIATE_TAG=your-affiliate-tag-20
-   ```
-
-4. **Run the development server**
-   ```bash
-   npm run dev
-   ```
-
-5. **Open your browser**
-   Navigate to [http://localhost:3000](http://localhost:3000)
-
-## 📊 Monetization Setup
-
-### Google AdSense Integration
-
-1. **Create AdSense Account**
-   - Sign up at [Google AdSense](https://www.google.com/adsense)
-   - Complete account verification
-   - Wait for approval (usually 1-2 weeks)
-
-2. **Configure Ad Units**
-   - Create ad units for each placement:
-     - Header banner (728x90)
-     - Sidebar (300x250)
-     - Content (responsive)
-     - Footer (728x90)
-     - Product pages (300x250)
-     - Category pages (responsive)
-
-3. **Add Ad Slots to Environment**
-   ```env
-   NEXT_PUBLIC_ADSENSE_CLIENT_ID=ca-pub-XXXXXXXXXXXXXXXX
-   NEXT_PUBLIC_ADSENSE_HEADER_SLOT=1234567890
-   NEXT_PUBLIC_ADSENSE_SIDEBAR_SLOT=1234567891
-   NEXT_PUBLIC_ADSENSE_CONTENT_SLOT=1234567892
-   NEXT_PUBLIC_ADSENSE_FOOTER_SLOT=1234567893
-   NEXT_PUBLIC_ADSENSE_PRODUCT_SLOT=1234567894
-   NEXT_PUBLIC_ADSENSE_CATEGORY_SLOT=1234567895
-   ```
-
-4. **Configure ads.txt File**
-   Update `public/ads.txt` with your actual Google AdSense publisher ID:
-   ```
-   google.com, pub-YOUR_ACTUAL_PUBLISHER_ID, DIRECT, f08c47fec0942fa0
-   ```
-
-### Amazon Affiliate Program
-
-1. **Join Amazon Associates**
-   - Sign up at [Amazon Associates](https://affiliate-program.amazon.com/)
-   - Complete account setup
-   - Get your affiliate tag
-
-2. **Configure Affiliate Links**
-   - Add your affiliate tag to environment variables
-   - Links will automatically include your tag for commission tracking
-
-### ads.txt File Setup
-
-The `ads.txt` file is required by Google AdSense and other ad networks to verify authorized sellers of your ad inventory.
-
-1. **Get Your Publisher ID**
-   - Log into your Google AdSense account
-   - Find your publisher ID (format: pub-1234567890123456)
-
-2. **Update ads.txt**
-   - Replace `pub-XXXXXXXXXXXXXXXX` in `public/ads.txt` with your actual publisher ID
-   - The file should be accessible at `deal-whisperer.com/ads.txt`
-
-3. **Verify Setup**
-   - Visit `deal-whisperer.com/ads.txt` to ensure it's accessible
-   - Google will automatically crawl this file within 24-48 hours
-
-**Example ads.txt content:**
-```
-google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
+```bash
+npm install
+cp .env .env.local          # or create .env.local, see "Environment"
+npm run deals:sync          # pull real deals from Amazon (needs Creators API credentials)
+npm run dev                 # http://localhost:3000
 ```
 
-## 📱 Responsive Design
+### First admin account
 
-The website is fully responsive and optimized for all device types:
+Run `npm run admin:create` on a machine with `MONGODB_URI` set. It asks for the email, name and password (hidden
+prompt, 12+ characters) and writes the account straight to the database; there is no web endpoint for this. Running it
+for an existing email resets that account's password and signs it out everywhere. Then sign in at `/login`; add more
+admins from **Admin → Team**.
 
-### Mobile Optimizations
-- **Touch-Friendly**: 44px minimum touch targets
-- **iOS Zoom Prevention**: 16px font size for inputs
-- **Mobile Menu**: Slide-in navigation with proper z-index (1001)
-- **Responsive Typography**: Scalable font sizes across breakpoints
+## Environment
 
-### Breakpoints
-- **Extra Small**: 320px - 479px (Very small phones)
-- **Small**: 480px - 639px (Small phones)
-- **Medium**: 640px - 767px (Large phones/Small tablets)
-- **Large**: 768px - 1023px (Tablets)
-- **Extra Large**: 1024px+ (Desktop)
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `MONGODB_URI` | yes | MongoDB connection string |
+| `AUTH_SECRET` | yes | ≥32 random chars, signs admin session JWTs |
+| `NEXT_PUBLIC_APP_URL` | yes (prod) | Canonical site URL for metadata and sitemap |
+| `API_KEY` | optional | Bearer token for server-to-server `POST /api/products/create`. Unset = disabled |
+| `AMAZON_CREATORS_CLIENT_ID` | for sync | Creators API "Credential ID" (Associates Central → Tools → Creators API) |
+| `AMAZON_CREATORS_CLIENT_SECRET` | for sync | Creators API "Secret" |
+| `AMAZON_CREATORS_CREDENTIAL_VERSION` | optional | `3.1` NA (default), `3.2` EU, `3.3` Far East; picks the token endpoint |
+| `AMAZON_PARTNER_TAG` | for sync | Your Associates tag, e.g. `yourtag-20` |
+| `AMAZON_MARKETPLACE` | optional | Default `www.amazon.com` |
+| `CRON_SECRET` | for cron | ≥16 random chars; Vercel Cron sends it as a Bearer token to `/api/cron/deals` |
+| `DEALS_MIN_DISCOUNT`, `DEALS_PAGES_PER_KEYWORD` | optional | Import threshold (default 20%) and result pages per keyword (default 1) |
+| `NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG` | optional | Appended to full amazon.com links that lack `tag=` |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | optional | Google Analytics 4 (consent defaults to denied) |
+| `NEXT_PUBLIC_ADSENSE_CLIENT_ID`, `NEXT_PUBLIC_ADSENSE_*_SLOT`, `NEXT_PUBLIC_SHOW_ADS` | optional | AdSense placements |
 
-### Key Features
-- **Mobile-First Design**: Progressive enhancement approach
-- **Flexible Grid System**: Responsive layouts for all components
-- **Touch Optimizations**: Enhanced mobile interaction
-- **Performance**: Optimized for mobile networks
-- **Internationalization**: Complete translation support (English, Hebrew, Spanish)
+## Deal automation
 
-For detailed responsive design documentation, see [RESPONSIVE_DESIGN.md](docs/RESPONSIVE_DESIGN.md).
+Products come from Amazon's official **Creators API** (the successor of PA-API 5, which Amazon retired in 2026).
+Access requires an approved Associates account with recent qualifying sales; create credentials in
+Associates Central → Tools → Creators API. Old `PAAPI_*` keys do not work with it.
 
-## 🍪 Consent Management Platform (CMP)
+| Command | What it does |
+| --- | --- |
+| `npm run deals:sync` | Daily job: refresh every stored price, import new deals, hide stale ones |
+| `npm run deals:import` | Search for new deals only (`-- --dry-run` previews without writing) |
+| `npm run deals:refresh` | Re-price stored products only |
 
-### Google-Certified CMP Implementation
+Options: `--min-discount 30`, `--pages 2`, `--keywords "air fryer,blender" --index HomeAndKitchen --category "Home & Kitchen"`.
+What gets searched lives in `src/lib/amazon/dealTargets.ts`; edit the keywords there.
 
-This website includes a Google-certified Consent Management Platform that ensures GDPR compliance and helps avoid ad revenue loss.
+How a run behaves:
+- Searches each target for new-condition, in-stock items at least `DEALS_MIN_DISCOUNT`% off, re-checks the
+  discount from the returned buy-box price, and stores only items with an Amazon-hosted image.
+- Products you added by hand keep their title, description and category; only price fields are updated.
+- Auto-imported products are hidden (`isActive: false`) when the deal ends or Amazon stops returning them,
+  and come back if a later search finds them discounted again.
+- Amazon requires displayed prices to be no older than 24 hours, so any auto-imported product whose price
+  could not be confirmed in that window is hidden. If credentials break, the store empties within a day.
+- Product pages show "Price as of <time>" with Amazon's standard price disclaimer.
 
-#### Features
+**Scheduling.** On Vercel, `vercel.json` runs `GET /api/cron/deals` daily at 06:00 UTC (set `CRON_SECRET`).
+Elsewhere, call that URL with `Authorization: Bearer $CRON_SECRET`, or run `npm run deals:sync` from cron.
+Admins can also press **Sync now** on `/admin`, which shows the last runs and any errors.
 
-- **Automatic EEA Detection**: Detects users from European Economic Area, UK, and Switzerland
-- **Granular Consent Options**: Separate controls for necessary, analytics, and marketing cookies
-- **Google Analytics Integration**: Privacy-compliant analytics tracking
-- **Persistent Preferences**: Remembers user consent choices
-- **Multi-language Support**: Consent messages in English, Hebrew, and Spanish
+`npm run deals:crawl` is the old Puppeteer scraper. Scraping Amazon is against its Conditions of Use and the
+Associates Operating Agreement and can get the account closed; prefer the API.
 
-#### Consent Variants
-
-1. **2-Choice Banner** (Accept All + Manage Options)
-   ```typescript
-   <GoogleCMP variant="2-choices" showManageOptions={true} />
-   ```
-
-2. **3-Choice Banner** (Accept All + Necessary Only + Manage Options)
-   ```typescript
-   <GoogleCMP variant="3-choices" showManageOptions={true} />
-   ```
-
-#### Consent Categories
-
-- **Necessary Cookies**: Essential for website functionality (always enabled)
-- **Analytics Cookies**: Help understand user behavior and improve the site
-- **Marketing Cookies**: Used for personalized advertising and tracking
-
-#### Implementation
-
-The CMP is automatically integrated into the main layout and will:
-
-1. **Detect EEA Users**: Automatically show consent banner to European users
-2. **Set Default Consent**: Initialize with denied consent for analytics and marketing
-3. **Update Google Services**: Automatically configure Google Analytics and AdSense
-4. **Track Consent Changes**: Log consent updates for compliance reporting
-
-#### Customization
-
-You can customize the CMP behavior:
-
-```typescript
-// Custom consent handler
-const handleConsentChange = (preferences) => {
-  console.log('User consent preferences:', preferences);
-  // Custom logic here
-};
-
-<GoogleCMP 
-  variant="3-choices" 
-  showManageOptions={true}
-  onConsentChange={handleConsentChange}
-/>
-```
-
-### Privacy Compliance
-
-- **GDPR Compliant**: Meets European privacy regulations
-- **CCPA Ready**: Compatible with California privacy laws
-- **Cookie Transparency**: Clear information about cookie usage
-- **User Control**: Easy access to change consent preferences
-- **Data Minimization**: Only collects necessary data
-
-## 🏗️ Project Structure
+## Architecture
 
 ```
 src/
-├── app/                    # Next.js App Router pages
-│   ├── products/          # Product listing pages
-│   ├── product/[slug]/    # Individual product pages
-│   └── api/              # API routes
-├── components/            # React components
-│   ├── ads/              # Ad components
-│   │   ├── AdSense.tsx   # Google AdSense integration
-│   │   ├── AdManager.tsx # Ad placement management
-│   │   └── AffiliateAd.tsx # Affiliate marketing ads
-│   ├── consent/          # Consent management
-│   │   ├── ConsentManager.tsx # Main consent component
-│   │   ├── GoogleCMP.tsx # Google-certified CMP
-│   │   └── ConsentBanner.tsx # Reusable consent banners
-│   ├── products/         # Product-related components
-│   └── ui/               # Reusable UI components
-├── lib/                   # Utility libraries
-│   ├── db/               # Database models and connection
-│   ├── auth/             # Authentication utilities
-│   └── utils/            # Helper functions
-├── locales/              # Internationalization files
-│   ├── en/               # English translations
-│   ├── he/               # Hebrew translations
-│   └── es/               # Spanish translations
-└── types/                # TypeScript type definitions
-    ├── ads.d.ts          # Ad system types
-    └── consent.d.ts      # Consent management types
+  app/                    routes (server components by default)
+    page.tsx              home: hero, deal of the day, ticker, aisles, grids
+    products/             listing with filters, sort, pagination (all URL-driven)
+    product/[slug]/       product page; slug = readable-title-ASIN, non-canonical slugs 308-redirect
+    categories/           category directory
+    admin/                dashboard + add-product (requireAdmin() on every page)
+    api/                  JSON routes, thin wrappers over lib/products
+    content.module.css    shared styles for editorial pages (about, faq, guides…)
+    globals.css           design tokens (light + dark) and base styles
+  components/
+    layout/               Header, SearchBox (autocomplete), ThemeToggle, Footer, Logo
+    product/              ProductCard (price tag), DiscountStamp, Gallery, ProductGrid
+    products/             Filters, Pagination (server components, plain links)
+    admin/                ProductForm (with live card preview), LogoutButton
+  lib/
+    products/filters.ts   parse/validate query params, build /products URLs (shared client+server)
+    products/queries.ts   every product DB read; never throws, returns empty on DB failure
+    products/format.ts    price formatting, slugs, image fallback
+    amazon/               Creators API client, item normalization, sync jobs, deal targets
+    auth/                 JWT session cookie + guards
+    db/                   connection cache and Mongoose models
+scripts/deals.ts          deal automation CLI (import / refresh / sync)
+src/scripts/              offline Amazon crawler / PA-API importer (not part of the web app)
 ```
 
-## 🎨 Ad System Architecture
+**Theming.** Colors are CSS variables keyed on `<html data-theme>`. An inline script in `app/layout.tsx` sets it
+before first paint (saved choice, else system preference), so there is no flash. Components never branch on theme in JS.
 
-### Ad Components
+**Data and resilience.** Pages read through `lib/products/queries.ts`. If MongoDB is down, pages render empty states
+and `next build` still succeeds.
 
-1. **AdSense Component** (`src/components/ads/AdSense.tsx`)
-   - Handles Google AdSense integration
-   - Lazy loading for performance
-   - Error handling and fallbacks
-   - Test mode for development
+**Security.** Security headers and the CSP live in `next.config.mjs`. Product creation needs an admin session or the
+`API_KEY` bearer token. Short-link expansion only contacts Amazon short-link hosts. Login and newsletter are
+rate-limited in memory (per instance). Login redirects accept same-site paths only.
 
-2. **Ad Manager** (`src/components/ads/AdManager.tsx`)
-   - Manages ad placements across the site
-   - Position-specific configurations
-   - Environment-based ad display
+## Scripts
 
-3. **Affiliate Ads** (`src/components/ads/AffiliateAd.tsx`)
-   - Custom affiliate marketing content
-   - Product showcase with pricing
-   - Sponsored content indicators
+`dev`, `build`, `start`, `lint`, `typecheck`, `deals:sync`, `deals:import`, `deals:refresh`,
+`deals:crawl` (legacy scraper, see above), `verify:ads`.
 
-### Ad Placements
-
-- **Header**: Banner ads at the top of pages
-- **Sidebar**: Vertical ads in sidebar areas
-- **Content**: In-content ads between products
-- **Footer**: Banner ads at the bottom
-- **Product Pages**: Related product ads
-- **Category Pages**: Category-specific ads
-
-### Performance Optimization
-
-- **Lazy Loading**: Ads load only when visible
-- **Intersection Observer**: Efficient viewport detection
-- **Error Handling**: Graceful fallbacks for failed ads
-- **Responsive Design**: Ads adapt to screen size
-- **Accessibility**: Screen reader friendly
-
-## 🌐 Internationalization
-
-The site supports three languages with full ad system and consent management translation:
-
-- **English** (`en`): Default language
-- **Hebrew** (`he`): Right-to-left support
-- **Spanish** (`es`): Latin American market
-
-Ad-related and consent-related translations are included in all language files under the `ads` and `consent` namespaces.
-
-## 🔧 Configuration
-
-### Advertisement Control
-
-You can globally enable or disable all advertisements on your website using the `NEXT_PUBLIC_SHOW_ADS` environment variable:
-
-```env
-# Show all advertisements (default)
-NEXT_PUBLIC_SHOW_ADS=true
-
-# Hide all advertisements
-NEXT_PUBLIC_SHOW_ADS=false
-```
-
-**How it works:**
-- When set to `false`, all ad components (Google AdSense, affiliate ads) will be hidden
-- The Google AdSense script will not be loaded
-- No ad-related network requests will be made
-- Useful for:
-  - Development/testing environments
-  - Temporarily disabling ads
-  - Creating ad-free versions of the site
-  - A/B testing with and without ads
-
-### Ad Testing Mode
-
-Enable test mode to see ad placeholders without real ads:
-
-```typescript
-<AdSense adSlot="test-slot" testMode={true} />
-```
-
-### Custom Ad Targeting
-
-Configure ad targeting based on user behavior:
-
-```typescript
-const adConfig = {
-  targeting: {
-    category: 'electronics',
-    pageType: 'product',
-    deviceType: 'mobile'
-  }
-};
-```
-
-### Performance Monitoring
-
-Track ad performance with built-in analytics:
-
-```typescript
-interface AdPerformance {
-  impressions: number;
-  clicks: number;
-  revenue: number;
-  ctr: number;
-  rpm: number;
-}
-```
-
-### Consent Management
-
-Configure consent behavior:
-
-```typescript
-// Custom consent configuration
-const consentConfig = {
-  variant: '3-choices', // or '2-choices'
-  showManageOptions: true,
-  onConsentChange: (preferences) => {
-    // Handle consent changes
-  }
-};
-```
-
-## 📈 Revenue Optimization
-
-### Best Practices
-
-1. **Strategic Placement**
-   - Header ads for maximum visibility
-   - Sidebar ads for engagement
-   - Content ads for context relevance
-
-2. **User Experience**
-   - Non-intrusive ad placement
-   - Fast loading times
-   - Mobile-optimized layouts
-
-3. **Content Quality**
-   - High-quality affiliate products
-   - Relevant sponsored content
-   - Clear disclosure of sponsored posts
-
-4. **Performance Monitoring**
-   - Regular CTR analysis
-   - Revenue tracking
-   - A/B testing of placements
-
-5. **Privacy Compliance**
-   - Proper consent management
-   - GDPR compliance
-   - Transparent data practices
-
-### Revenue Streams
-
-1. **Google AdSense**: Display advertising revenue
-2. **Amazon Affiliates**: Commission on product sales
-3. **Sponsored Content**: Direct brand partnerships
-4. **Premium Features**: Future subscription options
-
-## 🚀 Deployment
-
-### Vercel Deployment
-
-1. **Connect to Vercel**
-   ```bash
-   npm install -g vercel
-   vercel login
-   vercel
-   ```
-
-2. **Environment Variables**
-   - Add all environment variables in Vercel dashboard
-   - Ensure AdSense variables are set for production
-
-3. **Domain Setup**
-   - Connect custom domain
-   - Configure SSL certificates
-   - Set up redirects if needed
-
-### Production Checklist
-
-- [ ] Google AdSense account approved
-- [ ] All ad slots configured
-- [ ] Environment variables set
-- [ ] ads.txt file configured with your publisher ID
-- [ ] Performance monitoring enabled
-- [ ] Analytics tracking configured
-- [ ] Mobile responsiveness tested
-- [ ] Accessibility compliance verified
-- [ ] GDPR compliance implemented
-- [ ] Consent management tested
-- [ ] Privacy policy updated
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🆘 Support
-
-For support and questions:
-- Create an issue on GitHub
-- Check the documentation
-- Review the code comments
-
-## 📊 Analytics & Monitoring
-
-### Built-in Analytics
-- Ad impression tracking
-- Click-through rates
-- Revenue monitoring
-- Performance metrics
-- Consent tracking
-- Privacy compliance reporting
-
-### Recommended Tools
-- Google Analytics 4
-- Google Search Console
-- Vercel Analytics
-- Custom performance monitoring
-- Privacy compliance tools
-
----
-
-**Last Code Review**: 2024-12-19
-
-Built with ❤️ using Next.js, TypeScript, and modern web technologies.
+The site is English-only; UI strings live in `src/locales/en`.

@@ -1,75 +1,47 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createAdminSession } from '@/lib/auth/session';
 import connectDB from '@/lib/db/connect';
 import UserModel from '@/lib/db/models/user';
+import { createSession, SESSION_COOKIE, sessionCookieOptions } from '@/lib/auth/session';
+import { clientIp, isRateLimited } from '@/lib/rateLimit';
+import { audit } from '@/lib/admin/audit';
+
+const invalidCredentials = () => NextResponse.json({ message: 'Invalid email or password' }, { status: 401 });
 
 export async function POST(request: NextRequest) {
+  const ip = clientIp(request);
+  if (isRateLimited(`login:${ip}`, 10, 15 * 60 * 1000)) {
+    return NextResponse.json({ message: 'Too many login attempts. Try again in a few minutes.' }, { status: 429 });
+  }
+
+  const body = (await request.json().catch(() => ({}))) as { email?: unknown; password?: unknown };
+  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+  const password = typeof body.password === 'string' ? body.password : '';
+
+  if (!email || !password || email.length > 254 || password.length > 200) {
+    return NextResponse.json({ message: 'Email and password are required' }, { status: 400 });
+  }
+
+  // Per-account limit too, so a distributed attack on one account is still throttled.
+  if (isRateLimited(`login-account:${email}`, 20, 60 * 60 * 1000)) {
+    return NextResponse.json({ message: 'Too many login attempts. Try again later.' }, { status: 429 });
+  }
+
   try {
-    const body = await request.json().catch(() => ({}));
-    const { email, password } = body as { email?: string; password?: string };
-
-    if (!email || !password) {
-      return NextResponse.json({ message: 'Email and password required' }, { status: 400 });
+    await connectDB();
+    const user = await UserModel.findOne({ email }).select('+passwordHash');
+    if (!user || !(await user.comparePassword(password))) {
+      await audit({ actor: email, action: 'auth.login_failed', ip });
+      return invalidCredentials();
     }
 
-    let userAuthAttempted = false;
-    try {
-      await connectDB();
-      if (process.env.NODE_ENV !== 'production') {
-        const mongoose = (await import('mongoose')).default;
-        console.log('[auth] connected db name=', mongoose.connection.name, 'host=', mongoose.connection.host);
-        const total = await UserModel.estimatedDocumentCount().catch(() => -1);
-        console.log('[auth] users collection count ~', total);
-      }
-      // Try DB user first (case-insensitive email match to support manually inserted docs)
-      const emailInput = email.trim();
-      const passwordInput = password.trim();
-      const escaped = emailInput.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const ciEmail = new RegExp(`^${escaped}$`, 'i');
-      if (process.env.NODE_ENV !== 'production') {
-        console.log('[auth] login attempt for', emailInput);
-      }
-      const user = await UserModel.findOne({ email: ciEmail }).select('+passwordHash');
-      if (!user && process.env.NODE_ENV !== 'production') {
-        const sample = await UserModel.findOne({}).select('email role').lean().catch(() => null);
-        console.log('[auth] user not found; sample user doc=', sample);
-      }
-      if (user) {
-        userAuthAttempted = true;
-        if (process.env.NODE_ENV !== 'production') {
-          console.log('[auth] user found role=', user.role, 'hasPasswordHash=', Boolean((user as any).passwordHash));
-        }
-        const ok = await user.comparePassword(passwordInput);
-        if (process.env.NODE_ENV !== 'production') {
-          console.log('[auth] password match =', ok);
-        }
-        if (!ok) {
-          return NextResponse.json({ message: 'Invalid credentials' }, { status: 401 });
-        }
-        const { token, maxAgeSeconds } = createAdminSession(user.email, user.role);
-        const response = NextResponse.json({ message: 'Logged in', role: user.role }, { status: 200 });
-        response.cookies.set('admin_session', token, {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === 'production',
-          sameSite: process.env.NODE_ENV === 'production' ? 'strict' : 'lax',
-          path: '/',
-          maxAge: maxAgeSeconds,
-        });
-        return response;
-      }
-    } catch (e) {
-      console.error('Login DB error:', e);
-    }
+    await UserModel.updateOne({ _id: user._id }, { $set: { lastLoginAt: new Date() } });
+    if (user.role === 'admin') await audit({ actor: user.email, action: 'auth.login', ip });
 
-    return NextResponse.json({ message: 'Invalid credentials' }, { status: 401 });
-  } catch (err) {
-    return NextResponse.json({ message: 'Login failed' }, { status: 500 });
+    const response = NextResponse.json({ message: 'Logged in', role: user.role });
+    response.cookies.set(SESSION_COOKIE, createSession(user.email, user.role, user.sessionVersion ?? 0), sessionCookieOptions());
+    return response;
+  } catch (error) {
+    console.error('[auth] login failed:', error instanceof Error ? error.message : error);
+    return NextResponse.json({ message: 'Login is temporarily unavailable' }, { status: 503 });
   }
 }
-
-// Optional: provide GET to make route discovery easier during dev
-export async function GET() {
-  return NextResponse.json({ message: 'Use POST for /api/auth/login' }, { status: 405 });
-}
-
-

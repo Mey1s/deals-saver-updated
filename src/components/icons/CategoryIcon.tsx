@@ -1,4 +1,3 @@
-'use client';
 
 import React from 'react';
 // Import all outline icons from heroicons v2

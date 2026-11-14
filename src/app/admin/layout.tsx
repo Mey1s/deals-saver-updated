@@ -1,24 +1,33 @@
-import { ReactNode } from 'react';
-import { Metadata } from 'next';
-import ClientThemeWrapper from '@/components/ClientThemeWrapper';
-import { I18nProvider } from '@/components/I18nProvider';
-import AccessibilityManager from '@/components/AccessibilityManager';
-import ClientSecurityProvider from '@/components/ClientSecurityProvider';
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import { redirect } from 'next/navigation';
+import { requireAdmin } from '@/lib/auth/guards';
+import AdminNav from '@/components/admin/AdminNav';
+import CommandPalette from '@/components/admin/CommandPalette';
+import styles from '@/components/admin/admin-ui.module.css';
 
 export const metadata: Metadata = {
-  title: 'Admin Panel - Deal Whisperer',
-  description: 'Administration panel for managing products and deals',
-  robots: 'noindex, nofollow', // Prevent search engines from indexing admin pages
+  title: { default: 'Admin', template: '%s · Admin' },
+  robots: { index: false, follow: false, nocache: true },
 };
 
-interface AdminLayoutProps {
-  children: ReactNode;
-}
+export const dynamic = 'force-dynamic';
 
-export default function AdminLayout({ children }: AdminLayoutProps) {
+/**
+ * Shell for admin pages. Signs out non-admins here, and each page and API
+ * route checks again (layouts are not re-run on every client navigation).
+ */
+export default async function AdminLayout({ children }: { children: ReactNode }) {
+  const admin = await requireAdmin();
+  if (!admin.ok) redirect('/login?redirect=/admin');
+
   return (
-    <div className="admin-layout">
-      {children}
+    <div className={styles.shell}>
+      <AdminNav name={admin.name || admin.email} />
+      <main className={styles.main} id="admin-main">
+        {children}
+      </main>
+      <CommandPalette />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import styles from '../page.module.css';
+import styles from '../content.module.css';
 
 export const metadata = {
   title: 'Accessibility Statement',
@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function AccessibilityPage() {
   return (
-    <main className={styles.container}>
+    <div className={styles.container}>
       <section className={styles.pageSection}>
         <div className={styles.pageSectionContainer}>
           <h1 className={styles.pageTitle}>Accessibility Statement</h1>
@@ -16,7 +16,7 @@ export default function AccessibilityPage() {
           <div className={styles.pageContent}>
             <h2>Our Commitment to Accessibility</h2>
             <p>
-              Deals-Saver is committed to ensuring digital accessibility for people with disabilities. 
+              Deals Saver is committed to ensuring digital accessibility for people with disabilities. 
               We are continually improving the user experience for everyone, and applying the relevant 
               accessibility standards.
             </p>
@@ -25,7 +25,7 @@ export default function AccessibilityPage() {
             <p>
               The Web Content Accessibility Guidelines (WCAG) defines requirements for designers and 
               developers to improve accessibility for people with disabilities. It defines three levels 
-              of conformance: Level A, Level AA, and Level AAA. Deals-Saver is partially conformant 
+              of conformance: Level A, Level AA, and Level AAA. Deals Saver is partially conformant 
               with WCAG 2.1 level AA. Partially conformant means that some parts of the content do not 
               fully conform to the accessibility standard.
             </p>
@@ -45,11 +45,11 @@ export default function AccessibilityPage() {
             
             <h2>Feedback</h2>
             <p>
-              We welcome your feedback on the accessibility of Deals-Saver. Please let us know if you 
+              We welcome your feedback on the accessibility of Deals Saver. Please let us know if you 
               encounter accessibility barriers on our website by:
             </p>
             <ul>
-              <li>Email: <a href="mailto:accessibility@deals-saver.com">accessibility@deals-saver.com</a></li>
+              <li>Email: <a href="mailto:deal.whisperer.support@gmail.com">deal.whisperer.support@gmail.com</a></li>
               {/* <li>
                 <Link href="/contact" className={styles.inlineLink}>
                   Contact Form
@@ -59,7 +59,7 @@ export default function AccessibilityPage() {
             
             <h2>Technical Specifications</h2>
             <p>
-              Accessibility of Deals-Saver relies on the following technologies to work with the 
+              Accessibility of Deals Saver relies on the following technologies to work with the 
               particular combination of web browser and any assistive technologies or plugins installed 
               on your computer:
             </p>
@@ -76,7 +76,7 @@ export default function AccessibilityPage() {
             
             <h2>Assessment Approach</h2>
             <p>
-              Deals-Saver has assessed the accessibility of the website by the following approaches:
+              Deals Saver has assessed the accessibility of the website by the following approaches:
             </p>
             <ul>
               <li>Self-evaluation</li>
@@ -90,6 +90,6 @@ export default function AccessibilityPage() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

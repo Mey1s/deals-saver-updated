@@ -1,113 +1,61 @@
 'use client';
 
-import { ReactNode, useEffect, createContext, useContext, useState, useMemo, useCallback } from 'react';
-import { getCurrentTheme } from '@/styles'; // Import from centralized styles
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
-// Create theme context
-interface ThemeContextType {
-  theme: string;
-  setTheme: (theme: string) => void;
+export type Theme = 'light' | 'dark';
+
+interface ThemeContextValue {
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
+  toggleTheme: () => void;
 }
 
-const ThemeContext = createContext<ThemeContextType>({
+const ThemeContext = createContext<ThemeContextValue>({
   theme: 'light',
   setTheme: () => {},
+  toggleTheme: () => {},
 });
 
-// Hook to use theme
 export const useTheme = () => useContext(ThemeContext);
 
-interface ThemeProviderProps {
-  children: ReactNode;
-}
+/**
+ * Theme state. The actual colors come from CSS variables keyed on
+ * `<html data-theme>`, which the inline script in app/layout.tsx sets before
+ * paint. This provider only mirrors that attribute so components can render
+ * the toggle state, and persists explicit choices.
+ */
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [theme, setThemeState] = useState<Theme>('light');
 
-export function ThemeProvider({ children }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<string>('light');
-
-  // Preload theme-specific resources on mount for faster switching
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    
-    // Preload both light and dark theme assets
-    const lightImage = new window.Image();
-    lightImage.src = '/shopping-pattern-light.png';
-    
-    const darkImage = new window.Image();
-    darkImage.src = '/shopping-pattern-dark.png';
-    
-    // Preload logo images
-    const logoLight = new window.Image();
-    logoLight.src = '/logos/logo-light.png';
-    
-    const logoDark = new window.Image();
-    logoDark.src = '/logos/logo-dark.png';
-  }, []);
+    const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    setThemeState(current);
 
-  // Initialize theme on mount - only runs once
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    
-    // Get theme using the centralized utility
-    const initialTheme = getCurrentTheme();
-    
-    // Apply theme synchronously for faster initial rendering
-    applyTheme(initialTheme);
-    
-    setTheme(initialTheme);
-    
-    // Listen for system theme changes
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (e: MediaQueryListEvent) => {
-      if (!localStorage.getItem('theme')) {
-        const newTheme = e.matches ? 'dark' : 'light';
-        setTheme(newTheme);
-        applyTheme(newTheme);
-      }
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const followSystem = (event: MediaQueryListEvent) => {
+      if (localStorage.getItem('theme')) return; // explicit choice wins
+      const next: Theme = event.matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      setThemeState(next);
     };
-    
-    mediaQuery.addEventListener('change', handleChange);
-    
-    return () => mediaQuery.removeEventListener('change', handleChange);
+    media.addEventListener('change', followSystem);
+    return () => media.removeEventListener('change', followSystem);
   }, []);
 
-  // Helper function to apply theme
-  const applyTheme = (newTheme: string) => {
-    // Apply to document
-    if (newTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-      document.documentElement.style.colorScheme = 'dark';
-      document.documentElement.setAttribute('data-theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      document.documentElement.style.colorScheme = 'light';
-      document.documentElement.setAttribute('data-theme', 'light');
+  const setTheme = useCallback((next: Theme) => {
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      /* storage unavailable (private mode) — theme still applies for this visit */
     }
-  };
+    setThemeState(next);
+  }, []);
 
-  // Update theme function with useCallback
-  const changeTheme = useCallback((newTheme: string) => {
-    // Don't update if it's the same theme
-    if (newTheme === theme) return;
-    
-    // Update state
-    setTheme(newTheme);
-    
-    // Apply theme
-    applyTheme(newTheme);
-    
-    // Store preference
-    localStorage.setItem('theme', newTheme);
-  }, [theme]);
-
-  // Memoize context value to prevent unnecessary re-renders
-  const contextValue = useMemo(() => ({
-    theme,
-    setTheme: changeTheme,
-  }), [theme, changeTheme]);
-
-  return (
-    <ThemeContext.Provider value={contextValue}>
-      {children}
-    </ThemeContext.Provider>
+  const value = useMemo(
+    () => ({ theme, setTheme, toggleTheme: () => setTheme(theme === 'dark' ? 'light' : 'dark') }),
+    [theme, setTheme]
   );
-} 
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+}

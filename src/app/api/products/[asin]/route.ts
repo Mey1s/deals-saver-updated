@@ -1,31 +1,16 @@
-import { NextRequest, NextResponse } from 'next/server';
-import connectDB from '@/lib/db/connect';
-import ProductModel from '@/lib/db/models/product';
+import { NextResponse } from 'next/server';
+import { getProductByAsin } from '@/lib/products/queries';
 
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { asin: string } }
-) {
-  try {
-    await connectDB();
-    
-    const { asin } = params;
-    
-    const product = await ProductModel.findOne({ asin }).lean();
-    
-    if (!product) {
-      return NextResponse.json(
-        { error: 'Product not found' },
-        { status: 404 }
-      );
-    }
-    
-    return NextResponse.json(product);
-  } catch (error) {
-    console.error(`Error fetching product with ASIN ${params.asin}:`, error);
-    return NextResponse.json(
-      { error: 'Failed to fetch product' },
-      { status: 500 }
-    );
+export async function GET(_request: Request, { params }: { params: Promise<{ asin: string }> }) {
+  const { asin } = await params;
+  const normalized = asin.toUpperCase();
+  if (!/^[A-Z0-9]{10}$/.test(normalized)) {
+    return NextResponse.json({ error: 'Invalid ASIN' }, { status: 400 });
   }
-} 
+
+  const product = await getProductByAsin(normalized);
+  if (!product) {
+    return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+  }
+  return NextResponse.json(product);
+}

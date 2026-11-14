@@ -17,6 +17,9 @@ interface UserDocument extends Document {
   name: string;
   role: UserRole;
   passwordHash: string;
+  /** Incremented to revoke all sessions (password change, "sign out everywhere", removal). */
+  sessionVersion: number;
+  lastLoginAt?: Date;
   createdAt: Date;
   updatedAt: Date;
   comparePassword(candidatePassword: string): Promise<boolean>;
@@ -53,6 +56,8 @@ const UserSchema = new Schema<UserDocument, UserModel>(
       required: true,
       select: false, // never return by default
     },
+    sessionVersion: { type: Number, default: 0 },
+    lastLoginAt: { type: Date },
   },
   { timestamps: true }
 );
@@ -62,7 +67,7 @@ UserSchema.methods.comparePassword = async function (candidatePassword: string):
 };
 
 UserSchema.statics.hashPassword = async function (plainPassword: string): Promise<string> {
-  const saltRounds = 10;
+  const saltRounds = 12;
   return bcrypt.hash(plainPassword, saltRounds);
 };
 

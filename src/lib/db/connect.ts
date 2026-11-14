@@ -1,75 +1,46 @@
 import mongoose from 'mongoose';
-import dotenv from 'dotenv';
-
-// Load environment variables
-dotenv.config({ path: '.env' });
-
-const MONGODB_URI = process.env.MONGODB_URI;
-
-if (!MONGODB_URI) {
-  throw new Error('Please define the MONGODB_URI environment variable');
-}
 
 /**
- * Global is used here to maintain a cached connection across hot reloads
- * in development. This prevents connections growing exponentially
- * during API Route usage.
+ * Cached Mongoose connection.
+ *
+ * The cache lives on `globalThis` so hot reloads in development and repeated
+ * invocations of serverless functions reuse one connection pool instead of
+ * opening a new one per request.
  */
-interface MongooseConnection {
+interface ConnectionCache {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
-  isConnecting: boolean;
 }
 
-// Global cache for the mongoose connection
-let cached: MongooseConnection = (global as any).__mongooseConnection || {
-  conn: null,
-  promise: null,
-  isConnecting: false,
+const globalWithMongoose = globalThis as typeof globalThis & {
+  __mongoose?: ConnectionCache;
 };
 
-if (process.env.NODE_ENV === 'development') {
-  (global as any).__mongooseConnection = cached;
-}
+const cache: ConnectionCache =
+  globalWithMongoose.__mongoose ?? (globalWithMongoose.__mongoose = { conn: null, promise: null });
 
-async function connectDB(): Promise<typeof mongoose> {
-  // If already connected, return the existing connection
-  if (cached.conn) {
-    return cached.conn;
+export default async function connectDB(): Promise<typeof mongoose> {
+  if (cache.conn) return cache.conn;
+
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    throw new Error('MONGODB_URI is not set. Add it to .env.local (dev) or your host environment.');
   }
 
-  // If already connecting, wait for the connection to be established
-  if (cached.isConnecting) {
-    if (cached.promise) {
-      cached.conn = await cached.promise;
-      return cached.conn;
-    }
-  }
+  cache.promise ??= mongoose.connect(uri, {
+    bufferCommands: false,
+    maxPoolSize: 10,
+    serverSelectionTimeoutMS: 5000,
+    connectTimeoutMS: 10000,
+  });
 
-  // Set isConnecting flag to prevent parallel connection attempts
-  cached.isConnecting = true;
-
-  if (!cached.promise) {
-    const opts = {
-      bufferCommands: false,
-      maxPoolSize: 10, // Limit the number of connections in the pool
-      serverSelectionTimeoutMS: 5000, // Timeout for server selection
-      connectTimeoutMS: 10000, // Timeout for initial connection
-    };
-
-    cached.promise = mongoose.connect(MONGODB_URI as string, opts);
-  }
-  
   try {
-    cached.conn = await cached.promise;
-  } catch (e) {
-    cached.promise = null;
-    cached.isConnecting = false;
-    throw e;
+    cache.conn = await cache.promise;
+  } catch (error) {
+    // Allow the next call to retry instead of caching a rejected promise.
+    cache.promise = null;
+    throw error;
   }
-  
-  cached.isConnecting = false;
-  return cached.conn;
-}
 
-export default connectDB; 
+  return cache.conn;
+}
