@@ -8,6 +8,7 @@ import { audit } from '@/lib/admin/audit';
 import { isSameOrigin, NO_STORE } from '@/lib/admin/api';
 import { clientIp } from '@/lib/rateLimit';
 import { ASIN_PATTERN, parseHttpUrl, validateProductFields, ValidationError } from '@/lib/products/validate';
+import { recordPrices } from '@/lib/products/priceHistory';
 
 /** Hosts we are willing to contact when expanding short affiliate links (prevents SSRF). */
 const RESOLVABLE_HOSTS = new Set(['amzn.to', 'a.co', 'amzn.eu', 'amzn.asia']);
@@ -93,6 +94,7 @@ export async function POST(request: NextRequest) {
       priceUpdatedAt: new Date(),
     });
 
+    await recordPrices([{ asin, price: fields.price, originalPrice: fields.originalPrice }]);
     await audit({ actor, action: 'product.created', target: asin, details: { title: fields.title }, ip: clientIp(request) });
     revalidatePath('/', 'layout');
     return reply('Product created successfully', 201, { product });

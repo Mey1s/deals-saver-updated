@@ -15,8 +15,9 @@
 import connectDB from '@/lib/db/connect';
 import ProductModel from '@/lib/db/models/product';
 import { CreatorsApiClient, CreatorsApiError, readCreatorsConfig, type CatalogItem } from './creatorsApi';
-import { DEAL_TARGETS, SYNC_DEFAULTS, type DealTarget } from './dealTargets';
+import { rotatedTargets, SYNC_DEFAULTS, type DealTarget } from './dealTargets';
 import { normalizeItem, priceSnapshot } from './normalize';
+import { recordPrices } from '@/lib/products/priceHistory';
 
 export interface SyncOptions {
   /** Stop starting new API calls after this timestamp (ms). Lets a serverless run finish cleanly. */
@@ -101,6 +102,7 @@ export async function refreshPrices(client: CreatorsApiClient, opts: SyncOptions
 
     const byAsin = new Map(items.map((item) => [item.asin, item]));
     const now = new Date();
+    const observed: { asin: string; price: number; originalPrice?: number }[] = [];
     const ops = batch.map((product) => {
       const item = byAsin.get(product.asin);
       const snapshot = item ? priceSnapshot(item) : null;
@@ -113,6 +115,7 @@ export async function refreshPrices(client: CreatorsApiClient, opts: SyncOptions
       const keep = product.source !== 'amazon' || snapshot.discount >= minDiscount;
       if (!keep && product.isActive !== false) report.deactivated++;
       report.refreshed++;
+      observed.push({ asin: product.asin, price: snapshot.price, originalPrice: snapshot.originalPrice });
       const { originalPrice, ...prices } = snapshot;
       const set = { ...prices, ...(originalPrice ? { originalPrice } : {}), priceUpdatedAt: now, isActive: keep };
       return {
@@ -123,6 +126,7 @@ export async function refreshPrices(client: CreatorsApiClient, opts: SyncOptions
       };
     });
     await ProductModel.bulkWrite(ops, { ordered: false });
+    await recordPrices(observed, now);
     log(`  refreshed ${Math.min(i + 10, products.length)}/${products.length}`);
   }
   return report;
@@ -133,7 +137,7 @@ export async function importDeals(client: CreatorsApiClient, opts: SyncOptions =
   const log = opts.log ?? (() => {});
   const minDiscount = opts.minDiscount ?? SYNC_DEFAULTS.minDiscount;
   const pages = Math.min(10, Math.max(1, opts.pagesPerKeyword ?? SYNC_DEFAULTS.pagesPerKeyword));
-  const targets = opts.targets ?? DEAL_TARGETS;
+  const targets = opts.targets ?? rotatedTargets();
   await connectDB();
 
   const seen = new Set<string>();
@@ -217,6 +221,7 @@ async function upsert(products: NonNullable<ReturnType<typeof normalizeItem>>[],
     };
   });
   await ProductModel.bulkWrite(ops, { ordered: false });
+  await recordPrices(products, now);
 }
 
 /** Hide auto-imported products whose price could not be confirmed within the freshness window. */

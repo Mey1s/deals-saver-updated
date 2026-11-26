@@ -104,9 +104,10 @@ export default function PrivacyPolicyPage() {
               </li>
             </ul>
             <p>
-              Analytics and advertising storage is denied by default until you choose otherwise in our consent banner. You
-              can change your choice at any time by clearing your browser&apos;s site data for {name} (the banner will appear
-              again), and you can block or delete cookies in your browser settings.
+              If you visit from the European Economic Area, the United Kingdom or Switzerland, analytics and advertising
+              storage is denied by default until you choose otherwise in our consent banner. Elsewhere it is allowed by
+              default and you can opt out. Wherever you are, you can change your choice at any time with the
+              &ldquo;Cookie settings&rdquo; link in the footer, and you can block or delete cookies in your browser settings.
             </p>
 
             <Divider />

@@ -28,6 +28,19 @@ export function plainText(input: unknown, maxLength: number): string {
     .slice(0, maxLength);
 }
 
+/** Like plainText, but keeps line breaks (single and paragraph) for longer prose. */
+export function multilineText(input: unknown, maxLength: number): string {
+  return String(input ?? '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ *\n */g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+    .slice(0, maxLength);
+}
+
 function decodeEntities(input: string): string {
   return input
     .replace(/&amp;/gi, '&')
@@ -49,6 +62,7 @@ function validPrice(value: unknown): value is number {
 export interface ProductFields {
   title: string;
   description: string;
+  editorNote: string;
   category: string;
   affiliateLink: string;
   price: number;
@@ -62,6 +76,7 @@ export interface ProductFields {
 export function validateProductFields(data: Record<string, unknown>): ProductFields {
   const title = plainText(data.title, 300);
   const description = plainText(data.description, 5000);
+  const editorNote = multilineText(data.editorNote, 3000);
   const category = normalizeCategory(data.category);
   const affiliateUrl = parseHttpUrl(data.affiliateLink);
 
@@ -91,6 +106,7 @@ export function validateProductFields(data: Record<string, unknown>): ProductFie
   return {
     title,
     description,
+    editorNote,
     category,
     affiliateLink: affiliateUrl.href,
     price,

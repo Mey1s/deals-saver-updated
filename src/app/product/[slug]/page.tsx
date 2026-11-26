@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { cache } from 'react';
 import AffiliateButton from '@/components/product/AffiliateButton';
 import Gallery from '@/components/product/Gallery';
+import PriceHistory from '@/components/product/PriceHistory';
 import ProductGrid from '@/components/product/ProductGrid';
 import SectionHeader from '@/components/ui/SectionHeader';
 import { ProductAd } from '@/components/ads';
@@ -11,6 +12,7 @@ import { formatAffiliateLink } from '@/lib/utils';
 import { buildProductsHref } from '@/lib/products/filters';
 import { asinFromSlug, formatPrice, productSlug, savingsAmount } from '@/lib/products/format';
 import { getProductByAsin, getRelatedProducts } from '@/lib/products/queries';
+import { getPriceSummary } from '@/lib/products/priceHistory';
 import { SITE } from '@/lib/site';
 import styles from './product.module.css';
 
@@ -42,7 +44,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const product = await loadProduct((await params).slug);
   if (!product) return { title: 'Deal not found' };
 
-  const description = product.description?.slice(0, 160) ?? `${product.title} — ${product.discount}% off on Amazon.`;
+  const description =
+    (product.editorNote || product.description)?.replace(/\s+/g, ' ').slice(0, 160) ?? `${product.title} — ${product.discount}% off on Amazon.`;
   return {
     title: product.discount > 0 ? `${product.title} — ${product.discount}% off` : product.title,
     description,
@@ -60,8 +63,9 @@ export default async function ProductPage({ params }: { params: Params }) {
   const canonicalSlug = productSlug(product);
   if (slug !== canonicalSlug) permanentRedirect(`/product/${canonicalSlug}`);
 
-  const related = await getRelatedProducts(product);
-  const affiliateLink = formatAffiliateLink(product.affiliateLink);
+  const [related, priceSummary] = await Promise.all([getRelatedProducts(product), getPriceSummary(product.asin, product.price)]);
+  const notes = (product.editorNote ?? '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  const affiliateLink = formatAffiliateLink(product.affiliateLink, product.asin);
   const saved = savingsAmount(product);
   const descriptionLines = (product.description ?? '').split('\n').map((line) => line.trim()).filter(Boolean);
   const videos = embeddableVideos(product.videoUrls);
@@ -155,9 +159,18 @@ export default async function ProductPage({ params }: { params: Params }) {
             </p>
           </section>
 
+          {notes.length > 0 && (
+            <section className={styles.take} aria-labelledby="our-take-title">
+              <h2 id="our-take-title">Our take</h2>
+              {notes.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </section>
+          )}
+
           {product.description && (
             <section className={styles.description}>
-              <h2>About this item</h2>
+              <h2>From the Amazon listing</h2>
               {descriptionLines.length > 1 ? (
                 <ul>
                   {descriptionLines.map((line, index) => (
@@ -171,6 +184,12 @@ export default async function ProductPage({ params }: { params: Params }) {
           )}
         </div>
       </div>
+
+      {priceSummary && (
+        <div className={styles.history}>
+          <PriceHistory summary={priceSummary} currentPrice={product.price} />
+        </div>
+      )}
 
       {videos.length > 0 && (
         <section className={styles.videos} aria-labelledby="videos-title">

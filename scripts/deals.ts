@@ -4,6 +4,8 @@
  *   npm run deals:sync                 refresh stored prices, import new deals, hide stale ones (run daily)
  *   npm run deals:import               only search for and import new deals
  *   npm run deals:refresh              only refresh prices of stored products
+ *   npm run deals:retag                rewrite every stored Amazon link to carry NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG
+ *                                      (no Amazon API needed; add `-- --dry-run` to preview)
  *
  * Options (after `--`, e.g. `npm run deals:import -- --min-discount 30`):
  *   --min-discount N    minimum % off to import (default DEALS_MIN_DISCOUNT or 20)
@@ -11,14 +13,14 @@
  *   --keywords "a,b"    search these keywords instead of the built-in targets
  *   --index NAME        Amazon search index for --keywords (default All)
  *   --category NAME     store category for --keywords (default: detected per item)
- *   --dry-run           (import only) print what would be imported, write nothing
+ *   --dry-run           (import/retag) print what would change, write nothing
  */
 import { config as loadEnv } from 'dotenv';
 
 loadEnv({ path: '.env.local' });
 loadEnv({ path: '.env' });
 
-type Command = 'import' | 'refresh' | 'sync';
+type Command = 'import' | 'refresh' | 'sync' | 'retag';
 
 function parseArgs(argv: string[]) {
   const [command, ...rest] = argv;
@@ -45,13 +47,18 @@ function numberFlag(flags: Map<string, string | true>, name: string): number | u
 
 async function main() {
   const { command, flags } = parseArgs(process.argv.slice(2));
-  if (!['import', 'refresh', 'sync'].includes(command)) {
-    console.error('Usage: tsx scripts/deals.ts <import|refresh|sync> [options]');
+  if (!['import', 'refresh', 'sync', 'retag'].includes(command)) {
+    console.error('Usage: tsx scripts/deals.ts <import|refresh|sync|retag> [options]');
     process.exit(2);
   }
 
   // Imported after dotenv so modules see the environment.
   const mongoose = (await import('mongoose')).default;
+
+  if (command === 'retag') {
+    await retag(mongoose, flags.has('dry-run'));
+    return;
+  }
   const { createClientFromEnv, importDeals, refreshPrices } = await import('../src/lib/amazon/sync');
   const { runAndRecordSync } = await import('../src/lib/amazon/runSync');
   const { normalizeItem } = await import('../src/lib/amazon/normalize');
@@ -117,6 +124,32 @@ async function main() {
   console.log('\nResult:', JSON.stringify(report, null, 2));
   await mongoose.disconnect();
   if (report.errors.length && report.refreshed + report.imported + report.updated === 0) process.exitCode = 1;
+}
+
+/** Rewrite stored affiliate links so they all carry the configured Associates tag. */
+async function retag(mongoose: typeof import('mongoose').default, dryRun: boolean) {
+  const { associateTag, formatAffiliateLink } = await import('../src/lib/utils');
+  const tag = process.env.AMAZON_PARTNER_TAG || associateTag();
+  if (!tag) throw new Error('Set NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG (or AMAZON_PARTNER_TAG) first');
+
+  const connectDB = (await import('../src/lib/db/connect')).default;
+  const Product = (await import('../src/lib/db/models/product')).default;
+  await connectDB();
+  console.log(`Retagging links in ${mongoose.connection.host}/${mongoose.connection.name} → tag=${tag}${dryRun ? ' (dry run)' : ''}`);
+
+  const ops = [];
+  let total = 0;
+  for await (const p of Product.find({}, { asin: 1, affiliateLink: 1 }).lean().cursor()) {
+    total++;
+    const next = formatAffiliateLink(p.affiliateLink, p.asin, tag);
+    if (next === p.affiliateLink) continue;
+    if (dryRun && ops.length < 5) console.log(`  ${p.asin}\n    ${p.affiliateLink}\n  → ${next}`);
+    ops.push({ updateOne: { filter: { _id: p._id }, update: { $set: { affiliateLink: next } } } });
+  }
+
+  if (!dryRun && ops.length) await Product.bulkWrite(ops, { ordered: false });
+  console.log(`${ops.length} of ${total} products ${dryRun ? 'would be' : 'were'} updated.`);
+  await mongoose.disconnect();
 }
 
 main().catch((error) => {

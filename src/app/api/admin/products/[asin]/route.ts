@@ -4,6 +4,7 @@ import ProductModel from '@/lib/db/models/product';
 import { adminRoute, HttpError, json } from '@/lib/admin/api';
 import { audit } from '@/lib/admin/audit';
 import { ASIN_PATTERN, validateProductFields, ValidationError } from '@/lib/products/validate';
+import { recordPrices } from '@/lib/products/priceHistory';
 
 type Params = { asin: string };
 
@@ -40,6 +41,7 @@ export const PATCH = adminRoute<Params>(async ({ admin, ip, params, body }) => {
 
   const product = await ProductModel.findOneAndUpdate({ asin }, update, { new: true }).lean();
   if (!product) throw new HttpError(404, 'Product not found');
+  if (keys.length > 1) await recordPrices([{ asin, price: product.price, originalPrice: product.originalPrice }]);
 
   await audit({ actor: admin.email, action: 'product.updated', target: asin, details: { fields: keys.slice(0, 20) }, ip });
   revalidatePath('/', 'layout');

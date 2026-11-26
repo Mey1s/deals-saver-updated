@@ -4,6 +4,7 @@ import CategoryIcon from '@/components/icons/CategoryIcon';
 import DiscountStamp from '@/components/product/DiscountStamp';
 import ProductGrid from '@/components/product/ProductGrid';
 import SectionHeader from '@/components/ui/SectionHeader';
+import { ContentAd } from '@/components/ads';
 import { CATEGORIES } from '@/constants/categories';
 import { buildProductsHref } from '@/lib/products/filters';
 import { formatPrice, primaryImage, productHref, savingsAmount } from '@/lib/products/format';
@@ -15,11 +16,11 @@ export const revalidate = 60;
 const STEPS = [
   {
     title: 'We watch the prices',
-    text: 'We track Amazon listings and flag the ones that genuinely drop below their usual price.',
+    text: 'We scan Amazon every day for products at least 20% below their list price, and re-check every listed deal daily.',
   },
   {
     title: 'We check the markdown',
-    text: 'A “70% off” sticker is only useful if the original price was real. Inflated list prices get skipped.',
+    text: 'A “70% off” sticker is only useful if the original price was real. We log every price daily, so each deal shows its own history.',
   },
   {
     title: 'You clip the deal',
@@ -187,6 +188,8 @@ export default async function HomePage() {
             <ProductGrid products={markdowns} />
           </section>
         )}
+
+        {markdowns.length > 0 && <ContentAd />}
 
         {/* ---------------------------------------------------- Newest */}
         <section aria-labelledby="newest-title">

@@ -1,5 +1,6 @@
 'use client';
 
+import { EyeIcon, EyeSlashIcon } from '@heroicons/react/24/outline';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import styles from './login.module.css';
@@ -8,6 +9,7 @@ export default function LoginForm({ redirectTo }: { redirectTo: string }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -43,10 +45,28 @@ export default function LoginForm({ redirectTo }: { redirectTo: string }) {
         <span>Email</span>
         <input name="email" type="email" autoComplete="username" required />
       </label>
-      <label className={styles.field}>
-        <span>Password</span>
-        <input name="password" type="password" autoComplete="current-password" required />
-      </label>
+      <div className={styles.field}>
+        <label htmlFor="login-password">Password</label>
+        <div className={styles.passwordWrap}>
+          <input
+            id="login-password"
+            name="password"
+            type={showPassword ? 'text' : 'password'}
+            autoComplete="current-password"
+            required
+          />
+          <button
+            type="button"
+            className={styles.reveal}
+            onClick={() => setShowPassword((v) => !v)}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-pressed={showPassword}
+            aria-controls="login-password"
+          >
+            {showPassword ? <EyeSlashIcon aria-hidden="true" /> : <EyeIcon aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
       <button type="submit" className="btn btn-primary" disabled={pending}>
         {pending ? 'Signing in…' : 'Sign in'}
       </button>

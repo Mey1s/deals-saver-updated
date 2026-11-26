@@ -52,6 +52,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ as
           affiliateLink: product.affiliateLink,
           title: product.title,
           description: product.description,
+          editorNote: product.editorNote ?? '',
           price: String(product.price),
           originalPrice: product.originalPrice ? String(product.originalPrice) : '',
           category: product.category,

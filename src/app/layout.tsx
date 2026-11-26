@@ -9,14 +9,17 @@ import { I18nProvider } from '@/components/I18nProvider';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import AnalyticsProvider from '@/components/AnalyticsProvider';
-import { HeaderAd, FooterAd } from '@/components/ads';
+import { AdSenseScript, HeaderAd, FooterAd } from '@/components/ads';
 import { GoogleCMP } from '@/components/consent';
-import { shouldShowAds } from '@/lib/utils/adsConfig';
+import { adsenseClientId, shouldShowAds } from '@/lib/utils/adsConfig';
+import { CONSENT_BOOTSTRAP } from '@/lib/consent';
 import { SITE } from '@/lib/site';
 
 const bricolage = Bricolage_Grotesque({ variable: '--font-bricolage', subsets: ['latin'], display: 'swap' });
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'], display: 'swap' });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'], display: 'swap' });
+
+const ADSENSE_CLIENT = adsenseClientId();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -24,6 +27,8 @@ export const metadata: Metadata = {
   description: SITE.description,
   keywords: ['amazon deals', 'discounts', 'price drops', 'coupons', 'online shopping'],
   openGraph: { siteName: SITE.name, type: 'website' },
+  // Lets AdSense verify site ownership even while ads are switched off.
+  ...(ADSENSE_CLIENT ? { other: { 'google-adsense-account': ADSENSE_CLIENT } } : {}),
 };
 
 export const viewport: Viewport = {
@@ -47,22 +52,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${bricolage.variable} ${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
-        {showAds && (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`}
-            crossOrigin="anonymous"
-          />
-        )}
+        {/* Consent defaults must be set before any Google tag loads. */}
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_BOOTSTRAP }} />
       </head>
       <body suppressHydrationWarning>
+        {showAds && ADSENSE_CLIENT && <AdSenseScript client={ADSENSE_CLIENT} />}
         {GA_ID && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
             <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());
-gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',functionality_storage:'granted',personalization_storage:'denied',security_storage:'granted'});
+              {`gtag('js',new Date());
 gtag('config','${GA_ID}',{send_page_view:false});`}
             </Script>
           </>

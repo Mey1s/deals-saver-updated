@@ -99,10 +99,9 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
             ))}
           </nav>
 
-          <CategoryAd />
-
           {products.length > 0 ? (
             <>
+              <CategoryAd />
               <ProductGrid products={products} priorityCount={4} dense />
               <ContentAd />
               <Pagination pagination={pagination} filters={filters} />

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { CATEGORIES } from '@/constants/categories';
 import { buildProductsHref } from '@/lib/products/filters';
+import { openConsentSettings } from '@/lib/consent';
 import Logo from './Logo';
 import styles from './Footer.module.css';
 
@@ -61,6 +62,13 @@ export default function Footer() {
                   <Link href={link.href}>{link.label}</Link>
                 </li>
               ))}
+              {column.title === t('common.store.company') && (
+                <li>
+                  <button type="button" className={styles.linkButton} onClick={openConsentSettings}>
+                    {t('consent.cookieSettings')}
+                  </button>
+                </li>
+              )}
             </ul>
           </nav>
         ))}

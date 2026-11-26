@@ -16,7 +16,7 @@ import { escapeRegex, PAGE_SIZE, type ProductFilters, type SortOption } from './
 const CARD_FIELDS = 'title price originalPrice discount imageUrls asin category affiliateLink createdAt priceUpdatedAt';
 /** Products the sync has marked unavailable stay in the DB but are hidden from the store. */
 const VISIBLE = { isActive: { $ne: false } } as const;
-const DETAIL_FIELDS = `${CARD_FIELDS} description videoUrls`;
+const DETAIL_FIELDS = `${CARD_FIELDS} description editorNote videoUrls`;
 
 const SORTS: Record<SortOption, Record<string, SortOrder>> = {
   newest: { createdAt: -1, _id: -1 },

@@ -59,14 +59,25 @@
   gap: 10px;
 }
 
-.column a {
+.column a,
+.linkButton {
   text-decoration: none;
   color: var(--ink);
   font-weight: 500;
   font-size: 0.93rem;
 }
 
-.column a:hover {
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.column a:hover,
+.linkButton:hover {
   color: var(--tag);
   text-decoration: underline;
 }

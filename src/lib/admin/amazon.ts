@@ -1,4 +1,5 @@
 /** One-off Amazon actions from the dashboard: import chosen ASINs, refresh one product. */
+import { recordPrices } from '@/lib/products/priceHistory';
 import connectDB from '@/lib/db/connect';
 import ProductModel from '@/lib/db/models/product';
 import { createClientFromEnv } from '@/lib/amazon/sync';
@@ -61,6 +62,7 @@ export async function importAsins(asins: string[], opts: { pin: boolean; categor
         },
         { upsert: true }
       );
+      await recordPrices([{ asin, price: fields.price, originalPrice }], now);
       (source === undefined ? result.imported : result.updated).push(asin);
     }
   }
@@ -85,5 +87,6 @@ export async function refreshOne(asin: string) {
       ...(originalPrice ? {} : { $unset: { originalPrice: 1 } }),
     }
   );
+  await recordPrices([{ asin, price: snapshot.price, originalPrice }]);
   return snapshot;
 }

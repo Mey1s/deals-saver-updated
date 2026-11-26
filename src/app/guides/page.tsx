@@ -4,7 +4,7 @@ import styles from '../content.module.css';
 
 export const metadata = {
   title: 'Shopping guides',
-  description: 'Discover expert shopping guides, money-saving strategies, and insider tips to maximize your savings. Learn how to find the best deals and make smarter purchasing decisions.',
+  description: 'Practical guides on spotting genuine Amazon discounts, reading price history and timing your purchases.',
   keywords: 'shopping tips, money saving, deal hunting, smart shopping, discount strategies, price comparison',
 };
 
@@ -13,7 +13,7 @@ export default function GuidesPage() {
     {
       id: 'deal-hunting-basics',
       title: 'The Complete Guide to Deal Hunting',
-      description: 'Master the art of finding genuine deals and avoiding fake discounts. Learn the insider secrets that professional deal hunters use.',
+      description: 'How to tell a genuine discount from an inflated one, read price history, and time your purchases.',
       readTime: '8 min read',
       category: 'Beginner',
       image: '/guides/deal-hunting-basics.svg',
@@ -22,30 +22,33 @@ export default function GuidesPage() {
     },
     {
       id: 'seasonal-shopping',
-      title: 'Seasonal Shopping Calendar: When to Buy Everything',
-      description: 'Discover the best times of year to buy specific products and save up to 70% on your purchases.',
-      readTime: '12 min read',
+      title: 'When to Buy on Amazon: A Month-by-Month Calendar',
+      description: 'Which months tend to bring the best prices on TVs, laptops, appliances, clothing and more, and how to use the pattern.',
+      readTime: '7 min read',
       category: 'Strategy',
       image: '/guides/seasonal-shopping.svg',
-      slug: 'seasonal-shopping-calendar'
+      slug: 'when-to-buy',
+      available: true
     },
     {
       id: 'price-tracking',
-      title: 'Price Tracking Mastery: Never Overpay Again',
-      description: 'Learn how to track price history, set alerts, and time your purchases for maximum savings.',
-      readTime: '6 min read',
+      title: 'How to Read a Price History Chart',
+      description: 'What the "% off" is really measured against, how to spot an inflated list price, and when to buy or wait.',
+      readTime: '7 min read',
       category: 'Tools',
       image: '/guides/price-tracking.svg',
-      slug: 'price-tracking-mastery'
+      slug: 'price-history',
+      available: true
     },
     {
       id: 'coupon-stacking',
-      title: 'Advanced Coupon Stacking Techniques',
-      description: 'Combine multiple discounts, cashback offers, and promotional codes to maximize your savings.',
-      readTime: '10 min read',
-      category: 'Advanced',
+      title: "Amazon's Built-in Ways to Pay Less",
+      description: 'Clippable coupons, Subscribe & Save, Amazon Resale, Renewed, multi-buy promotions and trade-in, and which ones stack.',
+      readTime: '6 min read',
+      category: 'Savings',
       image: '/guides/coupon-stacking.svg',
-      slug: 'coupon-stacking-techniques'
+      slug: 'amazon-savings-programs',
+      available: true
     },
     {
       id: 'budget-shopping',
@@ -67,8 +70,6 @@ export default function GuidesPage() {
     }
   ];
 
-  const categories = ['All', 'Beginner', 'Strategy', 'Tools', 'Advanced', 'Budget', 'Holiday'];
-
   return (
     <div className={styles.container}>
       {/* Hero Section */}
@@ -77,88 +78,11 @@ export default function GuidesPage() {
           <div className={styles.heroContent}>
             <h1 className={styles.heroTitle}>Smart Shopping Guides</h1>
             <p className={styles.heroDescription}>
-              Expert tips, strategies, and insider knowledge to help you save more money and shop smarter. 
-              Learn from professional deal hunters and bargain experts.
+              Practical, no-fluff advice on telling a real discount from a fake one, and on when it actually pays to buy.
             </p>
           </div>
         </div>
         <div className={styles.heroBackground}></div>
-      </section>
-
-      {/* Introduction Section */}
-      <section className={styles.pageSection}>
-        <div className={styles.pageSectionContainer}>
-          <div className={styles.pageContent}>
-            <h2 className={styles.sectionTitle}>Why Our Guides Matter</h2>
-            <div style={{ 
-              display: 'grid', 
-              gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', 
-              gap: '2rem',
-              marginBottom: '3rem'
-            }}>
-              <div style={{ 
-                padding: '2rem', 
-                borderRadius: '0.5rem', 
-                backgroundColor: 'var(--color-card-background)',
-                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-              }}>
-                <h3 style={{ color: 'var(--color-primary)', marginBottom: '1rem' }}>💰 Save More Money</h3>
-                <p>Learn techniques that can save you 30-70% on your purchases through strategic shopping.</p>
-              </div>
-              <div style={{ 
-                padding: '2rem', 
-                borderRadius: '0.5rem', 
-                backgroundColor: 'var(--color-card-background)',
-                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-              }}>
-                <h3 style={{ color: 'var(--color-primary)', marginBottom: '1rem' }}>🎯 Shop Smarter</h3>
-                <p>Avoid common shopping mistakes and make informed decisions with expert guidance.</p>
-              </div>
-              <div style={{ 
-                padding: '2rem', 
-                borderRadius: '0.5rem', 
-                backgroundColor: 'var(--color-card-background)',
-                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-              }}>
-                <h3 style={{ color: 'var(--color-primary)', marginBottom: '1rem' }}>⏰ Save Time</h3>
-                <p>Efficient strategies to find the best deals quickly without endless searching.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Categories Filter */}
-      <section style={{ 
-        padding: '2rem 1rem', 
-        backgroundColor: 'var(--color-background-secondary)'
-      }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <div style={{ 
-            display: 'flex', 
-            flexWrap: 'wrap', 
-            gap: '1rem',
-            justifyContent: 'center',
-            marginBottom: '2rem'
-          }}>
-            {categories.map((category) => (
-              <button
-                key={category}
-                style={{
-                  padding: '0.5rem 1rem',
-                  borderRadius: '2rem',
-                  border: category === 'All' ? '2px solid var(--color-primary)' : '2px solid var(--color-border)',
-                  backgroundColor: category === 'All' ? 'var(--color-primary)' : 'transparent',
-                  color: category === 'All' ? 'white' : 'var(--color-text)',
-                  cursor: 'pointer',
-                  transition: 'all 0.3s ease'
-                }}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* Guides Grid */}
@@ -171,7 +95,7 @@ export default function GuidesPage() {
             gap: '2rem',
             marginTop: '2rem'
           }}>
-            {guides.map((guide) => (
+            {guides.filter((guide) => 'available' in guide).map((guide) => (
               <article 
                 key={guide.id}
                 style={{ 
@@ -262,7 +186,7 @@ export default function GuidesPage() {
         backgroundColor: 'var(--color-background-secondary)'
       }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <h2 className={styles.sectionTitle}>Quick Expert Tips</h2>
+          <h2 className={styles.sectionTitle}>Quick tips</h2>
           <div style={{ 
             display: 'grid', 
             gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
@@ -313,7 +237,7 @@ export default function GuidesPage() {
       <section className={styles.ctaSection}>
         <h2 className={styles.ctaTitle}>Start Your Smart Shopping Journey</h2>
         <p className={styles.ctaDescription}>
-          Join thousands of savvy shoppers who save hundreds of dollars every month with our expert guidance.
+          Every deal on the site shows its daily price history, so you can put these tips to work straight away.
         </p>
         <div className={styles.buttonContainer}>
           <Link href="/products" className={styles.button}>

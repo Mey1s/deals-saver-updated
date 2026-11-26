@@ -35,9 +35,9 @@ admins from **Admin → Team**.
 | `AMAZON_MARKETPLACE` | optional | Default `www.amazon.com` |
 | `CRON_SECRET` | for cron | ≥16 random chars; Vercel Cron sends it as a Bearer token to `/api/cron/deals` |
 | `DEALS_MIN_DISCOUNT`, `DEALS_PAGES_PER_KEYWORD` | optional | Import threshold (default 20%) and result pages per keyword (default 1) |
-| `NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG` | optional | Appended to full amazon.com links that lack `tag=` |
+| `NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG` | recommended | Forced onto every outbound Amazon link (replaces any other tag). Run `npm run deals:retag` after changing it |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | optional | Google Analytics 4 (consent defaults to denied) |
-| `NEXT_PUBLIC_ADSENSE_CLIENT_ID`, `NEXT_PUBLIC_ADSENSE_*_SLOT`, `NEXT_PUBLIC_SHOW_ADS` | optional | AdSense placements |
+| `NEXT_PUBLIC_ADSENSE_CLIENT_ID`, `NEXT_PUBLIC_ADSENSE_*_SLOT`, `NEXT_PUBLIC_SHOW_ADS`, `NEXT_PUBLIC_ADS_TEST_MODE`, `NEXT_PUBLIC_USE_GOOGLE_CMP` | optional | AdSense: publisher ID, 10-digit ad unit IDs per position (placeholders render nothing), on/off switch, placeholder boxes for layout checks, and hand consent over to Google's certified CMP. See `src/lib/utils/adsConfig.ts`. |
 
 ## Deal automation
 

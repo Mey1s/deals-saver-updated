@@ -170,6 +170,7 @@
     }
   },
   "ads": {
+    "label": "Advertisement",
     "loading": "Loading advertisement...",
     "loadError": "Advertisement could not be loaded",
     "testAdTitle": "Test Advertisement",
@@ -193,6 +194,7 @@
     "error": "Failed to subscribe. Please try again later."
   },
   "consent": {
+    "cookieSettings": "Cookie settings",
     "title": "Cookie Consent",
     "description": "We use cookies and similar technologies to provide, protect, and improve our services. This includes analytics to understand how you use our website and personalized advertising.",
     "legalNotice": "By clicking 'Accept All', you consent to our use of cookies. You can change your preferences at any time by clicking 'Manage Options'.",

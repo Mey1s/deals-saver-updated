@@ -5,67 +5,15 @@
  *
  *   npm run admin:create
  *   npm run admin:create -- you@example.com "Your Name"
+ *   npm run admin:create:prod -- you@example.com "Your Name"   (production database)
  *
  * The password is typed at a hidden prompt (never a command-line argument, so it
  * stays out of shell history). Resetting an existing account signs it out everywhere.
  */
-import { config as loadEnv } from 'dotenv';
-import { createInterface } from 'node:readline/promises';
+import { confirmDatabase, loadScriptEnv } from './lib/env';
+import { ask, askNewPassword, EMAIL } from './lib/prompt';
 
-loadEnv({ path: '.env.local' });
-loadEnv({ path: '.env' });
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-async function ask(question: string): Promise<string> {
-  const rl = createInterface({ input: process.stdin, output: process.stdout });
-  const answer = await rl.question(question);
-  rl.close();
-  return answer.trim();
-}
-
-/** Read a line without echoing it. */
-function askHidden(question: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const stdin = process.stdin;
-    if (!stdin.isTTY) {
-      reject(new Error('Run this in an interactive terminal so the password can be typed privately.'));
-      return;
-    }
-    process.stdout.write(question);
-    stdin.setRawMode(true);
-    stdin.resume();
-    stdin.setEncoding('utf8');
-    let value = '';
-    const onData = (chunk: string) => {
-      for (const char of chunk) {
-        if (char === '\r' || char === '\n') {
-          stdin.setRawMode(false);
-          stdin.pause();
-          stdin.off('data', onData);
-          process.stdout.write('\n');
-          resolve(value);
-          return;
-        }
-        if (char === '\u0003') {
-          stdin.setRawMode(false);
-          process.stdout.write('\n');
-          process.exit(130); // Ctrl+C
-        }
-        if (char === '\u007f' || char === '\b') {
-          if (value.length > 0) {
-            value = value.slice(0, -1);
-            process.stdout.write('\b \b');
-          }
-        } else if (char >= ' ') {
-          value += char;
-          process.stdout.write('•');
-        }
-      }
-    };
-    stdin.on('data', onData);
-  });
-}
+const { prod, args } = loadScriptEnv();
 
 async function main() {
   if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not set. Run this from the project folder with your .env present.');
@@ -76,11 +24,16 @@ async function main() {
   const { passwordProblem } = await import('../src/lib/admin/password');
   const { audit } = await import('../src/lib/admin/audit');
 
-  const [argEmail, ...nameParts] = process.argv.slice(2);
+  const [argEmail, ...nameParts] = args;
   const email = (argEmail || (await ask('Email: '))).toLowerCase();
   if (!EMAIL.test(email)) throw new Error('That is not a valid email address.');
 
   await connectDB();
+  if (!(await confirmDatabase(mongoose.connection, prod))) {
+    console.log('Nothing changed.');
+    await mongoose.disconnect();
+    return;
+  }
   const existing = await UserModel.findOne({ email }).select('name role').lean();
   if (existing) {
     const verb = existing.role === 'admin' ? 'reset the password of this admin' : 'make this existing user an admin';
@@ -95,20 +48,7 @@ async function main() {
   const name = nameParts.join(' ').trim() || existing?.name || (await ask('Name: '));
   if (!name) throw new Error('A name is required.');
 
-  let password = '';
-  for (;;) {
-    password = await askHidden('Password (12+ characters): ');
-    const problem = passwordProblem(password, email);
-    if (problem) {
-      console.log(`  ✕ ${problem}. Try again.`);
-      continue;
-    }
-    if ((await askHidden('Repeat password: ')) !== password) {
-      console.log('  ✕ The passwords do not match. Try again.');
-      continue;
-    }
-    break;
-  }
+  const password = await askNewPassword((candidate) => passwordProblem(candidate, email));
 
   await UserModel.findOneAndUpdate(
     { email },

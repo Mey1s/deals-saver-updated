@@ -1,102 +1,53 @@
 .adManager {
   width: 100%;
-  margin: 0;
-  padding: 0;
+  min-width: 0;
 }
 
-.adSense {
-  width: 100%;
+/* No ad to show: collapse the wrapper's spacing too. */
+.adManager:has(ins[data-ad-status='unfilled']) {
+  display: none;
 }
 
-/* Header ad positioning */
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--background-primary);
-  border-bottom: 1px solid var(--border-color);
-  padding: 0.5rem 0;
+/* Below the site header, inside the page width. */
+.header,
+.footer {
+  max-width: var(--container);
+  margin: 16px auto;
+  padding: 0 var(--gutter);
 }
 
-/* Sidebar ad positioning */
+.footer {
+  margin-top: 40px;
+}
+
 .sidebar {
   position: sticky;
-  top: 2rem;
+  top: calc(var(--header-h) + 16px);
   width: 300px;
   max-width: 100%;
-  margin: 1rem 0;
 }
 
-/* Content ad positioning */
-.content {
-  margin: 2rem 0;
-  text-align: center;
-}
-
-/* Footer ad positioning */
-.footer {
-  margin-top: 2rem;
-  padding: 1rem 0;
-  border-top: 1px solid var(--border-color);
-  background: var(--background-secondary);
-}
-
-/* Product ad positioning */
+.content,
+.category,
 .product {
-  margin: 1rem 0;
-  border-radius: 8px;
-  overflow: hidden;
+  margin: 32px 0;
 }
 
-/* Category ad positioning */
-.category {
-  margin: 1.5rem 0;
-  text-align: center;
-}
-
-/* Responsive design */
 @media (max-width: 1024px) {
   .sidebar {
-    width: 100%;
     position: static;
-    margin: 1rem 0;
+    width: 100%;
   }
 }
 
-@media (max-width: 768px) {
-  .header {
-    padding: 0.25rem 0;
-  }
-  
+@media (max-width: 640px) {
   .content,
-  .category {
-    margin: 1rem 0;
-  }
-  
-  .footer {
-    margin-top: 1rem;
-    padding: 0.5rem 0;
-  }
-  
+  .category,
   .product {
-    margin: 0.5rem 0;
+    margin: 20px 0;
   }
 }
 
-/* Dark mode adjustments */
-@media (prefers-color-scheme: dark) {
-  .header {
-    background: var(--background-primary-dark);
-    border-bottom-color: var(--border-color-dark);
-  }
-  
-  .footer {
-    background: var(--background-secondary-dark);
-    border-top-color: var(--border-color-dark);
-  }
-}
-
-/* Print styles */
 @media print {
   .adManager {
     display: none !important;

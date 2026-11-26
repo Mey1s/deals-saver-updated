@@ -12,6 +12,7 @@ export interface FormState {
   affiliateLink: string;
   title: string;
   description: string;
+  editorNote: string;
   price: string;
   originalPrice: string;
   category: string;
@@ -23,6 +24,7 @@ const EMPTY: FormState = {
   affiliateLink: '',
   title: '',
   description: '',
+  editorNote: '',
   price: '',
   originalPrice: '',
   category: CATEGORIES[0].name,
@@ -100,6 +102,7 @@ export default function ProductForm({ asin, initial }: { asin?: string; initial?
           affiliateLink: formatAffiliateLink(form.affiliateLink.trim()),
           title: form.title,
           description: form.description,
+          editorNote: form.editorNote,
           price,
           originalPrice: originalPrice || undefined,
           discount,
@@ -147,6 +150,22 @@ export default function ProductForm({ asin, initial }: { asin?: string; initial?
         <label className={styles.field}>
           <span>{t('common.form.productDescription')}</span>
           <textarea name="description" required rows={4} maxLength={5000} value={form.description} onChange={onField} />
+        </label>
+
+        <label className={styles.field}>
+          <span>Our take (your own words — shown first on the product page)</span>
+          <textarea
+            name="editorNote"
+            rows={6}
+            maxLength={3000}
+            value={form.editorNote}
+            onChange={onField}
+            placeholder="Is this discount real? Who is this product for, and who should skip it? How does it compare with alternatives? Anything from your own experience?"
+          />
+          <small>
+            {form.editorNote.trim().split(/\s+/).filter(Boolean).length} words. Aim for 80–200. This is what makes the page
+            worth more than Amazon&apos;s listing.
+          </small>
         </label>
 
         <div className={styles.row}>

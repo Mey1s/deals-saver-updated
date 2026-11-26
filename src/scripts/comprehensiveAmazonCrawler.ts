@@ -38,8 +38,7 @@ function randomBetween(min: number, max: number): number {
 }
 
 // Affiliate configuration
-const AFFILIATE_TAG = 'mey08-20';
-const AFFILIATE_LINK_ID = '054701d9b5435b83a82d06ed5866436d';
+const AFFILIATE_TAG = process.env.AMAZON_PARTNER_TAG || process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG || 'mey1411-20';
 const AFFILIATE_CONTENT_ID = 'amzn1.sym.e14aac81-20a9-4111-bba6-d7258f45abf5';
 const AFFILIATE_PF_RD_P = 'e14aac81-20a9-4111-bba6-d7258f45abf5';
 
@@ -144,7 +143,6 @@ function generateAffiliateLink(asin: string, originalUrl?: string): string {
     'psc': '1',
     'linkCode': 'll1',
     'tag': AFFILIATE_TAG,
-    'linkId': AFFILIATE_LINK_ID,
     'language': 'en_US',
     'ref_': 'as_li_ss_tl'
   });
@@ -1170,7 +1168,15 @@ async function scrapeAmazonDeals(page: Page, url: string): Promise<ScrapedProduc
               if (!asin) return;
               
                // Extract title - comprehensive title detection
+              // Ratings, review counts, prices and badges also live in links/aria-labels on a card;
+              // never accept those as the product name.
+              const isJunkTitle = (text: string) =>
+                /out of 5( stars)?|^\d+(\.\d+)?\s*stars?\b|ratings?$|reviews?$|^[\d,.]+$|^\$|% off|^(limited time deal|deal of the day|climate pledge|best seller|amazon'?s choice)\b/i.test(text);
+
               const titleSelectors = [
+                // Most reliable first: the search-result heading, deal-card title, and the product image alt text.
+                'h2 span', '[data-cy="title-recipe"] span', '[class*="ProductCard-module__title"]', '[class*="truncate"] span',
+                'img.s-image[alt]', 'img[alt][src*="/images/I/"]',
                 'h2 a', 'h3 a', '.a-size-base-plus a', '.a-text-bold a',
                 '.a-link-normal[href*="/dp/"]', '.a-link-normal[href*="/gp/product/"]',
                 '[data-cy="title-recipe"]', '.a-size-medium',
@@ -1184,8 +1190,11 @@ async function scrapeAmazonDeals(page: Page, url: string): Promise<ScrapedProduc
                  const titleEl = (element as Element).querySelector(selector);
                  if (titleEl) {
                    const aria = (titleEl as HTMLElement).getAttribute('aria-label') || '';
+                   const alt = titleEl.tagName === 'IMG' ? (titleEl as HTMLImageElement).alt || '' : '';
                    const text = titleEl.textContent || '';
-                   title = (aria || text).trim()
+                   // Visible text first: aria-labels on card links are often the star rating.
+                   title = [alt, text, aria].map((s) => s.trim()).find((s) => s.length > 5 && !isJunkTitle(s)) ?? '';
+                   title = title
                      .replace(/\s+/g, ' ')
                      .replace(/\|\s*Amazon.*$/i, '')
                      .replace(/–\s*Amazon.*$/i, '')
@@ -1194,9 +1203,10 @@ async function scrapeAmazonDeals(page: Page, url: string): Promise<ScrapedProduc
                      .replace(/^Typical:?\s*/i, '')
                      .replace(/^List:?\s*/i, '')
                      .trim();
-                  if (title && title.length > 5 && !title.includes('Best Sellers') && !title.includes('Outlet')) {
+                  if (title && title.length > 5 && !isJunkTitle(title) && !title.includes('Best Sellers') && !title.includes('Outlet')) {
                     break;
                   }
+                  title = '';
                 }
               }
               
@@ -1436,8 +1446,8 @@ function sanitizeProductData(product: EnhancedProduct): {
   try {
     // Clean and validate title
     const cleanTitle = cleanProductTitle(product.title);
-    if (!cleanTitle || cleanTitle.length < 5) {
-      log('info', 'Skip: invalidTitle');
+    if (!cleanTitle || cleanTitle.length < 5 || /out of 5( stars)?|^\d+(\.\d+)? stars?\b/i.test(cleanTitle)) {
+      log('info', `Skip: invalidTitle (${cleanTitle.slice(0, 40)})`);
       return null;
     }
     

@@ -6,6 +6,8 @@ interface ProductRecord {
   asin: string;
   title: string;
   description: string;
+  /** Our own short review/verdict, written in the admin. Shown as "Our take"; never touched by the sync. */
+  editorNote?: string;
   price: number;
   originalPrice?: number;
   discount: number;
@@ -44,6 +46,7 @@ const ProductSchema = new Schema<ProductRecord>(
     asin: { type: String, required: true, unique: true },
     title: { type: String, required: true },
     description: { type: String, required: true },
+    editorNote: { type: String, default: '' },
     price: { type: Number, required: true },
     originalPrice: { type: Number },
     discount: { type: Number, required: true },

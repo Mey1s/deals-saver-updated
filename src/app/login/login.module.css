@@ -57,6 +57,49 @@
   box-shadow: 3px 3px 0 var(--tag);
 }
 
+.passwordWrap {
+  position: relative;
+  display: flex;
+}
+
+.passwordWrap input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 48px;
+}
+
+.form .reveal {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  margin: 0;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.form .reveal svg {
+  width: 20px;
+  height: 20px;
+}
+
+.form .reveal:hover {
+  background: var(--tag-soft);
+}
+
+.form .reveal:focus-visible {
+  outline: 2px solid var(--tag);
+  outline-offset: 1px;
+}
+
 .error {
   margin: 0;
   padding: 10px 14px;

@@ -261,3 +261,30 @@
 .description li::marker {
   color: var(--tag);
 }
+
+.take {
+  padding: 20px 22px;
+  border-left: 4px solid var(--marker);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+}
+
+.take h2 {
+  font-size: 1.2rem;
+  margin: 0 0 10px;
+}
+
+.take p {
+  margin: 0 0 10px;
+  color: var(--ink);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.take p:last-child {
+  margin-bottom: 0;
+}
+
+.history {
+  margin-top: 40px;
+}

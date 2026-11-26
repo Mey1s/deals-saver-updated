@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { ContentAd } from '@/components/ads';
 import styles from '../../content.module.css';
 
 export const metadata = {
   title: 'The complete guide to deal hunting',
-  description: 'Master the art of finding genuine deals and avoiding fake discounts. Learn the insider secrets that professional deal hunters use to save thousands.',
+  description: 'How to tell a genuine discount from an inflated one, read price history, and time your purchases.',
   keywords: 'deal hunting, fake deals, genuine discounts, price comparison, shopping tips',
 };
 
@@ -17,11 +18,10 @@ export default function DealHuntingBasicsPage() {
           <div className={styles.heroContent}>
             <h1 className={styles.heroTitle}>The Complete Guide to Deal Hunting</h1>
             <p className={styles.heroDescription}>
-              Master the art of finding genuine deals and avoiding fake discounts. 
-              Learn the insider secrets that professional deal hunters use.
+              How to tell a genuine discount from an inflated one, read price history, and time your purchases.
             </p>
             <div style={{ marginTop: '1rem', fontSize: '1rem', opacity: 0.8 }}>
-              📖 8 minute read • Beginner Level • Updated Daily
+              📖 8 minute read • Beginner level
             </div>
           </div>
         </div>
@@ -200,6 +200,8 @@ export default function DealHuntingBasicsPage() {
             </section>
 
             {/* Section 4: Timing Strategy */}
+            <ContentAd />
+
             <section id="timing-strategy" style={{ marginBottom: '3rem' }}>
               <h2 style={{ color: 'var(--color-heading)', marginBottom: '1.5rem' }}>4. Strategic Timing for Purchases</h2>
               
@@ -394,7 +396,7 @@ export default function DealHuntingBasicsPage() {
               }}>
                 <h3 style={{ marginBottom: '1rem' }}>Ready to Find Real Deals?</h3>
                 <p style={{ marginBottom: '1.5rem' }}>
-                  Put these techniques to work with our curated collection of verified deals.
+                  Put these techniques to work: every deal on our site shows its daily price history and when it was last checked.
                 </p>
                 <Link 
                   href="/products" 

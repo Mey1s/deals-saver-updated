@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import type { IProduct } from '@/lib/db/models/product';
 import { formatPrice, primaryImage, productHref, savingsAmount } from '@/lib/products/format';
 import { trackAffiliateClick, trackProductClick } from '@/lib/analytics';
+import { formatAffiliateLink } from '@/lib/utils';
 import DiscountStamp from './DiscountStamp';
 import styles from './ProductCard.module.css';
 
@@ -19,6 +20,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
   const { t } = useTranslation('common');
   const href = productHref(product);
   const saved = savingsAmount(product);
+  const affiliateLink = formatAffiliateLink(product.affiliateLink, product.asin);
 
   return (
     <article className={styles.card}>
@@ -66,11 +68,11 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             <span />
           )}
           <a
-            href={product.affiliateLink}
+            href={affiliateLink}
             target="_blank"
             rel="noopener noreferrer sponsored"
             className={styles.cta}
-            onClick={() => trackAffiliateClick(product.affiliateLink, { asin: product.asin, from: 'card' })}
+            onClick={() => trackAffiliateClick(affiliateLink, { asin: product.asin, from: 'card' })}
             aria-label={`${t('common.store.getDeal')}: ${product.title} (opens Amazon)`}
           >
             {t('common.store.getDeal')}
